@@ -2744,7 +2744,7 @@ address,size,name,callers,status
 0x4df150,112,Stall::ItemValue4DF150,5,rewritten
 0x4df1c0,855,,1,documented
 0x4df520,328,,1,documented
-0x4df670,216,,1,documented
+0x4df670,216,Ride::Check4DF670,1,rewritten
 0x4df7b0,114,WideText::CopyOf,1,rewritten
 0x4df8f0,67,Reference::Reference(object),0,rewritten
 0x4df960,390,,1,documented
@@ -3704,7 +3704,7 @@ address,size,name,callers,status
 0x552760,30,DeletingDestructor,2,rewritten
 0x552780,54,Reference::Interface,12,rewritten
 0x5527c0,144,,5,documented
-0x552850,96,,4,documented
+0x552850,96,Ride::Part552850,4,rewritten
 0x5528b0,74,,5,documented
 0x552950,418,Class::Construct,5,rewritten
 0x552b40,124,,11,documented
@@ -3857,7 +3857,7 @@ address,size,name,callers,status
 0x560fe0,221,,4,documented
 0x5610c0,90,CachedInterface,10,rewritten
 0x561120,90,CachedInterface,5,rewritten
-0x561180,192,,8,documented
+0x561180,192,Ride::Time561180,8,rewritten
 0x561240,115,Refs::InterfaceAt,63,rewritten
 0x5612c0,111,Attraction::IsKind12_5612C0,2,rewritten
 0x561330,102,,2,documented
@@ -5001,7 +5001,7 @@ address,size,name,callers,status
 0x5d6050,462,TrackedRide::PassOn,1,rewritten
 0x5d6220,462,TrackedRide::PassOn,1,rewritten
 0x5d63f0,30,DeletingDestructor,0,rewritten
-0x5d6410,234,,4,documented
+0x5d6410,234,TrackPiece::Step5D6410,4,rewritten
 0x5d6500,324,,2,documented
 0x5d6650,387,,1,documented
 0x5d67e0,115,Refs::InterfaceAt,4,rewritten
@@ -9177,7 +9177,7 @@ address,size,name,callers,status
 0x783be0,7,,4,documented
 0x783bf0,112,,2,documented
 0x783c60,310,,1,documented
-0x783da0,153,,1,documented
+0x783da0,153,GuestGroup::Part783DA0,1,rewritten
 0x783e40,494,,15,documented
 0x784030,742,,6,documented
 0x784320,795,,5,documented
@@ -10695,7 +10695,7 @@ address,size,name,callers,status
 0x815190,7,BaseClass::SetClass,1,rewritten
 0x8151c0,103,,5,documented
 0x815230,98,,1,documented
-0x8152a0,176,,2,documented
+0x8152a0,176,SceneryBehaviour::Check8152A0,2,rewritten
 0x8153c0,114,,13,documented
 0x815470,376,,1,documented
 0x8155f0,126,ObjectRef::Assign,2,rewritten
@@ -11802,7 +11802,7 @@ address,size,name,callers,status
 0x875020,136,Grid3::RotateBack,3,rewritten
 0x8750c0,136,Grid3::Rotate,1,rewritten
 0x875160,132,UnitSquare::Rotate,2,rewritten
-0x8752e0,111,,2,documented
+0x8752e0,111,Scenery::Part8752E0,2,rewritten
 0x8755c0,30,DeletingDestructor,3,rewritten
 0x875630,556,,5,documented
 0x875880,536,,2,documented
@@ -14448,7 +14448,7 @@ address,size,name,callers,status
 0x9c15c0,331,,2,documented
 0x9c1710,144,,2,documented
 0x9c1870,420,,2,documented
-0x9c1a20,205,,2,documented
+0x9c1a20,205,Window::Check9C1A20,2,rewritten
 0x9c1af0,765,,3,documented
 0x9c1df0,30,DeletingDestructor,3,rewritten
 0x9c1e10,219,,3,documented
@@ -15323,8 +15323,8 @@ address,size,name,callers,status
 0xa11350,126,ObjectRef::Assign,18,rewritten
 0xa113d0,200,Bird::MarkedAbove,2,rewritten
 0xa114a0,200,Bird::MarkedAbove,2,rewritten
-0xa11570,261,,4,documented
-0xa11680,261,,4,documented
+0xa11570,261,Bird::CheckA11570,4,rewritten
+0xa11680,261,Bird::CheckA11680,4,rewritten
 0xa11790,126,ObjectRef::Assign,3,rewritten
 0xa11810,312,,1,documented
 0xa11950,412,,2,documented
@@ -15354,8 +15354,8 @@ address,size,name,callers,status
 0xa14b70,126,ObjectRef::Assign,18,rewritten
 0xa14bf0,200,Bird::MarkedAbove,1,rewritten
 0xa14cc0,200,Bird::MarkedAbove,1,rewritten
-0xa14d90,345,,2,documented
-0xa14ef0,345,,2,documented
+0xa14d90,345,Bird::ValueA14D90,2,rewritten
+0xa14ef0,345,Bird::ValueA14EF0,2,rewritten
 0xa15050,399,,2,documented
 0xa151f0,412,,2,documented
 0xa15390,67,Reference::Reference(object),14,rewritten
@@ -16257,7 +16257,7 @@ address,size,name,callers,status
 0xa7c440,200,,18,documented
 0xa7c510,309,,1,documented
 0xa7c650,75,,1,documented
-0xa7c6a0,325,,1,documented
+0xa7c6a0,325,Animal::CheckA7C6A0,1,rewritten
 0xa7c7f0,49,,1,documented
 0xa7c830,142,,1,documented
 0xa7c8c0,233,,1,documented
@@ -16409,15 +16409,15 @@ address,size,name,callers,status
 0xa89450,101,Refs::At510D90,9,rewritten
 0xa894c0,240,,2,documented
 0xa895b0,244,Refs::SumA895B0,1,rewritten
-0xa896b0,271,,1,documented
-0xa897d0,271,,1,documented
+0xa896b0,271,Animal::CountA896B0,1,rewritten
+0xa897d0,271,Animal::CountA897D0,1,rewritten
 0xa898f0,243,Refs::TotalA898F0,3,rewritten
 0xa899f0,243,Refs::TotalA898F0,3,rewritten
 0xa89af0,244,Refs::SumA895B0,1,rewritten
 0xa89bf0,830,,9,documented
 0xa89f30,263,,3,documented
 0xa8a040,272,,3,documented
-0xa8a150,235,,2,documented
+0xa8a150,235,Animal::CheckA8A150,2,rewritten
 0xa8a240,1024,,1,documented
 0xa8a6c0,971,,1,documented
 0xa8aa90,189,,1,documented
@@ -17095,7 +17095,7 @@ address,size,name,callers,status
 0xacab80,98,Destructor::TablesAndMember,1,rewritten
 0xacac00,295,,1,documented
 0xacad60,624,,1,documented
-0xacafe0,243,,1,documented
+0xacafe0,243,Graph::UpdateACAFE0,1,rewritten
 0xacb0e0,361,,3,documented
 0xacb250,30,DeletingDestructor,3,rewritten
 0xacb270,760,,2,documented
@@ -17365,7 +17365,7 @@ address,size,name,callers,status
 0xaf0e80,7,BaseClass::SetClass,1,rewritten
 0xaf0e90,83,CachedInterface,1,rewritten
 0xaf0ef0,174,,1,documented
-0xaf11a0,235,,3,documented
+0xaf11a0,235,Animal::ValueAF11A0,3,rewritten
 0xaf1290,457,,2,documented
 0xaf1460,1113,,1,documented
 0xaf18c0,252,,2,documented
@@ -17654,7 +17654,7 @@ address,size,name,callers,status
 0xb12c90,30,DeletingDestructor,1,rewritten
 0xb12cb0,72,QueryInterface::OrReport,0,rewritten
 0xb12d00,54,,1,documented
-0xb12d40,199,,1,documented
+0xb12d40,199,Animal::PartB12D40,1,rewritten
 0xb12e10,524,Class::Construct,5,rewritten
 0xb130b0,1478,,0,documented
 0xb13680,113,ObjectRef::SetMember,1,rewritten
@@ -17775,7 +17775,7 @@ address,size,name,callers,status
 0xb1e760,7,BaseClass::SetClass,1,rewritten
 0xb1e770,1177,Class::Construct,2,rewritten
 0xb1ecb0,126,ObjectRef::Assign,2,rewritten
-0xb1ed30,140,,0,documented
+0xb1ed30,140,Animals::UpdateB1ED30,0,rewritten
 0xb1edc0,61,Reference::Reference,0,rewritten
 0xb1ee10,67,Reference::Reference(object),0,rewritten
 0xb1ee60,212,ReferenceField::Load,0,rewritten
@@ -18149,14 +18149,14 @@ address,size,name,callers,status
 0xb44e10,102,Refs::SelectedB44DA0,3,rewritten
 0xb44e80,99,,1,documented
 0xb44ef0,98,WildAnimal::ValueB44EF0,34,rewritten
-0xb44ff0,132,,2,documented
-0xb45080,319,,1,documented
-0xb451c0,167,,0,documented
-0xb45270,159,,4,documented
+0xb44ff0,132,WildAnimal::SlotB44FF0,2,rewritten
+0xb45080,319,WildAnimal::SlotB45080,1,rewritten
+0xb451c0,167,WildAnimal::CachedB451C0,0,rewritten
+0xb45270,159,WildAnimal::UpdateB45270,4,rewritten
 0xb45310,138,,2,documented
 0xb453a0,182,Refs::AnyHasB453A0,1,rewritten
 0xb45460,182,Refs::AnyHasB453A0,1,rewritten
-0xb45520,318,,1,documented
+0xb45520,318,WildAnimal::SlotB45520,1,rewritten
 0xb45660,61,Reference::Reference,0,rewritten
 0xb456b0,67,Reference::Reference(object),1,rewritten
 0xb45700,118,ObjectRef::DeleteTarget,1,rewritten
