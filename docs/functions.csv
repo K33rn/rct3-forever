@@ -1317,7 +1317,7 @@ address,size,name,callers,status
 0x46d650,213,,1,documented
 0x46d730,133,Text::NumberedName,2,rewritten
 0x46d7c0,140,,1,documented
-0x46d850,90,,2,documented
+0x46d850,90,Labels::Shared46D850,2,rewritten
 0x46d8b0,196,,1,documented
 0x46d980,61,Reference::Reference,0,rewritten
 0x46d9d0,67,Reference::Reference(object),4,rewritten
@@ -2741,7 +2741,7 @@ address,size,name,callers,status
 0x4def00,153,Quad::Destroy4DEF00,1,rewritten
 0x4defc0,126,ObjectRef::Assign,3,rewritten
 0x4df040,257,,1,documented
-0x4df150,112,,5,documented
+0x4df150,112,Stall::ItemValue4DF150,5,rewritten
 0x4df1c0,855,,1,documented
 0x4df520,328,,1,documented
 0x4df670,216,,1,documented
@@ -3403,7 +3403,7 @@ address,size,name,callers,status
 0x531610,135,Items::ByIndexUnchecked,2,rewritten
 0x5316a0,135,Items::ByIndexUnchecked,52,rewritten
 0x531730,135,Items::ByIndexUnchecked,45,rewritten
-0x5317c0,109,,2,documented
+0x5317c0,109,Attraction::EntryValue5317C0,2,rewritten
 0x531830,141,,1,documented
 0x5318c0,426,,1,documented
 0x531a80,139,Items::ByIndex,2,rewritten
@@ -3630,7 +3630,7 @@ address,size,name,callers,status
 0x54bbb0,119,,0,documented
 0x54bc30,1571,Class::Construct,15,rewritten
 0x54c290,233,,1,documented
-0x54c380,130,,1,documented
+0x54c380,130,Ride::List54C380,1,rewritten
 0x54c410,150,,3,documented
 0x54c550,350,,1,documented
 0x54c6b0,30,DeletingDestructor,0,rewritten
@@ -3649,7 +3649,7 @@ address,size,name,callers,status
 0x54da50,212,ReferenceField::Load,1,rewritten
 0x54dcb0,212,ReferenceField::Load,1,rewritten
 0x54dd90,212,ReferenceField::Load,1,rewritten
-0x54de70,107,,1,documented
+0x54de70,107,Ride::LookUp54DE70,1,rewritten
 0x54dee0,141,,1,documented
 0x54e150,67,Reference::Reference(object),1,rewritten
 0x54e1b0,67,Reference::Reference(object),0,rewritten
@@ -3859,7 +3859,7 @@ address,size,name,callers,status
 0x561120,90,CachedInterface,5,rewritten
 0x561180,192,,8,documented
 0x561240,115,Refs::InterfaceAt,63,rewritten
-0x5612c0,111,,2,documented
+0x5612c0,111,Attraction::IsKind12_5612C0,2,rewritten
 0x561330,102,,2,documented
 0x5613a0,125,,1,documented
 0x561420,218,,1,documented
@@ -3896,7 +3896,7 @@ address,size,name,callers,status
 0x5643a0,95,,1,documented
 0x564420,90,CachedInterface,161,rewritten
 0x564480,96,Ref::Tell5329C0,1,rewritten
-0x5644e0,102,,3,documented
+0x5644e0,102,Holder::Offset5644E0,3,rewritten
 0x564550,293,,7,documented
 0x564680,118,ObjectRef::DeleteTarget,1,rewritten
 0x564700,61,Reference::Reference,0,rewritten
@@ -4237,7 +4237,7 @@ address,size,name,callers,status
 0x591a30,189,Kept::Value4ABC40,1,rewritten
 0x591af0,234,Part::Update4ABD00,1,rewritten
 0x591be0,54,,1,documented
-0x591c20,148,,2,documented
+0x591c20,148,Ride::List591C20,2,rewritten
 0x591cc0,126,ObjectRef::Assign,1,rewritten
 0x591d40,130,,1,documented
 0x591dd0,139,,10,documented
@@ -4247,7 +4247,7 @@ address,size,name,callers,status
 0x592050,213,,1,documented
 0x592130,251,,1,documented
 0x592240,629,,2,documented
-0x5924d0,125,,1,documented
+0x5924d0,125,Ride::List5924D0,1,rewritten
 0x592600,690,,1,documented
 0x5928c0,191,,1,documented
 0x592980,328,,1,documented
@@ -4522,7 +4522,7 @@ address,size,name,callers,status
 0x5a4d10,165,,1,documented
 0x5a4f80,107,,2,documented
 0x5a51a0,215,,3,documented
-0x5a5280,104,,1,documented
+0x5a5280,104,Holder::Value5A5280,1,rewritten
 0x5a52f0,3498,,4,documented
 0x5a63b0,1945,,1,documented
 0x5a6b50,114,,3,documented
@@ -4754,7 +4754,7 @@ address,size,name,callers,status
 0x5c00c0,90,CachedInterface,11,rewritten
 0x5c0120,214,,13,documented
 0x5c0200,1297,,3,documented
-0x5c0720,200,,14,documented
+0x5c0720,200,TrackPiece::Matrix5C0720,14,rewritten
 0x5c07f0,567,,15,documented
 0x5c0a30,243,Notify::Pass,1,rewritten
 0x5c0b30,243,Notify::Pass,1,rewritten
@@ -4772,7 +4772,7 @@ address,size,name,callers,status
 0x5c1530,90,CachedInterface,3,rewritten
 0x5c1590,475,,5,documented
 0x5c1770,124,,2,documented
-0x5c17f0,145,,3,documented
+0x5c17f0,145,TrackPiece::Time5C17F0,3,rewritten
 0x5c1890,375,,1,documented
 0x5c1a40,669,,2,documented
 0x5c1d20,48,,2,documented
@@ -5155,7 +5155,7 @@ address,size,name,callers,status
 0x5eb950,90,CachedInterface,1,rewritten
 0x5eb9b0,126,ObjectRef::Assign,6,rewritten
 0x5eba30,1143,,2,documented
-0x5ebeb0,126,,6,documented
+0x5ebeb0,126,AttractionPerson::Slot5EBEB0,6,rewritten
 0x5ebf30,624,AttractionPerson::FartherPoint,1,rewritten
 0x5ec200,90,CachedInterface,2,rewritten
 0x5ec260,94,Cached::Forward,27,rewritten
@@ -5216,7 +5216,7 @@ address,size,name,callers,status
 0x5f17c0,30,DeletingDestructor,0,rewritten
 0x5f17e0,7,,2,documented
 0x5f1990,30,DeletingDestructor,1,rewritten
-0x5f19c0,141,,5,documented
+0x5f19c0,141,Ride::Slot5F19C0,5,rewritten
 0x5f1a50,47,,2,documented
 0x5f1a80,47,,3,documented
 0x5f1ab0,484,,3,documented
@@ -6272,7 +6272,7 @@ address,size,name,callers,status
 0x66ba40,161,GameText::Copy,1,rewritten
 0x66baf0,90,CachedInterface,3,rewritten
 0x66bb50,94,Cached::Forward,2,rewritten
-0x66bbb0,116,,1,documented
+0x66bbb0,116,Holder::Shared66BBB0,1,rewritten
 0x66bc30,1566,,1,documented
 0x66c250,888,,0,documented
 0x66c5d0,173,Destructor::Steps,3,rewritten
@@ -10839,12 +10839,12 @@ address,size,name,callers,status
 0x81f040,102,,4,documented
 0x81f0b0,98,Parts::Interface81F0B0,1,rewritten
 0x81f120,812,,2,documented
-0x81f4d0,96,,1,documented
+0x81f4d0,96,SceneryBehaviour::Entry81F4D0,1,rewritten
 0x81f530,126,ObjectRef::Assign,4,rewritten
 0x81f5c0,1058,,2,documented
 0x81fa00,224,,1,documented
-0x81faf0,123,,2,documented
-0x81fb70,101,,5,documented
+0x81faf0,123,SceneryBehaviour::Check81FAF0,2,rewritten
+0x81fb70,101,SceneryBehaviour::Part81FB70,5,rewritten
 0x81fbe0,61,Reference::Reference,0,rewritten
 0x81fc30,67,Reference::Reference(object),1,rewritten
 0x81fc80,61,Reference::Reference,3,rewritten
@@ -12130,7 +12130,7 @@ address,size,name,callers,status
 0x8b1c40,124,StructArrayField<28>::Size,1,rewritten
 0x8b1d20,5,,3,documented
 0x8b1d30,1069,,1,documented
-0x8b2170,148,,2,documented
+0x8b2170,148,Scenery::Check8B2170,2,rewritten
 0x8b2210,363,,2,documented
 0x8b23b0,319,,1,documented
 0x8b24f0,124,,3,documented
@@ -13051,7 +13051,7 @@ address,size,name,callers,status
 0x92b960,121,,1,documented
 0x92b9e0,641,,8,documented
 0x92bc70,452,,1,documented
-0x92be40,116,,1,documented
+0x92be40,116,Path::ClearMarks92BE40,1,rewritten
 0x92bec0,128,,1,documented
 0x92bf40,133,,1,documented
 0x92bfd0,338,Table::Make,3,rewritten
@@ -13951,7 +13951,7 @@ address,size,name,callers,status
 0x98ab20,331,,4,documented
 0x98ac70,172,HandleRef::FromRef,1,rewritten
 0x98adb0,83,,2,documented
-0x98ae10,164,,1,documented
+0x98ae10,164,Record::Shared98AE10,1,rewritten
 0x98aec0,209,,3,documented
 0x98afa0,90,CachedInterface,5,rewritten
 0x98b000,210,,1,documented
@@ -16405,7 +16405,7 @@ address,size,name,callers,status
 0xa88df0,109,,1,documented
 0xa89180,146,,1,documented
 0xa89220,374,,1,documented
-0xa893b0,151,,3,documented
+0xa893b0,151,Animals::PassA893B0,3,rewritten
 0xa89450,101,Refs::At510D90,9,rewritten
 0xa894c0,240,,2,documented
 0xa895b0,244,Refs::SumA895B0,1,rewritten
@@ -16608,7 +16608,7 @@ address,size,name,callers,status
 0xa9ee30,130,Array<4>::SetCapacity,1,rewritten
 0xa9ef10,35,,6,documented
 0xa9ef40,29,,3,documented
-0xa9f090,119,,36,documented
+0xa9f090,119,IndexedTable::Entry,36,rewritten
 0xa9f110,39,,3,documented
 0xa9f170,280,,9,documented
 0xa9f290,113,,7,documented
@@ -16638,7 +16638,7 @@ address,size,name,callers,status
 0xaa0680,212,Entries::UpdateAllA9F7E0,1,rewritten
 0xaa0760,214,,1,documented
 0xaa0840,154,,1,documented
-0xaa08e0,155,,1,documented
+0xaa08e0,155,Animal::CountAA08E0,1,rewritten
 0xaa0980,61,Reference::Reference,0,rewritten
 0xaa09d0,67,Reference::Reference(object),0,rewritten
 0xaa0a20,118,ObjectRef::DeleteTarget,3,rewritten
@@ -16836,7 +16836,7 @@ address,size,name,callers,status
 0xab1450,288,,1,documented
 0xab1570,100,Ref::Field532EA0,1,rewritten
 0xab15e0,100,Ref::Field532EA0,1,rewritten
-0xab1650,99,,1,documented
+0xab1650,99,Holder::OffsetAB1650,1,rewritten
 0xab16c0,1025,,1,documented
 0xab1f20,1015,,2,documented
 0xab23c0,1171,,2,documented
@@ -17005,8 +17005,8 @@ address,size,name,callers,status
 0xac5b60,102,Factory::Create,1,rewritten
 0xac5bd0,97,,1,documented
 0xac5c40,88,,1,documented
-0xac5ca0,100,,3,documented
-0xac5d10,111,,3,documented
+0xac5ca0,100,Animal::PlaceAC5CA0,3,rewritten
+0xac5d10,111,Animal::PlaceAC5D10,3,rewritten
 0xac5d80,343,,4,documented
 0xac5ee0,85,,1,documented
 0xac5f40,93,,5,documented
@@ -17222,7 +17222,7 @@ address,size,name,callers,status
 0xadb3a0,2632,,1,documented
 0xadbdf0,108,Animal::CheckADBDF0,1,rewritten
 0xadbe60,13762,,1,documented
-0xadf440,152,,1,documented
+0xadf440,152,Animal::SetADF440,1,rewritten
 0xadf4e0,1482,Class::Construct,4,rewritten
 0xadfab0,30,DeletingDestructor,2,rewritten
 0xadfba0,162,ObjectRef::CallWith,3,rewritten
@@ -17241,7 +17241,7 @@ address,size,name,callers,status
 0xae0ff0,30,DeletingDestructor,1,rewritten
 0xae1010,7,BaseClass::SetClass,1,rewritten
 0xae1020,105,Factory::Create,1,rewritten
-0xae1090,97,,1,documented
+0xae1090,97,Animal::EntryAE1090,1,rewritten
 0xae1100,33,,1,documented
 0xae1130,98,Parts::Interface81F0B0,1,rewritten
 0xae11a0,303,,2,documented
@@ -17250,7 +17250,7 @@ address,size,name,callers,status
 0xae1550,199,,1,documented
 0xae1620,126,ObjectRef::Assign,12,rewritten
 0xae16a0,258,,1,documented
-0xae17b0,148,,2,documented
+0xae17b0,148,Animals::PassAE17B0,2,rewritten
 0xae1850,747,,2,documented
 0xae1b40,793,,2,documented
 0xae1e60,510,,1,documented
@@ -18049,7 +18049,7 @@ address,size,name,callers,status
 0xb369d0,491,,0,documented
 0xb36bd0,310,,1,documented
 0xb36d10,274,,1,documented
-0xb36e30,97,,24,documented
+0xb36e30,97,Interface44c::Get,24,rewritten
 0xb36ea0,2488,,1,documented
 0xb37860,1083,,3,documented
 0xb37ca0,90,CachedInterface,11,rewritten
@@ -18137,18 +18137,18 @@ address,size,name,callers,status
 0xb447e0,7,BaseClass::SetClass,1,rewritten
 0xb447f0,30,DeletingDestructor,1,rewritten
 0xb44830,126,ObjectRef::Assign,1,rewritten
-0xb448b0,89,,132,documented
+0xb448b0,89,WildAnimal::Interface60,132,rewritten
 0xb44910,83,CachedInterface,51,rewritten
 0xb44970,83,CachedInterface,15,rewritten
 0xb449d0,83,CachedInterface,22,rewritten
 0xb44a30,662,,2,documented
-0xb44cd0,116,,29,documented
+0xb44cd0,116,Interface44c::ByKindB44CD0,29,rewritten
 0xb44d60,20,,1,documented
 0xb44d80,20,,1,documented
 0xb44da0,102,Refs::SelectedB44DA0,13,rewritten
 0xb44e10,102,Refs::SelectedB44DA0,3,rewritten
 0xb44e80,99,,1,documented
-0xb44ef0,98,,34,documented
+0xb44ef0,98,WildAnimal::ValueB44EF0,34,rewritten
 0xb44ff0,132,,2,documented
 0xb45080,319,,1,documented
 0xb451c0,167,,0,documented
@@ -18332,7 +18332,7 @@ address,size,name,callers,status
 0xb586f0,164,,1,documented
 0xb587a0,53,,1,documented
 0xb587e0,346,,6,documented
-0xb58950,111,,2,documented
+0xb58950,111,Animal::CheckB58950,2,rewritten
 0xb589c0,86,,2,documented
 0xb58a20,445,,0,documented
 0xb58be0,307,,1,documented
@@ -18860,9 +18860,9 @@ address,size,name,callers,status
 0xb893a0,174,,1,documented
 0xb89460,126,ObjectRef::Assign,2,rewritten
 0xb894e0,135,,1,documented
-0xb89570,153,,1,documented
-0xb89610,151,,1,documented
-0xb896b0,156,,1,documented
+0xb89570,153,Animal::PassB89570,1,rewritten
+0xb89610,151,Animals::PassB89610,1,rewritten
+0xb896b0,156,Animals::PassB896B0,1,rewritten
 0xb89750,61,Reference::Reference,0,rewritten
 0xb897a0,67,Reference::Reference(object),0,rewritten
 0xb897f0,61,Reference::Reference,2,rewritten
@@ -19265,8 +19265,8 @@ address,size,name,callers,status
 0xbad250,167,Rect::SideCell,2,rewritten
 0xbad310,26,Object::Forward2,1,rewritten
 0xbad490,30,DeletingDestructor,1,rewritten
-0xbad4d0,113,,3,documented
-0xbad550,99,,12,documented
+0xbad4d0,113,Holder::HasBothBAD4D0,3,rewritten
+0xbad550,99,Track::CountBAD550,12,rewritten
 0xbad5c0,108,,4,documented
 0xbad890,204,,1,documented
 0xbad9e0,685,,2,documented

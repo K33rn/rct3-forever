@@ -89,6 +89,58 @@ static void h3_flex_text(Rng &r, uintptr_t text, uintptr_t buf_p) {
     at<uint32_t>(text) = (uint32_t)(uintptr_t)t;
     at<uint32_t>(buf_p) = (uint32_t)(uintptr_t)(t + n);
 }
+// kept interfaces: a holder at arena 0x100 (0x500 bytes) whose reference at `ref` is already looked up (its kept part, or
+// null when allowed) or not yet: its handle (arena 0x700) on the object at 0x1000 (class 0x3000, its interfaces at +0x10
+// for the ids 0-2), the id in `id`; with may_null, the lookup sometimes finds nothing (no object, the id past the count,
+// no entry for it). The part's data (0x1010-0x1800) random; arena 0x2000-0x3000 random for what it points to.
+static uint8_t *h3_part() { return arena<uint8_t>(0x1010); }
+static void h3_kept(Rng &r, uint8_t *ref, uint32_t id, bool may_null) {
+    *arena<uint32_t>(0x1000) = (uint32_t)(uintptr_t)arena<void>(0x3400);
+    *arena<uint32_t>(0x3400 + 4) = (uint32_t)(uintptr_t)h3_member_class;
+    *arena<uint32_t>(0x3000 + 0x14) = (uint32_t)(uintptr_t)arena<void>(0x3100);
+    *arena<int32_t>(0x3000 + 0x18) = 3;
+    for (int k = 0; k < 3; k++) *arena<uint32_t>(0x3100 + k * 4) = (uint32_t)(uintptr_t)arena<void>(0x3200);
+    *arena<int32_t>(0x3200 + 0x10) = 0x10;
+    at<int32_t>(id) = r.range(0, 2);
+    *(uint32_t *)(ref + 4) = (uint32_t)(uintptr_t)arena<void>(0x700);
+    *arena<uint32_t>(0x70c) = (uint32_t)(uintptr_t)arena<void>(0x1000);
+    if (r.range(0, 2) == 0) {
+        ref[0x18] = (uint8_t)r.range(1, 255);
+        *(uint32_t *)(ref + 0x14) = may_null && r.range(0, 3) == 0 ? 0 : (uint32_t)(uintptr_t)h3_part();
+        return;
+    }
+    ref[0x18] = 0;
+    if (may_null) switch (r.range(0, 5)) {
+            case 0: *arena<uint32_t>(0x70c) = 0; break;
+            case 1: at<int32_t>(id) = r.range(0, 1) ? 3 : 100; break;
+            case 2: *arena<uint32_t>(0x3100 + at<int32_t>(id) * 4) = 0; break;
+        }
+}
+static void h3_holder_fill(Rng &r) {
+    h3_fill(r, 0x100, 0x500);
+    h3_fill(r, 0x1010, 0x7f0);
+    h3_fill(r, 0x2000, 0x1000);
+}
+// a table at arena 0x800 of 0-5 references (stride bytes apart, each at +off) looked up or not, its count at `count`
+static void h3_kept_table(Rng &r, uint32_t table, uint32_t count, int stride, int off, uint32_t id, bool may_null) {
+    const int n = r.range(0, 9) ? r.range(0, 5) : r.range(-2, 0);
+    *arena<uint32_t>(0x100 + table) = (uint32_t)(uintptr_t)arena<void>(0x800);
+    *arena<int32_t>(0x100 + count) = n;
+    for (int i = 0; i < n; i++) h3_kept(r, arena<uint8_t>(0x800 + i * stride + off), id, may_null);
+}
+// a list of 0-5 nodes at arena 0x900 (0x10 apart, then the end node) whose references (+8) are `item(i)`; the holder's
+// +off points to its first node
+static uint8_t *h3_kept_ref_at(int i) { return arena<uint8_t>(0xa00 + i * 0x20); }
+static int h3_kept_list(Rng &r, uint8_t **head, uint8_t *(*item)(int)) {
+    const int n = r.range(0, 5);
+    *head = arena<uint8_t>(0x900);
+    for (int i = 0; i <= n; i++) {
+        uint8_t *const node = arena<uint8_t>(0x900 + i * 0x10);
+        *(uint32_t *)node = i < n ? (uint32_t)(uintptr_t)arena<void>(0x900 + (i + 1) * 0x10) : 0;
+        *(uint32_t *)(node + 8) = (uint32_t)(uintptr_t)item(i);
+    }
+    return n;
+}
 #else
     // UpdateListMember::UpdateListMember: lists 0-5 (4 and 5 join nothing), first or last, the eight heads in rings of 0-2
     // other nodes
@@ -423,4 +475,309 @@ static void h3_flex_text(Rng &r, uintptr_t text, uintptr_t buf_p) {
                                },
                                [](void *fn) { return Result{(uint32_t)h3_call_eax(fn, arena<int32_t>(0x60)[0])}; }};
     t.push_back(scanner_lexer_try_nul);   // (writes game globals: .data compared)
+    // The kept interfaces: each with its reference looked up or not (and finding nothing where the game allows it),
+    // the values around it random
+    {
+        auto holder = [](uint32_t ref, uint32_t id, bool may_null, void (*more)(Rng &)) {
+            return [=](Rng &r) {
+                h3_holder_fill(r);
+                h3_kept(r, arena<uint8_t>(0x100 + ref), id, may_null);
+                if (more) more(r);
+            };
+        };
+        auto self_call = [](void *fn) { return Result{((uint32_t(__thiscall *)(void *))fn)(arena<void>(0x100))}; };
+        auto out_call = [](void *fn) { return Result{((uint32_t(__thiscall *)(void *, void *))fn)(arena<void>(0x100), arena<void>(0x60))}; };
+        Test labels_shared{0x46d850,
+                           [=](Rng &r) {
+                               h3_holder_fill(r);
+                               at<uint32_t>(0x12f0028) = (uint32_t)(uintptr_t)arena<void>(0x100);
+                               h3_kept(r, arena<uint8_t>(0x144), 0x1342768, true);
+                           },
+                           [](void *fn) { return Result{((uint32_t(__cdecl *)())fn)()}; }};
+        quick(labels_shared);
+        Test stall_item_value{0x4df150, holder(0x40, 0x12f4b54, true, [](Rng &r) { *arena<int32_t>(0x100 + 0x25c) = r.range(-1, 2); }), self_call};
+        quick(stall_item_value);
+        Test attraction_entry_value{0x5317c0,
+                                    holder(0x204, 0x12f5338, false,
+                                           [](Rng &r) {
+                                               *(uint32_t *)(h3_part() + 0x40) = (uint32_t)(uintptr_t)arena<void>(0x2000);
+                                               arena<uint32_t>(0x60)[0] = r.range(0, 7);
+                                           }),
+                                    [](void *fn) {
+                                        Result v;
+                                        v.f = ((long double(__thiscall *)(void *, uint32_t))fn)(arena<void>(0x100), arena<uint32_t>(0x60)[0]);
+                                        return v;
+                                    }};
+        quick(attraction_entry_value);
+        Test attraction_is_kind12{0x5612c0,
+                                  holder(0x44, 0x12f5544, false,
+                                         [](Rng &r) {
+                                             *arena<int32_t>(0x100 + 0x60) = r.range(0x2e, 0x32);
+                                             *(int32_t *)(h3_part() + 0x38c) = r.range(0, 1) ? 12 : r.range(10, 14);
+                                         }),
+                                  self_call};
+        quick(attraction_is_kind12);
+        Test holder_offset_5644e0{0x5644e0, holder(0xd8, 0x12f5638, false, nullptr), self_call};
+        quick(holder_offset_5644e0);
+        Test holder_value_5a5280{0x5a5280, holder(0x360, 0x12f54e0, false, nullptr), out_call};
+        quick(holder_value_5a5280);
+        Test track_piece_matrix{0x5c0720, holder(0x94, 0x130b5c8, false, nullptr), out_call};
+        quick(track_piece_matrix);
+        Test attraction_person_slot{0x5ebeb0,
+                                    holder(0x100, 0x12f5608, false,
+                                           [](Rng &r) {
+                                               h3_part()[0x190] = r.range(0, 1) ? 0 : (uint8_t)r.range(1, 255);
+                                               *arena<int32_t>(0x100 + 0x11c) = r.range(0, 3) ? r.range(-3, 4) : (int32_t)r.next();
+                                           }),
+                                    self_call};
+        quick(attraction_person_slot);
+        Test holder_shared{0x66bbb0, holder(0x164, 0x12f4b34, false, [](Rng &) { *(uint32_t *)(h3_part() + 0xb8) = (uint32_t)(uintptr_t)arena<void>(0x2800); }),
+                           out_call};
+        quick(holder_shared);
+        Test scenery_behaviour_entry{0x81f4d0,
+                                     [=](Rng &r) {
+                                         h3_holder_fill(r);
+                                         *arena<uint32_t>(0x100 + 0x48) = (uint32_t)(uintptr_t)arena<void>(0x800);
+                                         const int i = r.range(0, 3);
+                                         *arena<int32_t>(0x100 + 0x88) = i;
+                                         h3_fill(r, 0x800, 0x80);
+                                         h3_kept(r, arena<uint8_t>(0x800 + i * 0x1c), 0x130b540, true);
+                                     },
+                                     self_call};
+        quick(scenery_behaviour_entry);
+        Test holder_offset_ab1650{0xab1650, holder(0x198, 0x13ce028, false, nullptr), self_call};
+        quick(holder_offset_ab1650);
+        auto q54 = [](Rng &r) {
+            *(uint32_t *)(h3_part() + 0x54) = (uint32_t)(uintptr_t)arena<void>(0x2800);
+            *arena<uint32_t>(0x100 + 0xa4) = r.range(0, 4) ? r.range(0, 4) : r.next();
+        };
+        Test interface44c_get{0xb36e30, holder(0x40, 0x13ce94c, false, q54), self_call};
+        quick(interface44c_get);
+        Test interface44c_by_kind{0xb44cd0, holder(0x40, 0x13ce94c, false, q54), self_call};
+        quick(interface44c_by_kind);
+        Test wild_animal_interface60{0xb448b0, holder(0x5c, 0x13d0168, true, nullptr), self_call};
+        quick(wild_animal_interface60);
+        Test animal_check{0xb58950, holder(0x118, 0x13ce864, true, [](Rng &r) { arena<uint8_t>(0x100)[0x134] = r.range(0, 1) ? 0 : (uint8_t)r.range(1, 255); }),
+                          self_call};
+        quick(animal_check);
+        Test holder_has_both{0xbad4d0, holder(0x1b0, 0x13d05fc, true, [](Rng &r) { *arena<int32_t>(0x100 + 0x1d8) = r.range(0, 1) ? 0 : (int32_t)r.next(); }),
+                             self_call};
+        quick(holder_has_both);
+    }
+    // More kept interfaces, by entries of tables and slots
+    {
+        auto with_ref = [](Rng &r, uint32_t at_, uint32_t id, bool may_null) { h3_kept(r, arena<uint8_t>(at_), id, may_null); };
+        Test ride_slot{0x5f19c0,
+                       [=](Rng &r) {
+                           h3_holder_fill(r);
+                           *arena<uint32_t>(0x100 + 0x40) = (uint32_t)(uintptr_t)arena<void>(0x800);
+                           const int32_t slot = r.range(-2, 3);
+                           arena<int32_t>(0x60)[0] = slot;
+                           with_ref(r, slot == -2 ? 0x148 : slot == -1 ? 0x164 : 0x800 + slot * 0x1c, 0x12f565c, true);
+                           const float v = r.range(0, 9) ? r.real(0, 10) : r.any_float();
+                           *(float *)(h3_part() + 0x128) = v;
+                           arena<float>(0x60)[1] = r.range(0, 4) ? r.real(0, 10) : r.range(0, 1) ? v : r.any_float();
+                       },
+                       [](void *fn) {
+                           return Result{((uint32_t(__thiscall *)(void *, int32_t, float))fn)(arena<void>(0x100), arena<int32_t>(0x60)[0], arena<float>(0x60)[1])};
+                       }};
+        quick(ride_slot);
+        Test scenery_check{0x81faf0,
+                           [=](Rng &r) {
+                               h3_holder_fill(r);
+                               const int32_t from = r.range(0, 9) ? r.range(-5, 5) : (r.range(0, 1) ? INT32_MAX : INT32_MIN), to = r.range(0, 3);
+                               arena<int32_t>(0x60)[0] = from, arena<int32_t>(0x60)[1] = to;
+                               with_ref(r, 0x16c + to * 0x1c, 0x130b540, true);
+                           },
+                           [](void *fn) {
+                               return Result{(uint8_t)((bool(__thiscall *)(void *, int32_t, int32_t))fn)(arena<void>(0x100), arena<int32_t>(0x60)[0], arena<int32_t>(0x60)[1])};
+                           }};
+        quick(scenery_check);
+        Test indexed_entry{0xa9f090,
+                           [=](Rng &r) {
+                               h3_holder_fill(r);
+                               const int32_t first = r.range(-3, 3), last = first + r.range(-1, 4), n = r.range(first - 2, last + 2);
+                               *arena<int32_t>(0x11c) = first, *arena<int32_t>(0x120) = last, arena<int32_t>(0x60)[0] = n;
+                               *arena<uint32_t>(0x124) = (uint32_t)(uintptr_t)arena<void>(0x800);
+                               if (n >= first && n <= last) with_ref(r, 0x800 + (n - first) * 0x1c, 0x13ce3d8, true);
+                           },
+                           [](void *fn) { return Result{((uint32_t(__thiscall *)(void *, int32_t))fn)(arena<void>(0x100), arena<int32_t>(0x60)[0])}; }};
+        quick(indexed_entry);
+        Test animal_entry{0xae1090,
+                          [=](Rng &r) {
+                              h3_holder_fill(r);
+                              *arena<uint32_t>(0x100) = (uint32_t)(uintptr_t)arena<void>(0x800);
+                              const int32_t n = r.range(0, 3);
+                              arena<int32_t>(0x60)[0] = n;
+                              with_ref(r, 0x800 + n * 0x1c, 0x13ce570, true);
+                          },
+                          [](void *fn) { return Result{((uint32_t(__thiscall *)(void *, int32_t))fn)(arena<void>(0x100), arena<int32_t>(0x60)[0])}; }};
+        quick(animal_entry);
+        auto self_call = [](void *fn) { return Result{((uint32_t(__thiscall *)(void *))fn)(arena<void>(0x100))}; };
+        Test wild_value{0xb44ef0, [=](Rng &r) { h3_holder_fill(r); with_ref(r, 0x140, 0x13ce94c, false); }, self_call};
+        quick(wild_value);
+        Test track_first{0xbad550,
+                         [=](Rng &r) {
+                             h3_holder_fill(r);
+                             *arena<int32_t>(0x100 + 0x1d8) = r.range(-1, 4);
+                             *arena<uint32_t>(0x100 + 0x1d4) = (uint32_t)(uintptr_t)arena<void>(0x800);
+                             with_ref(r, 0x800, 0x130bbec, true);
+                         },
+                         self_call};
+        quick(track_first);
+        Test piece_time{0x5c17f0,
+                        [=](Rng &r) {
+                            h3_holder_fill(r);
+                            with_ref(r, 0x194, 0x130b5c8, false);
+                            // the chain: part +0x84 -> 0x2000, its +0xF4 -> 0x2100 (the list), first -> 0x2200, its +8 -> 0x2300
+                            *(uint32_t *)(h3_part() + 0x84) = r.range(0, 5) ? (uint32_t)(uintptr_t)arena<void>(0x2000) : 0;
+                            *arena<uint32_t>(0x20f4) = r.range(0, 5) ? (uint32_t)(uintptr_t)arena<void>(0x2100) : 0;
+                            *arena<uint32_t>(0x2100) = (uint32_t)(uintptr_t)arena<void>(0x2200);
+                            *arena<uint32_t>(0x2200) = r.range(0, 5) ? r.next() | 1 : 0;
+                            *arena<uint32_t>(0x2208) = (uint32_t)(uintptr_t)arena<void>(0x2300);
+                            *arena<int32_t>(0x100 + 0x220) = r.range(-2, 3);
+                        },
+                        [](void *fn) {
+                            Result v;
+                            v.f = ((long double(__thiscall *)(void *))fn)(arena<void>(0x100));
+                            return v;
+                        }};
+        quick(piece_time);
+    }
+    // Kept interfaces of tables of references, and their checks
+    {
+        auto self_call = [](void *fn) { return Result{((uint32_t(__thiscall *)(void *))fn)(arena<void>(0x100))}; };
+        Test scenery_part{0x81fb70,
+                          [=](Rng &r) {
+                              h3_holder_fill(r);
+                              const int32_t n = r.range(0, 3);
+                              arena<int32_t>(0x60)[0] = n;
+                              h3_kept(r, arena<uint8_t>(0x16c + n * 0x1c), 0x130b540, true);
+                              *(int32_t *)(h3_part() + 0x100) = r.range(0, 2);
+                          },
+                          [](void *fn) { return Result{((uint32_t(__thiscall *)(void *, int32_t))fn)(arena<void>(0x100), arena<int32_t>(0x60)[0])}; }};
+        quick(scenery_part);
+        Test animal_set{0xadf440,
+                        [=](Rng &r) {
+                            h3_holder_fill(r);
+                            h3_kept(r, arena<uint8_t>(0x1c0), 0x13ce508, false);
+                            const float limit = r.range(0, 9) ? r.real(0, 10) : r.any_float();
+                            *(float *)(h3_part() + 0x44) = limit;
+                            arena<float>(0x60)[0] = r.range(0, 4) ? r.real(-3, 12) : r.range(0, 1) ? limit : r.range(0, 1) ? -0.0f : r.any_float();
+                        },
+                        [](void *fn) {
+                            ((void(__thiscall *)(void *, float))fn)(arena<void>(0x100), arena<float>(0x60)[0]);
+                            return Result{};
+                        }};
+        quick(animal_set);
+        Test count_parts{0xa893b0, [=](Rng &r) { h3_holder_fill(r); h3_kept_table(r, 0xcc, 0xd0, 0x1c, 0, 0x13cde74, true); }, self_call};
+        quick(count_parts);
+        Test count_positive{0xaa08e0,
+                            [=](Rng &r) {
+                                h3_holder_fill(r);
+                                h3_fill(r, 0x800, 0x100);
+                                for (int i = 0; i < 5; i++) *arena<int32_t>(0x800 + i * 0x2c) = r.range(-2, 2);
+                                h3_kept_table(r, 0x30, 0x34, 0x2c, 0x10, 0x13cdf10, true);
+                            },
+                            self_call};
+        quick(count_positive);
+        Test sum_54{0xae17b0, [=](Rng &r) { h3_holder_fill(r); h3_kept_table(r, 0x40, 0x4c, 0x1c, 0, 0x13ce570, false); },
+                    [](void *fn) {
+                        Result v;
+                        v.f = ((long double(__thiscall *)(void *))fn)(arena<void>(0x100));
+                        return v;
+                    }};
+        quick(sum_54);
+        auto animal_refs = [=](Rng &r) {
+            h3_holder_fill(r);
+            h3_kept_table(r, 0x60, 0x64, 0x1c, 0, 0x13ce704, true);
+            if (r.range(0, 1)) *(int32_t *)(h3_part() + 0x94) = *(int32_t *)(h3_part() + 0x90);
+        };
+        Test all_full{0xb89570, animal_refs, [](void *fn) { return Result{(uint8_t)((bool(__thiscall *)(void *))fn)(arena<void>(0x100))}; }};
+        quick(all_full);
+        Test sum_94{0xb89610, animal_refs, self_call};
+        quick(sum_94);
+        Test sum_90{0xb896b0, animal_refs, self_call};
+        quick(sum_90);
+    }
+    // Lists of kept references
+    {
+        auto refs = [](Rng &r, uint32_t off, uint32_t id, bool may_null) {
+            h3_holder_fill(r);
+            h3_fill(r, 0x900, 0x200);
+            const int n = h3_kept_list(r, arena<uint8_t *>(0x100 + off), h3_kept_ref_at);
+            for (int i = 0; i < n; i++) h3_kept(r, h3_kept_ref_at(i), id, may_null);
+        };
+        auto self_call = [](void *fn) { return Result{((uint32_t(__thiscall *)(void *))fn)(arena<void>(0x100))}; };
+        Test mark_matching{0x54c380,
+                           [=](Rng &r) {
+                               refs(r, 0x48, 0x12f5264, true);
+                               if (r.range(0, 1)) arena<uint32_t>(0x60)[1] = *(uint32_t *)(h3_part() + 0x48);
+                               else arena<uint32_t>(0x60)[1] = r.next();
+                           },
+                           [](void *fn) {
+                               ((void(__thiscall *)(void *, void *))fn)(arena<void>(0x100), arena<void>(0x60));
+                               return Result{};
+                           }};
+        quick(mark_matching);
+        Test look_up_all{0x54de70,
+                         [=](Rng &r) {
+                             refs(r, 0x40, 0x12f5294, true);
+                         },
+                         [](void *fn) {
+                             ((void(__thiscall *)(void *, void *, uint32_t))fn)(nullptr, arena<void>(0x140), 0x12345678);
+                             return Result{};
+                         }};
+        quick(look_up_all);
+        Test node_of{0x591c20,
+                     [=](Rng &r) {
+                         refs(r, 0x208, 0x134288c, true);
+                         arena<uint32_t>(0x60)[0] = r.range(0, 2) ? (uint32_t)(uintptr_t)h3_part() : r.range(0, 1) ? 0 : r.next();
+                     },
+                     [](void *fn) { return Result{((uint32_t(__thiscall *)(void *, uint32_t))fn)(arena<void>(0x100), arena<uint32_t>(0x60)[0])}; }};
+        quick(node_of);
+        Test count_kind5{0x5924d0,
+                         [=](Rng &r) {
+                             refs(r, 0x220, 0x13427cc, false);
+                             *(int32_t *)(h3_part() + 0x54) = r.range(4, 6);
+                         },
+                         self_call};
+        quick(count_kind5);
+        Test reference_of{0x8b2170,
+                          [=](Rng &r) {
+                              h3_holder_fill(r);
+                              h3_fill(r, 0x900, 0x200);
+                              const int n = h3_kept_list(r, arena<uint8_t *>(0x164), [](int i) { return i == 1 ? (uint8_t *)nullptr : h3_kept_ref_at(i); });
+                              for (int i = 0; i < n; i++)
+                                  if (i != 1) h3_kept(r, h3_kept_ref_at(i), 0x130654c, true);
+                              uint8_t *const o = r.range(0, 2) ? h3_part() : arena<uint8_t>(0x2800);
+                              o[0x544] = r.range(0, 3) ? (uint8_t)r.range(1, 255) : 0;
+                              arena<uint32_t>(0x60)[0] = (uint32_t)(uintptr_t)o;
+                          },
+                          [](void *fn) { return Result{((uint32_t(__thiscall *)(void *, uint32_t))fn)(arena<void>(0x100), arena<uint32_t>(0x60)[0])}; }};
+        quick(reference_of);
+        Test clear_marks{0x92be40, [=](Rng &r) { refs(r, 0x6c, 0x133a158, false); },
+                         [](void *fn) {
+                             ((void(__thiscall *)(void *))fn)(arena<void>(0x100));
+                             return Result{};
+                         }};
+        quick(clear_marks);
+        Test shared_any{0x98ae10,
+                        [=](Rng &r) {
+                            h3_holder_fill(r);
+                            h3_fill(r, 0x900, 0x200);
+                            const int n = h3_kept_list(r, &at<uint8_t *>(0x10f0ce8), [](int i) { return arena<uint8_t>(0x2000 + i * 0x100); });
+                            for (int i = 0; i < n; i++) {
+                                arena<uint8_t>(0x2000 + i * 0x100)[0xfc] = r.range(0, 2) ? (uint8_t)r.range(1, 255) : 0;
+                                h3_kept(r, arena<uint8_t>(0x2000 + i * 0x100 + 0x98), 0x13ce5ec, true);
+                            }
+                            arena<uint32_t>(0x60)[0] = r.next() & ~0xffu | (r.range(0, 1) ? 0 : (uint8_t)r.range(1, 255));
+                        },
+                        [](void *fn) { return Result{(uint8_t)((bool(__fastcall *)(uint32_t))fn)(arena<uint32_t>(0x60)[0])}; }};
+        t.push_back(shared_any);   // (reads a game global: .data compared)
+        Test place_a{0xac5ca0, [=](Rng &r) { h3_holder_fill(r); h3_kept(r, arena<uint8_t>(0x104), 0x13ce3bc, false); }, self_call};
+        quick(place_a);
+        Test place_b{0xac5d10, [=](Rng &r) { h3_holder_fill(r); h3_kept(r, arena<uint8_t>(0x104), 0x13ce3bc, false); }, self_call};
+        quick(place_b);
+    }
 #endif

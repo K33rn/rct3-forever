@@ -538,3 +538,416 @@ static const uint8_t shader_lexer_try_nul_original[] = {0x56, 0x8d, 0x0c, 0x00, 
 REWRITE("ShaderPreprocessorLexer::TryNulTransition", 0xcbbca0, shader_lexer_try_nul_original, (void *)&forever_shader_lexer_try_nul_regs, &g_flex_steps);
 static const uint8_t scanner_lexer_try_nul_original[] = {0x56, 0x8d, 0x0c, 0x00, 0x0f, 0xbf, 0xb1, 0xa8, 0x81, 0xfa, 0x00};
 REWRITE("ScannerLexer::TryNulTransition", 0xc09670, scanner_lexer_try_nul_original, (void *)&forever_scanner_lexer_try_nul_regs, &g_flex_steps);
+
+// ---- Kept interfaces: a holder's reference {+4 handle, +0x14 kept, +0x18 flag} looked up once, then something of it ------
+// (ref_interface, wave.h). Each names where its reference starts in the holder.
+static volatile long g_kept_parts;
+// Labels::Shared46D850 (0x46D850): the interface (id 0x1342768) of the shared object's (0x12F0028) reference at +0x44.
+static void *__cdecl labels_shared_part() {
+    g_kept_parts++;
+    return ref_interface<0x1342768>(*(uint8_t **)0x12f0028 + 0x44);
+}
+// Stall::ItemValue4DF150 (0x4DF150): of the part (id 0x12F4B54, reference +0x40), +0x388 for kind 1 or +0x380 for kind 0
+// (the kind at +0x25C); 0 for others or without a part.
+static uint32_t __thiscall stall_item_value(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f4b54>(self + 0x40);
+    const int32_t kind = *(const int32_t *)(self + 0x25c);
+    if (!p) return 0;
+    if (kind == 1) return *(const uint32_t *)(p + 0x388);
+    if (kind == 0) return *(const uint32_t *)(p + 0x380);
+    return 0;
+}
+// Attraction::EntryValue5317C0(n) (0x5317C0): the float +0x64 of entry n (0xE0 bytes each) of the table +0x40 of the
+// part (id 0x12F5338, reference +0x204).
+static long double __thiscall attraction_entry_value(uint8_t *self, uint32_t n) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f5338>(self + 0x204);
+    return *(const float *)(*(const uint8_t *const *)(p + 0x40) + n * 0xe0 + 0x64);
+}
+// Attraction::IsKind12_5612C0 (0x5612C0): for kinds 0x2F to 0x31 (+0x60), whether the part (id 0x12F5544, reference +0x44)
+// has 12 at +0x38C; 0 for other kinds (not looked up).
+static uint32_t __thiscall attraction_is_kind12(uint8_t *self) {
+    g_kept_parts++;
+    const int32_t kind = *(const int32_t *)(self + 0x60);
+    if (kind != 0x2f && kind != 0x30 && kind != 0x31) return 0;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f5544>(self + 0x44);
+    return *(const int32_t *)(p + 0x38c) == 0xc;
+}
+// Holder::Offset5644E0 (0x5644E0): the part's (id 0x12F5638, reference +0xD8) +0x11C plus the holder's +0xBC.
+static uint32_t __thiscall holder_offset_5644e0(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f5638>(self + 0xd8);
+    return *(const uint32_t *)(p + 0x11c) + *(const uint32_t *)(self + 0xbc);
+}
+// Holder::Value5A5280(out) (0x5A5280): out gets the part's (id 0x12F54E0, reference +0x360) +0xB0; gives out.
+static uint32_t *__thiscall holder_value_5a5280(uint8_t *self, uint32_t *out) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f54e0>(self + 0x360);
+    *out = *(const uint32_t *)(p + 0xb0);
+    return out;
+}
+// TrackPiece::Matrix5C0720(out) (0x5C0720): out gets the 16 dwords (a matrix) at +0xF0 of the part (id 0x130B5C8,
+// reference +0x94); gives out.
+static uint32_t *__thiscall track_piece_matrix(uint8_t *self, uint32_t *out) {
+    g_kept_parts++;
+    const uint32_t *const m = (const uint32_t *)((const uint8_t *)ref_interface<0x130b5c8>(self + 0x94) + 0xf0);
+    for (int i = 0; i < 16; i++) out[i] = m[i];
+    return out;
+}
+// AttractionPerson::Slot5EBEB0 (0x5EBEB0): the slot (+0x11C), mirrored (1 - slot) when the part (id 0x12F5608, reference
+// +0x100) has its flag +0x190 set and the slot is below 2.
+static int32_t __thiscall attraction_person_slot(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f5608>(self + 0x100);
+    const int32_t slot = *(const int32_t *)(self + 0x11c);
+    if (p[0x190] && slot < 2) return 1 - slot;
+    return slot;
+}
+// Holder::Shared66BBB0(out) (0x66BBB0): out gets the part's (id 0x12F4B34, reference +0x164) shared object +0xB8, its
+// count (+0) raised; gives out.
+static uint32_t **__thiscall holder_shared_66bbb0(uint8_t *self, uint32_t **out) {
+    g_kept_parts++;
+    uint32_t *const o = *(uint32_t **)((uint8_t *)ref_interface<0x12f4b34>(self + 0x164) + 0xb8);
+    *out = o;
+    ++*o;
+    return out;
+}
+// SceneryBehaviour::Entry81F4D0 (0x81F4D0): the interface (id 0x130B540) of the reference that is entry +0x88 (0x1C bytes
+// each) of the table +0x48.
+static void *__thiscall scenery_behaviour_entry(uint8_t *self) {
+    g_kept_parts++;
+    return ref_interface<0x130b540>(*(uint8_t **)(self + 0x48) + *(int32_t *)(self + 0x88) * 0x1c);
+}
+// Holder::OffsetAB1650 (0xAB1650): the part's (id 0x13CE028, reference +0x198) +0x6C plus the holder's +0x138.
+static uint32_t __thiscall holder_offset_ab1650(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce028>(self + 0x198);
+    return *(const uint32_t *)(p + 0x6c) + *(const uint32_t *)(self + 0x138);
+}
+// Interface44c::Get (0xB36E30): +0x2C of what +0x54 of the part (id 0x13CE94C, reference +0x40) points to.
+static uint32_t __thiscall interface44c_get(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce94c>(self + 0x40);
+    return *(const uint32_t *)(*(const uint8_t *const *)(p + 0x54) + 0x2c);
+}
+// WildAnimal::Interface60 (0xB448B0): the part (id 0x13D0168, reference +0x5C) plus 0x50.
+static uint8_t *__thiscall wild_animal_interface60(uint8_t *self) {
+    g_kept_parts++;
+    return (uint8_t *)ref_interface<0x13d0168>(self + 0x5c) + 0x50;
+}
+// Interface44c::ByKindB44CD0 (0xB44CD0): of what +0x54 of the part (id 0x13CE94C, reference +0x40) points to, the dword
+// +0x18, +0x1C, +0x20 or +0x24 for kinds 0-3 (+0xA4); 0 for others.
+static uint32_t __thiscall interface44c_by_kind(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce94c>(self + 0x40);
+    const uint8_t *const q = *(const uint8_t *const *)(p + 0x54);
+    const uint32_t kind = *(const uint32_t *)(self + 0xa4);
+    return kind <= 3 ? *(const uint32_t *)(q + 0x18 + kind * 4) : 0;
+}
+// Animal::CheckB58950 (0xB58950): null when already checked (+0x134); else marks it checked and gives the part (id
+// 0x13CE864, reference +0x118).
+static void *__thiscall animal_check(uint8_t *self) {
+    g_kept_parts++;
+    if (self[0x134]) return nullptr;
+    self[0x134] = 1;
+    return ref_interface<0x13ce864>(self + 0x118);
+}
+// Holder::HasBothBAD4D0 (0xBAD4D0): 1 when there is a part (id 0x13D05FC, reference +0x1B0) and +0x1D8 isn't 0.
+static uint32_t __thiscall holder_has_both(uint8_t *self) {
+    g_kept_parts++;
+    return ref_interface<0x13d05fc>(self + 0x1b0) && *(const int32_t *)(self + 0x1d8) ? 1 : 0;
+}
+static const uint8_t labels_shared_part_original[] = {0x57, 0x8b, 0x3d, 0x28, 0x00, 0x2f, 0x01, 0x8a, 0x47, 0x5c};
+REWRITE("Labels::Shared46D850", 0x46d850, labels_shared_part_original, &labels_shared_part, &g_kept_parts);
+static const uint8_t stall_item_value_original[] = {0x56, 0x8b, 0xf1, 0x8a, 0x46, 0x58, 0x84, 0xc0};
+REWRITE("Stall::ItemValue4DF150", 0x4df150, stall_item_value_original, &stall_item_value, &g_kept_parts);
+static const uint8_t attraction_entry_value_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0x1c, 0x02, 0x00, 0x00};
+REWRITE("Attraction::EntryValue5317C0", 0x5317c0, attraction_entry_value_original, &attraction_entry_value, &g_kept_parts);
+static const uint8_t attraction_is_kind12_original[] = {0x57, 0x8b, 0xf9, 0x8b, 0x47, 0x60, 0x83, 0xf8, 0x2f};
+REWRITE("Attraction::IsKind12_5612C0", 0x5612c0, attraction_is_kind12_original, &attraction_is_kind12, &g_kept_parts);
+static const uint8_t holder_offset_5644e0_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0xf0, 0x00, 0x00, 0x00};
+REWRITE("Holder::Offset5644E0", 0x5644e0, holder_offset_5644e0_original, &holder_offset_5644e0, &g_kept_parts);
+static const uint8_t holder_value_5a5280_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0x78, 0x03, 0x00, 0x00};
+REWRITE("Holder::Value5A5280", 0x5a5280, holder_value_5a5280_original, &holder_value_5a5280, &g_kept_parts);
+static const uint8_t track_piece_matrix_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0xac, 0x00, 0x00, 0x00};
+REWRITE("TrackPiece::Matrix5C0720", 0x5c0720, track_piece_matrix_original, &track_piece_matrix, &g_kept_parts);
+static const uint8_t attraction_person_slot_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0x18, 0x01, 0x00, 0x00};
+REWRITE("AttractionPerson::Slot5EBEB0", 0x5ebeb0, attraction_person_slot_original, &attraction_person_slot, &g_kept_parts);
+static const uint8_t holder_shared_66bbb0_original[] = {0x51, 0x57, 0x8b, 0xf9, 0x8a, 0x87, 0x7c, 0x01, 0x00, 0x00};
+REWRITE("Holder::Shared66BBB0", 0x66bbb0, holder_shared_66bbb0_original, &holder_shared_66bbb0, &g_kept_parts);
+static const uint8_t scenery_behaviour_entry_original[] = {0x8b, 0x51, 0x48, 0x56, 0x8b, 0xb1, 0x88, 0x00, 0x00, 0x00};
+REWRITE("SceneryBehaviour::Entry81F4D0", 0x81f4d0, scenery_behaviour_entry_original, &scenery_behaviour_entry, &g_kept_parts);
+static const uint8_t holder_offset_ab1650_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0xb0, 0x01, 0x00, 0x00};
+REWRITE("Holder::OffsetAB1650", 0xab1650, holder_offset_ab1650_original, &holder_offset_ab1650, &g_kept_parts);
+static const uint8_t interface44c_get_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x47, 0x58, 0x84, 0xc0};
+REWRITE("Interface44c::Get", 0xb36e30, interface44c_get_original, &interface44c_get, &g_kept_parts);
+static const uint8_t wild_animal_interface60_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x47, 0x74, 0x84, 0xc0};
+REWRITE("WildAnimal::Interface60", 0xb448b0, wild_animal_interface60_original, &wild_animal_interface60, &g_kept_parts);
+static const uint8_t interface44c_by_kind_original[] = {0x56, 0x8b, 0xf1, 0x8a, 0x46, 0x58, 0x84, 0xc0};
+REWRITE("Interface44c::ByKindB44CD0", 0xb44cd0, interface44c_by_kind_original, &interface44c_by_kind, &g_kept_parts);
+static const uint8_t animal_check_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0x34, 0x01, 0x00, 0x00};
+REWRITE("Animal::CheckB58950", 0xb58950, animal_check_original, &animal_check, &g_kept_parts);
+static const uint8_t holder_has_both_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0xc8, 0x01, 0x00, 0x00};
+REWRITE("Holder::HasBothBAD4D0", 0xbad4d0, holder_has_both_original, &holder_has_both, &g_kept_parts);
+
+// Ride::Slot5F19C0(slot, limit) (0x5F19C0): whether the part (id 0x12F565C) of the slot's reference, +0x48 for slot -2,
+// +0x64 for -1, else entry slot (0x1C bytes) of the table +0x40, has its float +0x128 at or above limit (1 without a part).
+static uint32_t __thiscall ride_slot_at_least(uint8_t *self, int32_t slot, float limit) {
+    g_kept_parts++;
+    uint8_t *const ref = slot == -2 ? self + 0x48 : slot == -1 ? self + 0x64 : *(uint8_t **)(self + 0x40) + slot * 0x1c;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x12f565c>(ref);
+    if (!p) return 1;
+    return *(const float *)(p + 0x128) >= limit ? 1 : 0;
+}
+// SceneryBehaviour::Check81FAF0(from, to) (0x81FAF0): true when to is from or the next of four after it (C's remainder,
+// so from -2 gives -1); else whether entry `to` (0x1C bytes from +0x6C) has a part (id 0x130B540).
+static bool __thiscall scenery_behaviour_check(uint8_t *self, int32_t from, int32_t to) {
+    g_kept_parts++;
+    if (from == to || to == (int32_t)((uint32_t)from + 1) % 4) return true;   // (wrapping past the largest, as the game does)
+    return ref_interface<0x130b540>(self + 0x6c + to * 0x1c) != nullptr;
+}
+// IndexedTable::Entry(n) (0xA9F090): for n from +0x1C to +0x20, the part (id 0x13CE3D8) of reference n - first (0x1C
+// bytes each, from +0x24); null outside.
+static void *__thiscall indexed_table_entry(uint8_t *self, int32_t n) {
+    g_kept_parts++;
+    const int32_t first = *(const int32_t *)(self + 0x1c);
+    if (n < first || n > *(const int32_t *)(self + 0x20)) return nullptr;
+    return ref_interface<0x13ce3d8>(*(uint8_t **)(self + 0x24) + (n - first) * 0x1c);
+}
+// Animal::EntryAE1090(n) (0xAE1090): the part (id 0x13CE570) of reference n (0x1C bytes each) of the table at +0.
+static void *__thiscall animal_entry(uint8_t *self, int32_t n) {
+    g_kept_parts++;
+    return ref_interface<0x13ce570>(*(uint8_t **)self + n * 0x1c);
+}
+// WildAnimal::ValueB44EF0 (0xB44EF0): +0x54 of the part (id 0x13CE94C, reference +0x40).
+static uint32_t __thiscall wild_animal_value(uint8_t *self) {
+    g_kept_parts++;
+    return *(const uint32_t *)((const uint8_t *)ref_interface<0x13ce94c>(self + 0x40) + 0x54);
+}
+// Track::CountBAD550 (0xBAD550): with two entries or more (+0x1D8), the part (id 0x130BBEC) of the reference +0x1D4 points
+// to; null otherwise.
+static void *__thiscall track_first_part(uint8_t *self) {
+    g_kept_parts++;
+    if (*(const int32_t *)(self + 0x1d8) <= 1) return nullptr;
+    return ref_interface<0x130bbec>(*(uint8_t **)(self + 0x1d4));
+}
+// TrackPiece::Time5C17F0 (0x5C17F0): through the part (id 0x130B5C8, reference +0x94): its +0x84, that one's +0xF4, the
+// list it points to: the float +4 of the first item's (+8) data, when all are there and the piece's +0x220 isn't
+// negative; else 0xF268F0's.
+static long double __thiscall track_piece_time(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x130b5c8>(self + 0x94);
+    const uint8_t *const a = *(const uint8_t *const *)(p + 0x84);
+    if (a && *(const int32_t *)(self + 0x220) >= 0) {
+        const uint8_t *const *const list = *(const uint8_t *const *const *)(a + 0xf4);
+        if (list) {
+            const uint8_t *const first = *list;
+            if (*(const uint32_t *)first && first) return *(const float *)(*(const uint8_t *const *)(first + 8) + 4);
+        }
+    }
+    return *(const float *)0xf268f0;
+}
+static const uint8_t ride_slot_at_least_original[] = {0x8b, 0x44, 0x24, 0x04, 0x83, 0xf8, 0xfe, 0x56};
+REWRITE("Ride::Slot5F19C0", 0x5f19c0, ride_slot_at_least_original, &ride_slot_at_least, &g_kept_parts);
+static const uint8_t scenery_behaviour_check_original[] = {0x8b, 0x54, 0x24, 0x04, 0x8b, 0x44, 0x24, 0x08};
+REWRITE("SceneryBehaviour::Check81FAF0", 0x81faf0, scenery_behaviour_check_original, &scenery_behaviour_check, &g_kept_parts);
+static const uint8_t indexed_table_entry_original[] = {0x8b, 0x51, 0x1c, 0x8b, 0x44, 0x24, 0x04, 0x3b, 0xc2};
+REWRITE("IndexedTable::Entry", 0xa9f090, indexed_table_entry_original, &indexed_table_entry, &g_kept_parts);
+static const uint8_t animal_entry_original[] = {0x8b, 0x11, 0x56, 0x8b, 0x74, 0x24, 0x08, 0x6b, 0xf6, 0x1c};
+REWRITE("Animal::EntryAE1090", 0xae1090, animal_entry_original, &animal_entry, &g_kept_parts);
+static const uint8_t wild_animal_value_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x47, 0x58, 0x84, 0xc0};
+REWRITE("WildAnimal::ValueB44EF0", 0xb44ef0, wild_animal_value_original, &wild_animal_value, &g_kept_parts);
+static const uint8_t track_first_part_original[] = {0x83, 0xb9, 0xd8, 0x01, 0x00, 0x00, 0x01, 0x7e, 0x57};
+REWRITE("Track::CountBAD550", 0xbad550, track_first_part_original, &track_first_part, &g_kept_parts);
+static const uint8_t track_piece_time_original[] = {0x57, 0x8b, 0xf9, 0x8a, 0x87, 0xac, 0x00, 0x00, 0x00};
+REWRITE("TrackPiece::Time5C17F0", 0x5c17f0, track_piece_time_original, &track_piece_time, &g_kept_parts);
+
+// SceneryBehaviour::Part81FB70(n) (0x81FB70): the part (id 0x130B540) of reference n (0x1C bytes from +0x6C), unless it
+// has 1 at +0x100 (then null).
+static void *__thiscall scenery_behaviour_part(uint8_t *self, int32_t n) {
+    g_kept_parts++;
+    uint8_t *const p = (uint8_t *)ref_interface<0x130b540>(self + 0x6c + n * 0x1c);
+    return p && *(const int32_t *)(p + 0x100) != 1 ? p : nullptr;
+}
+// Animal::SetADF440(v) (0xADF440): sets +0xB4 to v; when v is below 0, or above the limit (+0x44) of the part (id
+// 0x13CE508, reference +0xC0, only looked up for v from 0), +0xB4 goes back to 0 and +0xB0 is cleared.
+static void __thiscall animal_set(uint8_t *self, float v) {
+    g_kept_parts++;
+    *(float *)(self + 0xb4) = v;
+    if (v < *(const float *)0xf264e0 || *(const float *)(self + 0xb4) > *(const float *)((const uint8_t *)ref_interface<0x13ce508>(self + 0xc0) + 0x44)) {
+        *(uint32_t *)(self + 0xb4) = 0;
+        self[0xb0] = 0;
+    }
+}
+// The passes over a table of references (each looked up once): how many have a part, sums of their values, ...
+// Animals::PassA893B0 (0xA893B0): how many of the references (+0xCC, 0x1C bytes, count +0xD0) have a part (id 0x13CDE74).
+static int32_t __thiscall animals_count_parts(uint8_t *self) {
+    g_kept_parts++;
+    int32_t n = 0;
+    for (int32_t i = 0; i < *(const int32_t *)(self + 0xd0); i++)
+        if (ref_interface<0x13cde74>(*(uint8_t **)(self + 0xcc) + i * 0x1c)) n++;
+    return n;
+}
+// Animal::CountAA08E0 (0xAA08E0): how many entries (+0x30, 0x2C bytes, count +0x34; the reference at +0x10 of each) have
+// a part (id 0x13CDF10) and a positive first value.
+static int32_t __thiscall animal_count_positive(uint8_t *self) {
+    g_kept_parts++;
+    int32_t n = 0;
+    for (int32_t i = 0; i < *(const int32_t *)(self + 0x34); i++) {
+        if (!ref_interface<0x13cdf10>(*(uint8_t **)(self + 0x30) + i * 0x2c + 0x10)) continue;
+        if (*(const int32_t *)(*(uint8_t **)(self + 0x30) + i * 0x2c) > 0) n++;
+    }
+    return n;
+}
+// Animals::PassAE17B0 (0xAE17B0): the sum (kept as a float) of the floats +0x54 of the parts (id 0x13CE570) of the
+// references (+0x40, 0x1C bytes, count +0x4C).
+static long double __thiscall animals_sum_54(uint8_t *self) {
+    g_kept_parts++;
+    volatile float sum = 0;
+    for (int32_t i = 0; i < *(const int32_t *)(self + 0x4c); i++)
+        sum = (float)((long double)sum + *(const float *)((const uint8_t *)ref_interface<0x13ce570>(*(uint8_t **)(self + 0x40) + i * 0x1c) + 0x54));
+    return sum;
+}
+// The animal's references (+0x60, 0x1C bytes, count +0x64) to parts with the id 0x13CE704:
+// Animal::PassB89570 (0xB89570): whether every one has a part whose +0x94 equals its +0x90.
+static bool __thiscall animal_all_full(uint8_t *self) {
+    g_kept_parts++;
+    for (int32_t i = 0; i < *(const int32_t *)(self + 0x64); i++) {
+        const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce704>(*(uint8_t **)(self + 0x60) + i * 0x1c);
+        if (!p || *(const int32_t *)(p + 0x94) != *(const int32_t *)(p + 0x90)) return false;
+    }
+    return true;
+}
+// Animals::PassB89610 (0xB89610): the sum of their +0x94 (those without a part adding nothing).
+static int32_t __thiscall animal_sum_94(uint8_t *self) {
+    g_kept_parts++;
+    uint32_t sum = 0;
+    for (int32_t i = 0; i < *(const int32_t *)(self + 0x64); i++) {
+        const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce704>(*(uint8_t **)(self + 0x60) + i * 0x1c);
+        if (p) sum += *(const uint32_t *)(p + 0x94);
+    }
+    return (int32_t)sum;
+}
+// Animals::PassB896B0 (0xB896B0): the sum of their +0x90, 3 for each without a part.
+static int32_t __thiscall animal_sum_90(uint8_t *self) {
+    g_kept_parts++;
+    uint32_t sum = 0;
+    for (int32_t i = 0; i < *(const int32_t *)(self + 0x64); i++) {
+        const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce704>(*(uint8_t **)(self + 0x60) + i * 0x1c);
+        sum += p ? *(const uint32_t *)(p + 0x90) : 3;
+    }
+    return (int32_t)sum;
+}
+static const uint8_t scenery_behaviour_part_original[] = {0x8b, 0x44, 0x24, 0x04, 0x6b, 0xc0, 0x1c, 0x57};
+REWRITE("SceneryBehaviour::Part81FB70", 0x81fb70, scenery_behaviour_part_original, &scenery_behaviour_part, &g_kept_parts);
+static const uint8_t animal_set_original[] = {0xd9, 0x44, 0x24, 0x04, 0x8b, 0x44, 0x24, 0x04};
+REWRITE("Animal::SetADF440", 0xadf440, animal_set_original, &animal_set, &g_kept_parts);
+static const uint8_t animals_count_parts_original[] = {0x83, 0xec, 0x08, 0x55, 0x8b, 0xe9, 0x8b, 0x8d, 0xd0, 0x00, 0x00, 0x00};
+REWRITE("Animals::PassA893B0", 0xa893b0, animals_count_parts_original, &animals_count_parts, &g_kept_parts);
+static const uint8_t animal_count_positive_original[] = {0x83, 0xec, 0x08, 0x55, 0x8b, 0xe9, 0x8b, 0x4d, 0x34};
+REWRITE("Animal::CountAA08E0", 0xaa08e0, animal_count_positive_original, &animal_count_positive, &g_kept_parts);
+static const uint8_t animals_sum_54_original[] = {0x83, 0xec, 0x08, 0x53, 0x55, 0x8b, 0xe9, 0x8b, 0x45, 0x4c};
+REWRITE("Animals::PassAE17B0", 0xae17b0, animals_sum_54_original, &animals_sum_54, &g_kept_parts);
+static const uint8_t animal_all_full_original[] = {0x51, 0x53, 0x55, 0x8b, 0xe9, 0x8b, 0x45, 0x64};
+REWRITE("Animal::PassB89570", 0xb89570, animal_all_full_original, &animal_all_full, &g_kept_parts);
+static const uint8_t animal_sum_94_original[] = {0x83, 0xec, 0x08, 0x55, 0x8b, 0xe9, 0x8b, 0x4d, 0x64};
+REWRITE("Animals::PassB89610", 0xb89610, animal_sum_94_original, &animal_sum_94, &g_kept_parts);
+static const uint8_t animal_sum_90_original[] = {0x83, 0xec, 0x08, 0x55, 0x8b, 0xe9, 0x8b, 0x4d, 0x64};
+REWRITE("Animals::PassB896B0", 0xb896b0, animal_sum_90_original, &animal_sum_90, &g_kept_parts);
+
+// Lists of references: nodes {+0 next, +8 the reference}, the list ending at a node whose next is null (not visited).
+template <typename F> static inline uint8_t **kept_list_find(uint8_t **node, F f) {
+    for (; *node; node = (uint8_t **)*node)
+        if (f(node)) return node;
+    return nullptr;
+}
+// Ride::List54C380(key) (0x54C380): marks (bit 2 of +0x40) the parts (id 0x12F5264) of the list +0x48 whose +0x48 is key's
+// +4.
+static void __thiscall ride_mark_matching(uint8_t *self, const uint8_t *key) {
+    g_kept_parts++;
+    kept_list_find(*(uint8_t ***)(self + 0x48), [&](uint8_t **n) {
+        uint8_t *const p = (uint8_t *)ref_interface<0x12f5264>(n[2]);
+        if (p && *(const uint32_t *)(p + 0x48) == *(const uint32_t *)(key + 4)) *(uint32_t *)(p + 0x40) |= 2;
+        return false;
+    });
+}
+// Ride::LookUp54DE70(list, unused) (0x54DE70, this unused): looks up the parts (id 0x12F5294) of all the list's
+// references.
+static void __thiscall ride_look_up_all(void *, uint8_t ***list, uint32_t) {
+    g_kept_parts++;
+    kept_list_find(*list, [](uint8_t **n) {
+        ref_interface<0x12f5294>(n[2]);
+        return false;
+    });
+}
+// Ride::List591C20(part) (0x591C20): the node of the list +0x208 whose part (id 0x134288C) is the one given, or null.
+static uint8_t **__thiscall ride_node_of(uint8_t *self, void *part) {
+    g_kept_parts++;
+    return kept_list_find(*(uint8_t ***)(self + 0x208), [&](uint8_t **n) { return ref_interface<0x134288c>(n[2]) == part; });
+}
+// Ride::List5924D0 (0x5924D0): how many in the list +0x220 have a part (id 0x13427CC) of kind 5 (+0x54).
+static int32_t __thiscall ride_count_kind5(uint8_t *self) {
+    g_kept_parts++;
+    int32_t count = 0;
+    kept_list_find(*(uint8_t ***)(self + 0x220), [&](uint8_t **n) {
+        if (*(const int32_t *)((const uint8_t *)ref_interface<0x13427cc>(n[2]) + 0x54) == 5) count++;
+        return false;
+    });
+    return count;
+}
+// Scenery::Check8B2170(object) (0x8B2170): for an object that is on (+0x544), the reference in the list +0x64 whose part
+// (id 0x130654C) it is (null references skipped); null otherwise.
+static uint8_t *__thiscall scenery_reference_of(uint8_t *self, uint8_t *object) {
+    g_kept_parts++;
+    if (!object[0x544]) return nullptr;
+    uint8_t **const n = kept_list_find(*(uint8_t ***)(self + 0x64), [&](uint8_t **n) { return n[2] && ref_interface<0x130654c>(n[2]) == object; });
+    return n ? n[2] : nullptr;
+}
+// Path::ClearMarks92BE40 (0x92BE40): clears bit 0x10 of +0x40 of the parts (id 0x133A158) of the list +0x6C.
+static void __thiscall path_clear_marks(uint8_t *self) {
+    g_kept_parts++;
+    kept_list_find(*(uint8_t ***)(self + 0x6c), [](uint8_t **n) {
+        *(uint32_t *)((uint8_t *)ref_interface<0x133a158>(n[2]) + 0x40) &= ~0x10u;
+        return false;
+    });
+}
+// Record::Shared98AE10(any) (0x98AE10, any in cl): whether one of the records of the shared list (0x10F0CE8) that are on
+// (+0xFC) is found: any one when `any`, else one without a part (id 0x13CE5EC, reference +0x98).
+static bool __fastcall record_shared_any(uint32_t any) {
+    g_kept_parts++;
+    return kept_list_find(*(uint8_t ***)0x10f0ce8, [&](uint8_t **n) {
+               uint8_t *const o = n[2];
+               return o[0xfc] && ((uint8_t)any || !ref_interface<0x13ce5ec>(o + 0x98));
+           }) != nullptr;
+}
+// Animal::PlaceAC5CA0 / PlaceAC5D10 (0xAC5CA0, 0xAC5D10): from the part (id 0x13CE3BC, reference +4) and the animal's number
+// (byte +0x21): 3 x +0x128 plus the number's remainder by 3, and 3 x +0x12C less a third of the number plus 2.
+static int32_t __thiscall animal_place_ac5ca0(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce3bc>(self + 4);
+    return (int32_t)(*(const uint32_t *)(p + 0x128) * 3 + self[0x21] % 3);
+}
+static int32_t __thiscall animal_place_ac5d10(uint8_t *self) {
+    g_kept_parts++;
+    const uint8_t *const p = (const uint8_t *)ref_interface<0x13ce3bc>(self + 4);
+    return (int32_t)(*(const uint32_t *)(p + 0x12c) * 3 - self[0x21] / 3 + 2);
+}
+static const uint8_t ride_mark_matching_original[] = {0x8b, 0x41, 0x48, 0x83, 0x38, 0x00, 0x74, 0x77};
+REWRITE("Ride::List54C380", 0x54c380, ride_mark_matching_original, &ride_mark_matching, &g_kept_parts);
+static const uint8_t ride_look_up_all_original[] = {0x8b, 0x44, 0x24, 0x04, 0x55, 0x8b, 0x28, 0x83, 0x7d, 0x00, 0x00};
+REWRITE("Ride::LookUp54DE70", 0x54de70, ride_look_up_all_original, &ride_look_up_all, &g_kept_parts);
+static const uint8_t ride_node_of_original[] = {0x8b, 0x81, 0x08, 0x02, 0x00, 0x00, 0x83, 0x38, 0x00};
+REWRITE("Ride::List591C20", 0x591c20, ride_node_of_original, &ride_node_of, &g_kept_parts);
+static const uint8_t ride_count_kind5_original[] = {0x8b, 0x81, 0x20, 0x02, 0x00, 0x00, 0x53, 0x56};
+REWRITE("Ride::List5924D0", 0x5924d0, ride_count_kind5_original, &ride_count_kind5, &g_kept_parts);
+static const uint8_t scenery_reference_of_original[] = {0x8b, 0x44, 0x24, 0x04, 0x8a, 0x90, 0x44, 0x05, 0x00, 0x00};
+REWRITE("Scenery::Check8B2170", 0x8b2170, scenery_reference_of_original, &scenery_reference_of, &g_kept_parts);
+static const uint8_t path_clear_marks_original[] = {0x55, 0x8b, 0x69, 0x6c, 0x83, 0x7d, 0x00, 0x00};
+REWRITE("Path::ClearMarks92BE40", 0x92be40, path_clear_marks_original, &path_clear_marks, &g_kept_parts);
+static const uint8_t record_shared_any_original[] = {0xa1, 0xe8, 0x0c, 0x0f, 0x01, 0x53, 0x55, 0x8a, 0xd9};
+REWRITE("Record::Shared98AE10", 0x98ae10, record_shared_any_original, &record_shared_any, &g_kept_parts);
+static const uint8_t animal_place_ac5ca0_original[] = {0x56, 0x57, 0x8b, 0xf9, 0x8a, 0x47, 0x1c, 0x84, 0xc0};
+REWRITE("Animal::PlaceAC5CA0", 0xac5ca0, animal_place_ac5ca0_original, &animal_place_ac5ca0, &g_kept_parts);
+static const uint8_t animal_place_ac5d10_original[] = {0x56, 0x57, 0x8b, 0xf9, 0x8a, 0x47, 0x1c, 0x84, 0xc0};
+REWRITE("Animal::PlaceAC5D10", 0xac5d10, animal_place_ac5d10_original, &animal_place_ac5d10, &g_kept_parts);
