@@ -2949,7 +2949,7 @@ REWRITE("Angle::Octant", 0x4412c0, angle_octant_original, &angle_octant, &g_angl
 static volatile long g_window_cases;
 static long double __stdcall window_case_a45110(uint32_t n) {
     g_window_cases++;
-    static const uint32_t at[6] = {0xa450c4, 0xf27380, 0xf8db68, 0xf8db64, 0xf79714, 0xf4c75c};
+    static const uint32_t at[6] = {0xf8db6c, 0xf27380, 0xf8db68, 0xf8db64, 0xf79714, 0xf4c75c};
     return *(const float *)(uintptr_t)(n <= 5 ? at[n] : 0xf264e0);
 }
 static const uint8_t window_case_a45110_original[] = {0x8b, 0x44, 0x24, 0x04, 0x83, 0xf8, 0x05, 0x77};

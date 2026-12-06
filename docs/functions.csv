@@ -853,7 +853,7 @@ address,size,name,callers,status
 0x443a20,179,,1,documented
 0x443ae0,142,,3,documented
 0x443b70,847,Window::MessageNumbered,2,rewritten
-0x443ee0,218,,9,documented
+0x443ee0,218,UpdateListMember::UpdateListMember,9,rewritten
 0x443fe0,60,Listener::~Listener,26,rewritten
 0x444020,102,Factory::Create,1,rewritten
 0x444090,106,,127,documented
@@ -1988,9 +1988,9 @@ address,size,name,callers,status
 0x49c8f0,106,,3,documented
 0x49c990,40,Text::Widen,0,rewritten
 0x49c9e0,6,,3,documented
-0x49ca10,45,,2,documented
+0x49ca10,45,Units::Speed49CA10,2,rewritten
 0x49cab0,13,,3,documented
-0x49cac0,159,,3,documented
+0x49cac0,159,Units::Convert,3,rewritten
 0x49cbe0,55,,2,documented
 0x49cc80,107,Members::Join49CC80,1,rewritten
 0x49ccf0,93,Members::Leave49CCF0,3,rewritten
@@ -5643,7 +5643,7 @@ address,size,name,callers,status
 0x631740,694,Window::Titled,1,rewritten
 0x631ad0,312,Destructor::Steps,13,rewritten
 0x631c20,38,,6,documented
-0x631d30,236,,12,documented
+0x631d30,236,AttractionDetails::TabAvailable,12,rewritten
 0x631ea0,277,,4,documented
 0x631fe0,38,Screen::Destroy631FE0,1,rewritten
 0x632080,107,Factory::CreateFromFields,0,rewritten
@@ -6913,7 +6913,7 @@ address,size,name,callers,status
 0x6a7fc0,387,,2,documented
 0x6a8160,30,DeletingDestructor,2,rewritten
 0x6a8180,74,Shared::AssignAt615D70,1,rewritten
-0x6a8220,172,,5,documented
+0x6a8220,172,NumberField::Update,5,rewritten
 0x6a82d0,38,Triple::Set6A4B10,81,rewritten
 0x6a8300,73,,119,documented
 0x6a8350,38,Triple::Set6A4B10,61,rewritten
@@ -9087,10 +9087,10 @@ address,size,name,callers,status
 0x774800,42,,2,documented
 0x774830,116,,1,documented
 0x7748b0,138,,1,documented
-0x774940,150,,1,documented
-0x7749e0,148,,1,documented
-0x774a80,157,,1,documented
-0x774b20,157,,1,documented
+0x774940,150,GuestGroup::MostOfMembers,1,rewritten
+0x7749e0,148,GuestGroup::AverageOfMembers4B0,1,rewritten
+0x774a80,157,GuestGroup::AverageOfMembersSlot20,1,rewritten
+0x774b20,157,GuestGroup::AverageOfMembersSlot21,1,rewritten
 0x774c60,113,,1,documented
 0x774ce0,192,,1,documented
 0x774dc0,128,,1,documented
@@ -9417,7 +9417,7 @@ address,size,name,callers,status
 0x79c010,56,Queue::DeleteAll79BFD0,1,rewritten
 0x79c050,73,Toolbar::Find79C050,1,rewritten
 0x79c0a0,256,Toolbar::Find79C0A0,4,rewritten
-0x79c1a0,314,,2,documented
+0x79c1a0,314,Park::CountBelow,2,rewritten
 0x79c2e0,1641,,3,documented
 0x79c950,525,,1,documented
 0x79cb60,223,Toolbar::Next79CB60,1,rewritten
@@ -11595,7 +11595,7 @@ address,size,name,callers,status
 0x85a5e0,61,Six::Free85A5E0,2,rewritten
 0x85a620,912,Pairs::Insert,1,rewritten
 0x85a9c0,265,Scenery::Pop85A9C0,1,rewritten
-0x85aad0,155,,1,documented
+0x85aad0,155,Arrays::Compact,1,rewritten
 0x85abc0,30,DeletingDestructor,2,rewritten
 0x85abe0,191,Destructor::Steps,2,rewritten
 0x85aca0,120,,1,documented
@@ -12812,7 +12812,7 @@ address,size,name,callers,status
 0x90b360,26,OwnedPointer::Reset,2,rewritten
 0x90b390,18,Constructor::BaseAndTable,3,rewritten
 0x90b3b0,92,Buffered::Destroy90B3B0,2,rewritten
-0x90b410,126,,1,documented
+0x90b410,126,Timers::CountDown,1,rewritten
 0x90b4a0,258,TRIVIAL_SETCAP,1,rewritten
 0x90b640,405,,1,documented
 0x90b7e0,559,,1,documented
@@ -19783,7 +19783,7 @@ address,size,name,callers,status
 0xbce1c0,10,,1053,documented
 0xbce1d0,51,,9,documented
 0xbce240,40,Text::Widen,0,rewritten
-0xbce310,121,,4,documented
+0xbce310,121,WideString::FromInt,4,rewritten
 0xbce410,1160,,2,documented
 0xbce970,89,WideString::Compare,357,rewritten
 0xbce9d0,125,Text::FindBCE9D0,15,rewritten
@@ -19877,7 +19877,7 @@ address,size,name,callers,status
 0xbd2740,64,Record::SetFields,30,rewritten
 0xbd2780,94,TypeLists::Contains,1,rewritten
 0xbd2850,69,,2,documented
-0xbd28a0,145,,4,documented
+0xbd28a0,145,Node::Unlink,4,rewritten
 0xbd2960,78,,3,documented
 0xbd29e0,68,,3,documented
 0xbd2a30,325,,2,documented
@@ -20146,7 +20146,7 @@ address,size,name,callers,status
 0xbe5b20,1170,,11,documented
 0xbe5fd0,614,,21,documented
 0xbe6380,19,,0,documented
-0xbe63b0,158,,3,documented
+0xbe63b0,158,VertexData::SetElement,3,rewritten
 0xbe6480,329,,1,documented
 0xbe6680,54,,3,documented
 0xbe66c0,102,,5,documented
@@ -20477,7 +20477,7 @@ address,size,name,callers,status
 0xbfc9c0,106,Dtor::HandlesBFC920,1,rewritten
 0xbfca60,99,Boxed::DestroyBFCA60,1,rewritten
 0xbfcb40,30,DeletingDestructor,1,rewritten
-0xbfcb60,156,,1,documented
+0xbfcb60,156,Object0FA5B08::Object0FA5B08,1,rewritten
 0xbfcc00,30,DeletingDestructor,1,rewritten
 0xbfcc20,240,,2,documented
 0xbfcd10,30,DeletingDestructor,1,rewritten
@@ -20679,8 +20679,8 @@ address,size,name,callers,status
 0xc09300,12,,2,documented
 0xc09470,47,Owned::Replace7975C0,0,rewritten
 0xc094a0,47,Owned::Replace7975C0,0,rewritten
-0xc095a0,197,,3,documented
-0xc09670,148,,1,documented
+0xc095a0,197,ScannerLexer::PreviousState,3,rewritten
+0xc09670,148,ScannerLexer::TryNulTransition,1,rewritten
 0xc09740,85,Scanner::FlushC09740,2,rewritten
 0xc097a0,26,,11,documented
 0xc099a0,77,Text::ParseC099A0,0,rewritten
@@ -22087,8 +22087,8 @@ address,size,name,callers,status
 0xca1b10,572,,1,documented
 0xca1d50,58,,0,documented
 0xca1d90,37,,3,documented
-0xca1eb0,194,,58,documented
-0xca1f80,139,,116,documented
+0xca1eb0,194,Parser::Allocate,58,rewritten
+0xca1f80,139,Parser::Free,116,rewritten
 0xca2030,46,,1,documented
 0xca2060,44,,1,documented
 0xca21b0,7,SetTable,2,rewritten
@@ -22363,7 +22363,7 @@ address,size,name,callers,status
 0xcb1966,716,,1,documented
 0xcb1cb0,7,SetTable,2,rewritten
 0xcb1d50,253,,3,documented
-0xcb1e50,216,,5,documented
+0xcb1e50,216,PixelShader11::RegisterName,5,rewritten
 0xcb1f40,557,,1,documented
 0xcb2290,11,,2,documented
 0xcb22a0,64,Words::Reset,1,rewritten
@@ -22487,8 +22487,8 @@ address,size,name,callers,status
 0xcbb940,40,,1,documented
 0xcbb970,320,,19,documented
 0xcbbb00,80,,3,documented
-0xcbbbc0,206,,3,documented
-0xcbbca0,148,,1,documented
+0xcbbbc0,206,ShaderPreprocessorLexer::PreviousState,3,rewritten
+0xcbbca0,148,ShaderPreprocessorLexer::TryNulTransition,1,rewritten
 0xcbbd70,85,Scanner::FlushC09740,2,rewritten
 0xcbbdd0,26,,11,documented
 0xcbbe20,108,Shader::ParseCBBE20,3,rewritten
