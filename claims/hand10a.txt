@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-19
+renewed: 2026-12-19
+covers: 0x5fe8a0 0x603660 0x609310 forever/src/rewrite/hand10a.cpp tools/equiv/tests/hand10a.inc
+note: the other three pages of the game options
