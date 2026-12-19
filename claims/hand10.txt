@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-19
-renewed: 2026-12-19
-covers: 0x891f40 0x8a2ef0 0x895a90 0x8ab170
-note: 

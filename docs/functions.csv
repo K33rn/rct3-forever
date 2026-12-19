@@ -12044,8 +12044,8 @@ address,size,name,callers,status
 0x8919e0,63,Bounds::Reset,1,rewritten
 0x891a20,958,,1,documented
 0x891df0,335,,1,documented
-0x891f40,15158,,1,documented
-0x895a90,27030,,1,documented
+0x891f40,15158,SceneryRenderer::CollectInstances (pass 1),1,rewritten
+0x895a90,27030,SceneryRenderer::CollectInstances (pass 2),1,rewritten
 0x89c480,361,,1,documented
 0x89c5f0,368,,1,documented
 0x89c760,24,Entries::Ask8915D0,6,rewritten
@@ -12082,8 +12082,8 @@ address,size,name,callers,status
 0x8a12e0,2811,SceneryRenderer::AddInstance,14,rewritten
 0x8a1de0,2165,SceneryRenderer::AddInstance3,3,rewritten
 0x8a2660,2181,SceneryRenderer::AddInstance2,9,rewritten
-0x8a2ef0,33271,,1,documented
-0x8ab170,11773,,1,documented
+0x8a2ef0,33271,SceneryRenderer::CollectInstances (pass 3),1,rewritten
+0x8ab170,11773,SceneryRenderer::CollectInstances (pass 4),1,rewritten
 0x8ae2d0,7,,1,documented
 0x8ae2e0,7,,3,documented
 0x8ae2f0,136,Curve::Falloff,6,rewritten
