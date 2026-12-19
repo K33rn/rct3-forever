@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-18
+renewed: 2026-12-18
+covers: 0xcbb970 0xcbab50 forever/src/rewrite/hand7.cpp tools/equiv/tests/hand7.inc
+note: hand-written batch 7 toward 30%
