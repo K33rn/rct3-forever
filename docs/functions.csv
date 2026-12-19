@@ -2975,7 +2975,7 @@ address,size,name,callers,status
 0x4f80f0,14,,1,documented
 0x4f8100,1828,,2,documented
 0x4f8830,380,,1,documented
-0x4f89e0,22524,,1,documented
+0x4f89e0,22524,TrackEditor::Build,1,rewritten
 0x4fe1f0,30,DeletingDestructor,2,rewritten
 0x4fe450,57,,0,documented
 0x4fe500,93,,6,documented
@@ -3550,7 +3550,7 @@ address,size,name,callers,status
 0x5405c0,40,,3,documented
 0x5405f0,30,DeletingDestructor,1,rewritten
 0x540610,216,,1,documented
-0x5406f0,11932,,1,documented
+0x5406f0,11932,MusicChooser::Build,1,rewritten
 0x5435a0,107,Factory::LazyWith,39,rewritten
 0x543730,211,,6,documented
 0x543840,30,DeletingDestructor,2,rewritten
@@ -5364,7 +5364,7 @@ address,size,name,callers,status
 0x609140,298,,1,documented
 0x6092c0,74,,1,documented
 0x609310,6227,,1,documented
-0x60ab70,24970,,2,documented
+0x60ab70,24970,GameOptionsDialog::Build,2,rewritten
 0x610d10,30,DeletingDestructor,3,rewritten
 0x610d30,246,,0,documented
 0x610e30,1573,,1,documented
@@ -8697,7 +8697,7 @@ address,size,name,callers,status
 0x749be0,258,ObjectArray::SetCapacity,1,rewritten
 0x749cf0,126,ObjectRef::AssignWide,1,rewritten
 0x749d70,74,,1,documented
-0x749dc0,11646,,1,documented
+0x749dc0,11646,AvatarEditor::Build,1,rewritten
 0x74ccb0,50,,1,documented
 0x74ccf0,50,,1,documented
 0x74d800,54,Group::Update74D800,6,rewritten
@@ -17161,7 +17161,7 @@ address,size,name,callers,status
 0xad12e0,101,,2,documented
 0xad1350,57,Children::EachAD1350,2,rewritten
 0xad16a0,338,,1,documented
-0xad1850,14607,,3,documented
+0xad1850,14607,LaserDesigner::Build,3,rewritten
 0xad5700,3390,Window::Titled,2,rewritten
 0xad6440,30,DeletingDestructor,3,rewritten
 0xad6460,422,Designer::OpenFiles,1,rewritten
