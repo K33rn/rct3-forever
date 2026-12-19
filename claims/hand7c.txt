@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-18
-renewed: 2026-12-18
-covers: 0xcbb7e0 0xcafe00 0xcb9410 0xcaff20 forever/src/rewrite/hand7.cpp tools/equiv/tests/hand7.inc
-note: zlib inflate
