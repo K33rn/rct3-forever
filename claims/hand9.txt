@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-19
+renewed: 2026-12-19
+covers: 0x8a0b90 0x8a12e0 0x8a1de0 0x8a2660 0x728120 0x87a7f0 0x4180e0 0x946800 0x694c10 0x85fd90 forever/src/rewrite/hand9.cpp tools/equiv/tests/hand9.inc
+note: 
