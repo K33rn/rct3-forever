@@ -1997,9 +1997,9 @@ address,size,name,callers,status
 0x49cd50,26,Word::MakeDefault49CD50,1,rewritten
 0x49cd70,26,Word::MakeDefault49CD50,1,rewritten
 0x49cd90,277,,2,documented
-0x49ceb0,248,,2,documented
+0x49ceb0,248,Text::Mode49CEB0,2,rewritten
 0x49cfb0,690,,2,documented
-0x49d270,248,,2,documented
+0x49d270,248,Text::Mode49D270,2,rewritten
 0x49d370,113,Handle::Named453340,2,rewritten
 0x49d480,250,,17,documented
 0x49d580,29,Wrapped::Construct49D580,5,rewritten
@@ -6356,7 +6356,7 @@ address,size,name,callers,status
 0x673b90,1515,,2,documented
 0x674180,349,,1,documented
 0x6742e0,201,,4,documented
-0x6743c0,1672,,1,documented
+0x6743c0,1672,ObjectFilter::Names,1,rewritten
 0x674af0,121,,1,documented
 0x674b70,2490,,2,documented
 0x675550,33,List::DeleteAll673AC0,4,rewritten
@@ -7258,7 +7258,7 @@ address,size,name,callers,status
 0x6c4990,374,,1,documented
 0x6c4b10,26,Object::GetRef,1,rewritten
 0x6c4b30,570,,1,documented
-0x6c4d80,419,,1,documented
+0x6c4d80,419,Challenge::StateName,1,rewritten
 0x6c4f40,692,,1,documented
 0x6c5210,2860,,1,documented
 0x6c5d50,246,Window::ShownName,1,rewritten
@@ -15492,7 +15492,7 @@ address,size,name,callers,status
 0xa20aa0,260,,3,documented
 0xa20bd0,46,,1,documented
 0xa20c00,30,DeletingDestructor,2,rewritten
-0xa20c50,735,,2,documented
+0xa20c50,735,TutorialSetup::TriggerNames,2,rewritten
 0xa20f90,227,,1,documented
 0xa210a0,93,,1,documented
 0xa21100,617,Window::Titled,1,rewritten
@@ -17815,7 +17815,7 @@ address,size,name,callers,status
 0xb21d30,162,,1,documented
 0xb21de0,181,,1,documented
 0xb21ea0,184,,1,documented
-0xb21f60,1058,,0,documented
+0xb21f60,1058,AnimalPlay::StateNames,0,rewritten
 0xb223d0,555,,1,documented
 0xb22600,429,,0,documented
 0xb227b0,61,Reference::Reference,0,rewritten
@@ -18204,7 +18204,7 @@ address,size,name,callers,status
 0xb4ae30,166,,1,documented
 0xb4aee0,111,,4,documented
 0xb4af50,26,,3,documented
-0xb4b290,497,,0,documented
+0xb4b290,497,AnimalCrate::StateName,0,rewritten
 0xb4b4b0,144,Reference::Copy82E860,1,rewritten
 0xb4b540,19,,1,documented
 0xb4b5c0,48,ObjectArray::Free,2,rewritten
@@ -19493,9 +19493,9 @@ address,size,name,callers,status
 0xbbec00,30,DeletingDestructor,1,rewritten
 0xbbec20,7,SetTable,1,rewritten
 0xbbec30,30,DeletingDestructor,1,rewritten
-0xbbeca0,381,,1,documented
+0xbbeca0,381,WildAnimal::GeneticStats,1,rewritten
 0xbbee40,316,,3,documented
-0xbbefa0,522,,1,documented
+0xbbefa0,522,WildAnimal::SpeciesStats,1,rewritten
 0xbbf1d0,950,,4,documented
 0xbbf5b0,1,,1,documented
 0xbbf5e0,30,DeletingDestructor,0,rewritten
@@ -20643,7 +20643,7 @@ address,size,name,callers,status
 0xc05e00,249,,4,documented
 0xc06050,51,ListNode::Unlink,1,rewritten
 0xc060f0,212,Record::Fields,1,rewritten
-0xc061d0,550,,3,documented
+0xc061d0,550,GE_Device::LoadPassShaders,3,rewritten
 0xc064a0,86,,2,documented
 0xc06500,248,,2,documented
 0xc06630,733,,4,documented
@@ -22357,7 +22357,7 @@ address,size,name,callers,status
 0xcb1360,113,,2,documented
 0xcb13e0,159,,1,documented
 0xcb1480,458,,1,documented
-0xcb1650,638,,1,documented
+0xcb1650,638,DepthOfField::DepthOfField,1,rewritten
 0xcb18d0,30,DeletingDestructor,1,rewritten
 0xcb18f0,95,,0,documented
 0xcb1966,716,,1,documented
@@ -22941,7 +22941,7 @@ address,size,name,callers,status
 0xce0540,301,,0,documented
 0xce0670,1684,,0,documented
 0xce0d10,1652,,0,documented
-0xce1390,650,,7,documented
+0xce1390,650,ShapeShaders::Load,7,rewritten
 0xce1640,34,,1,documented
 0xce1670,64,Camera::SharedCE1670,1,rewritten
 0xce16b0,103,Vector::Lerp,0,rewritten
@@ -69783,7 +69783,7 @@ address,size,name,callers,status
 0xede180,32,ModuleGlobal,1,rewritten
 0xede1f0,32,ModuleGlobal,1,rewritten
 0xede220,32,ModuleGlobal,1,rewritten
-0xede240,192,,1,documented
+0xede240,192,FountainKinds::Names,1,rewritten
 0xede320,91,Start::Name,1,rewritten
 0xede3a0,32,ModuleGlobal,1,rewritten
 0xede3d0,91,Start::Name,1,rewritten
@@ -70105,7 +70105,7 @@ address,size,name,callers,status
 0xee6170,32,ModuleGlobal,1,rewritten
 0xee6190,91,Start::Name,1,rewritten
 0xee6220,32,ModuleGlobal,1,rewritten
-0xee6240,432,,1,documented
+0xee6240,432,ParkThemes::Names,1,rewritten
 0xee6410,108,Start::ClassDescription,1,rewritten
 0xee6480,91,Start::Name,1,rewritten
 0xee64e0,32,ModuleGlobal,1,rewritten
@@ -70694,7 +70694,7 @@ address,size,name,callers,status
 0xf03780,91,Start::Name,1,rewritten
 0xf037e0,91,Start::Name,1,rewritten
 0xf03840,32,ModuleGlobal,1,rewritten
-0xf03880,240,,1,documented
+0xf03880,240,TexCoords::Names,1,rewritten
 0xf039f0,32,ModuleGlobal,1,rewritten
 0xf03a80,32,ModuleGlobal,1,rewritten
 0xf03bf0,32,ModuleGlobal,1,rewritten
@@ -70740,7 +70740,7 @@ address,size,name,callers,status
 0xf13be0,91,Start::Name,1,rewritten
 0xf13c40,32,ModuleGlobal,1,rewritten
 0xf13ce0,32,ModuleGlobal,1,rewritten
-0xf13da0,1536,,1,documented
+0xf13da0,1536,AnimalAnimations::Names,1,rewritten
 0xf14420,32,ModuleGlobal,1,rewritten
 0xf14480,32,ModuleGlobal,1,rewritten
 0xf144c0,32,ModuleGlobal,1,rewritten
