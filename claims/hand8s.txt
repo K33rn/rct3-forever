@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-18
+renewed: 2026-12-18
+covers: 0x97b6f0 forever/src/rewrite/hand8.cpp tools/equiv/tests/hand8.inc
+note: water find
