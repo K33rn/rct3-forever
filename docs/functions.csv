@@ -6759,7 +6759,7 @@ address,size,name,callers,status
 0x69b690,388,,3,documented
 0x69b820,14,,1,documented
 0x69b830,488,,0,documented
-0x69ba20,4165,,6,documented
+0x69ba20,4165,Language::FromName,6,rewritten
 0x69cac0,555,,3,documented
 0x69ccf0,594,,2,documented
 0x69cf50,52,,4,documented
@@ -7390,7 +7390,7 @@ address,size,name,callers,status
 0x6d1060,109,Make::FromArgs6D1060,1,rewritten
 0x6d10d0,400,,2,documented
 0x6d1260,693,,1,documented
-0x6d1540,6539,,1,documented
+0x6d1540,6539,CoasterCondition::Describe,1,rewritten
 0x6d2f00,115,WideText::CopyOf(object),1,rewritten
 0x6d2f80,115,WideText::CopyOf(object),1,rewritten
 0x6d3000,115,WideText::CopyOf(object),1,rewritten
@@ -13000,7 +13000,7 @@ address,size,name,callers,status
 0x923a90,237,,2,documented
 0x923c60,305,,1,documented
 0x923e10,124,Panel::Dtor923E10,1,rewritten
-0x923f60,4026,,5,documented
+0x923f60,4026,Waterfall::CreationFailureText,5,rewritten
 0x924f60,326,,1,documented
 0x9250b0,126,ObjectRef::Assign,1,rewritten
 0x925130,61,Reference::Reference,0,rewritten
@@ -16017,7 +16017,7 @@ address,size,name,callers,status
 0xa5c090,264,,1,documented
 0xa5c1a0,79,,6,documented
 0xa5c1f0,107,,1,documented
-0xa5c260,1469,,3,documented
+0xa5c260,1469,Texts::LookupA5C260,3,rewritten
 0xa5c8a0,167,,1,documented
 0xa5c970,587,,0,documented
 0xa5cbf0,320,,1,documented
@@ -16870,7 +16870,7 @@ address,size,name,callers,status
 0xab5e10,153,ObjectArray::Resize,3,rewritten
 0xab5f10,236,,4,documented
 0xab6000,79,,5,documented
-0xab6050,8407,,14,documented
+0xab6050,8407,PoolComplex::ColoursAB6050,14,rewritten
 0xab8210,3040,,1,documented
 0xab8df0,26,,0,documented
 0xab8e10,48,ObjectArray::Free,2,rewritten
@@ -19379,7 +19379,7 @@ address,size,name,callers,status
 0xbb42a0,433,Names::FromText,0,rewritten
 0xbb4460,390,,10,documented
 0xbb45f0,463,Names::FromTextInline,0,rewritten
-0xbb47d0,2377,,2,documented
+0xbb47d0,2377,TrackPiece::ParseFlags,2,rewritten
 0xbb5120,11,Entry::IsSet,30,rewritten
 0xbb5130,24,BRANCH_OFF,21,rewritten
 0xbb5150,11,,1,documented
@@ -21453,7 +21453,7 @@ address,size,name,callers,status
 0xc4a180,510,,1,documented
 0xc4a380,798,,1,documented
 0xc4a6a0,102,,2,documented
-0xc4a710,7023,,2,documented
+0xc4a710,7023,DataExport::WriteDefines,2,rewritten
 0xc4c2c0,30,DeletingDestructor,0,rewritten
 0xc4c320,357,,1,documented
 0xc4c490,75,,0,documented
