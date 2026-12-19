@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-18
+renewed: 2026-12-18
+covers: 0x6a0040 0x6a0b20 0x6b01e0 0x7c31e0 0x773710 0x43ffb0 0xaad5a0 0xbe8fe0 0x40f6e0
+note: hand-written batch 3 toward 30%
