@@ -15879,7 +15879,7 @@ address,size,name,callers,status
 0xa4c650,111,Holder::Destroy69F500,1,rewritten
 0xa4c6c0,301,,2,documented
 0xa4c7f0,30,DeletingDestructor,2,rewritten
-0xa4c810,15086,,1,documented
+0xa4c810,15086,FrontScreen::Build,1,rewritten
 0xa50310,30,DeletingDestructor,2,rewritten
 0xa50330,16,,1,documented
 0xa50570,93,,0,documented

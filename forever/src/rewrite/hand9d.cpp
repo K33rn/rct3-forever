@@ -502,10 +502,10 @@ struct EditorScope {
 };
 inline const EditorScope *editor_scope() { return *(const EditorScope **)0x12f4ff0; }
 // a window's name: its kind's own scope's and the one given, or the scope's alone
-void name_window(Window *self, uint32_t own_scope, const EditorScope *scope, Text *name) {
+template <class Set> void with_full_name(uint32_t own_scope, const EditorScope *scope, Text *name, Set give) {
     const auto own = [own_scope] { return *(const EditorScope **)(uintptr_t)own_scope; };
     const EditorScope *const base = own();
-    const auto set = [&](const Text *to) { call<void, const EditorScope *, const Text *>(0x6af7e0, self, scope ? scope : own(), to); };
+    const auto set = [&](const Text *to) { give(scope ? scope : own(), to); };
     if (!name) {
         Text made;
         set(call<const Text *, const EditorScope *>(0x41c740, &made, base));
@@ -522,6 +522,11 @@ void name_window(Window *self, uint32_t own_scope, const EditorScope *scope, Tex
         }
     }
     set(name);
+}
+void name_window(Window *self, uint32_t own_scope, const EditorScope *scope, Text *name) {
+    with_full_name(own_scope, scope, name, [self](const EditorScope *in, const Text *full) {
+        call<void, const EditorScope *, const Text *>(0x6af7e0, self, in, full);
+    });
 }
 // an event heard by one of a window's parts, for a scope
 void listen(const EditorScope *scope, uint32_t event, uint32_t part) {
@@ -1551,3 +1556,296 @@ static void __fastcall laser_designer_build(Window *self) {
 }
 static const uint8_t laser_designer_original[] = {0x6a, 0xff, 0x68, 0x8b, 0xab, 0xe8, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00};
 REWRITE("LaserDesigner::Build", 0xad1850, laser_designer_original, &laser_designer_build, &g_laser_designers);
+
+// ---- FrontScreen::Build(this, scope, name, files, choices) (0xA4C810): the menus the game starts with ------------------------
+// thiscall, ret 0x10, gives this: its constructor. Seven menus the size of the screen (the main one, play, tools, the sandbox,
+// custom scenarios, and the career's and the tutorial's three parks, the last two of each from the expansions), the buttons in
+// them, most opening another menu or a list of files, and a picture for each. An expansion that isn't there has its buttons dimmed.
+namespace {
+// a file's place in the player's documents: <root>\<the game's folder><folder>
+struct UserPath {
+    Text product, root, slash, whole, path;
+    explicit UserPath(const char *folder) {
+        const Text *const game_folder = call<const Text *>(0x458150, &product);
+        join(*call<const Text *>(0x458130, &root), "\\", slash);
+        call<void, Text *, const Text *>(0x403bb0, &slash, &whole, game_folder);
+        join(whole, folder, path);
+    }
+};
+// a name with a number after it
+struct NumberedName {
+    Text number, name;
+    NumberedName(const char *before, int32_t n) {
+        const Text *const digits = ((const Text *(__fastcall *)(Text *, int32_t))0xcd23d0)(&number, n);
+        ((const Text *(__fastcall *)(Text *, const char *, const Text *))0x403ce0)(&name, before, digits);
+    }
+};
+struct FrontScreenParts {
+    Window *self;
+    uint32_t &word(uint32_t at) { return self->at(at); }
+    Window *&control(uint32_t at) { return *(Window **)((uint8_t *)self + at); }
+    // what a button opens: the part of a window that can be opened, four bytes in
+    static void *opened(Window *w) { return w ? (uint8_t *)w + 4 : nullptr; }
+    void full_name(Text &full, const Text &name) {
+        call<void, const Text *, Window *, uint32_t>(0x6a39d0, &full, &name, self, game(0x1342920));
+    }
+    template <class Make> Window *named(uint32_t size, uint32_t name, Make make) {
+        void *const p = memory(size);
+        if (!p) return nullptr;
+        const Text text(wide_text(name_at(name)));
+        Text full;
+        full_name(full, text);
+        return make(p, &full);
+    }
+    Window *menu(uint32_t name) {
+        return named(0xdc, name, [](void *p, const Text *full) {
+            call<void, uint32_t, const Text *>(0x6af7e0, p, 0, full);
+            Window *const w = (Window *)p;
+            w->at(0) = 0xf8de50;
+            w->at(4) = 0xf8de3c;
+            w->at(0xd4) = w->at(0xd8) = 0;
+            return w;
+        });
+    }
+    Window *button(uint32_t name, uint32_t id) {
+        return named(0x13c, name, [id](void *p, const Text *full) {
+            return call<Window *, uint32_t, const Text *, uint32_t, uint32_t>(0x67be80, p, 0, full, id, game(0x10f20b0));
+        });
+    }
+    // a button that opens something: a menu in its place (0xA476B0), or a window by itself (0x6A2620)
+    static Window *opener(void *p, uint32_t maker, const Text *full, void *what, uint32_t look) {
+        return call<Window *, uint32_t, const Text *, void *, uint32_t>(maker, p, 0, full, what, game(look));
+    }
+    Window *menu_button(uint32_t name, Window *menu) {
+        return named(0x140, name, [menu](void *p, const Text *full) { return opener(p, 0xa476b0, full, opened(menu), 0x10f20b4); });
+    }
+    Window *window_button(uint32_t name, void *what, uint32_t look = 0x10f20b8) {
+        return named(0x164, name, [what, look](void *p, const Text *full) { return opener(p, 0x6a2620, full, what, look); });
+    }
+    Window *park_button(const char *name, int32_t n, Window *list, uint32_t look) {
+        void *const p = memory(0x164);
+        if (!p) return nullptr;
+        const NumberedName numbered(name, n);
+        Text full;
+        full_name(full, numbered.name);
+        return opener(p, 0x6a2620, &full, opened(list), look);
+    }
+    // a button's picture in a menu, and its place there
+    void icon(uint32_t side, int32_t place, Window *button, const uint32_t *picture, Window *menu) {
+        call<void, uint32_t, int32_t, Window *, const uint32_t *, Window *, uint32_t>(0xa47190, self, side, place, button, picture, menu, 0);
+    }
+    void expansion_icon(int32_t n, Window *button, Window *menu) {
+        const NumberedName numbered("FrontScreen_Icon_AOP", n);
+        const Narrow name(numbered.name);
+        uint32_t ref[16];
+        icon(0, n + 1, button, call<const uint32_t *, const Text *, uint32_t, uint32_t>(0x41cab0, ref, &name, 0x1303cfc, 1), menu);
+        call<void>(0xbd1880, ref);
+    }
+    void fill(Window *w) {               // (as large as the screen is)
+        Rows::put(w, self, {0.0f, 0.0f, (float)((long double)self->right - self->left), (float)((long double)self->bottom - self->top)});
+    }
+    Window **room_for_three(uint32_t at) {
+        if (word(at)) {
+            ((void(__cdecl *)(uint32_t))0xbce010)(word(at));
+            word(at) = 0;
+        }
+        Window **const room = ((Window * *(__cdecl *)(uint32_t))0xbcdfd0)(3 * sizeof(Window *));
+        *(Window ***)&word(at) = room;
+        word(at + 4) = 3;
+        return room;
+    }
+    Window *&one_of(uint32_t at, int32_t k) { return (*(Window ***)&word(at))[k]; }
+    // a window as large as it was, its corner there
+    static void move(Window *w, long double left, long double top) {
+        const float height = (float)((long double)w->bottom - w->top);
+        const Rect where = {(float)left, (float)top, (float)((long double)w->right - w->left + left), (float)(height + top)};
+        call<void, const Rect *>(0x6afaf0, w, &where);
+    }
+    static void dim(Window *w) {
+        w->at(0x94) |= 0x400000;
+        call<void, float>(0x67a8c0, w, 1.0f);
+        w->at(0xc4) = 0x3f19999a;        // (0.6)
+    }
+};
+bool has_expansion(int32_t n) {
+    if (!*(const uint8_t *)0x130ac24) call<void>(0x80a7f0, (void *)0x130ac28);   // (found out once)
+    return 1u << n & game(0x130ac28);
+}
+}   // namespace
+static volatile long g_front_screens;
+static Window *__fastcall front_screen_build(Window *self, void *, EditorScope *scope, Text *name, uint32_t files, uint32_t choices) {
+    g_front_screens++;
+    FrontScreenParts parts = {self};
+    const auto word = [self](uint32_t at) -> uint32_t & { return self->at(at); };
+    const auto control = [self](uint32_t at) -> Window *& { return *(Window **)((uint8_t *)self + at); };
+    with_full_name(0x1342920, scope, name, [self](const EditorScope *in, const Text *full) {
+        call<void, const EditorScope *, const Text *, uint32_t>(0xa46870, self, in, full, 0);
+    });
+    call<void>(0x441030, &word(0x174));
+    static const uint32_t tables[][2] = {{0, 0xf8e338}, {4, 0xf8e320}, {0xd4, 0xf8e2f4}, {0xf4, 0xf8e2ec}, {0x170, 0xf8e2e8}, {0x174, 0xf8e2e4}};
+    for (const auto &t : tables) word(t[0]) = t[1];
+    word(0x184) = files;
+    word(0x188) = choices;
+
+    // ---- the menus, and their buttons
+    void *const designer = memory(0x4c);
+    control(0x18c) = designer ? call<Window *, uint32_t, Window *>(0x7468b0, designer, 0, self) : nullptr;
+    call<void, uint32_t, uint32_t, uint32_t>(0x6a5e20, &word(0x190), 0, 1, 1);
+    word(0x228) = word(0x22c) = 0;
+    Window *&career = control(0x230), *&tutorial = control(0x244), *&sandbox = control(0x250), *&custom = control(0x2b4);
+    Window *&play = control(0x314), *&tools = control(0x32c), *&main_menu = control(0x340);
+    career = parts.menu(0xf8e89c);       // AOPSelectionMenuProfile
+    word(0x234) = word(0x238) = word(0x23c) = word(0x240) = 0;
+    tutorial = parts.menu(0xf8e880);     // AOPSelectionMenuTutorial
+    word(0x248) = word(0x24c) = 0;
+    sandbox = parts.menu(0xf8e874);      // SandBoxMenu
+    control(0x254) = parts.button(0xf8e868, 0x3afb4c74);   // NewButton
+    const auto file_list = [&](uint32_t at, const char *folder, uint32_t kind) {
+        const UserPath in(folder);
+        call<void, uint32_t, uint32_t, uint32_t, const Text *, uint32_t>(0xa4c6c0, &word(at), 0, files, choices, &in.path, kind);
+    };
+    file_list(0x258, "\\Parks\\", 1);
+    control(0x2ac) = parts.window_button(0xf8e85c, &word(0x25c));   // LoadButton
+    {
+        void *const p = memory(0x320);
+        control(0x2b0) = nullptr;
+        if (p) {
+            const UserPath scenarios("\\Scenarios\\"), fresh("\\Start New Scenarios\\");
+            control(0x2b0) = call<Window *, uint32_t, uint32_t, const Text *, uint32_t, uint32_t, uint32_t, uint32_t, const Text *>(
+                0xa49240, p, 0, 0, &fresh.path, 6, 0x13056b0, files, choices, &scenarios.path);
+        }
+    }
+    custom = parts.menu(0xf8e824);       // CustomScenarioMenu
+    control(0x2b8) = parts.window_button(0xf8e868, parts.opened(control(0x2b0)));   // NewButton
+    file_list(0x2bc, "\\Scenarios\\", 3);
+    control(0x310) = parts.window_button(0xf8e810, &word(0x2c0));   // LoadScenarioButton
+    play = parts.menu(0xf8e804);
+    control(0x318) = parts.menu_button(0xf8e7f4, career);     // ProfileButton
+    control(0x31c) = parts.button(0xf8e7e4, 0x3afb4c77);      // StartDemoButton
+    control(0x320) = parts.menu_button(0xf8e7d4, sandbox);    // SandboxButton
+    control(0x324) = parts.menu_button(0xf8e7c4, tutorial);   // TutorialButton
+    control(0x328) = parts.menu_button(0xf8e7ac, custom);     // CustomScenarioButton
+    tools = parts.menu(0xf8e7a0);
+    control(0x330) = parts.button(0xf8e788, 0x3afb4c73);      // ScenarioEditorButton
+    control(0x334) = parts.window_button(0xf8e770, parts.opened(control(0x18c)), 0x10f20b4);   // PeopleDesignerButton
+    control(0x338) = new_control(0x13c, 0x67be80, (uint32_t)0x3afb4c78, game(0x10f20b0));
+    control(0x33c) = new_control(0x13c, 0x67be80, (uint32_t)0x3afb4c79, game(0x10f20b0));
+    main_menu = parts.menu(0xf8e764);
+    control(0x344) = parts.menu_button(0xf4cdcc, play);       // PlayButton
+    control(0x348) = parts.menu_button(0xf8e758, tools);      // ToolButton
+    Window *const options = (Window *)memory(0x48);
+    if (options) {
+        call<void, uint32_t>(0x63a5b0, options, 0);
+        options->at(0) = 0xf40728;
+        options->at(4) = 0xf40714;
+        options->at(0x20) = 0xf406e8;
+    }
+    *(void **)&word(0x34c) = parts.opened(options);
+    control(0x350) = parts.window_button(0xf8e748, *(void **)&word(0x34c));   // OptionsButton
+    control(0x354) = parts.button(0xf8e73c, 0x3afb4c75);      // ExitButton
+    control(0x358) = parts.button(0xf8e730, 0x3afb4c76);      // BackButton
+    word(0x360) = 0;
+    call<void>(0xbdbd90, &word(0x364));
+    *(uint8_t *)&word(0x39c) = 0;
+    if (const EditorScope *const events = scope ? scope : *(const EditorScope **)0x1342920; !events->registered) listen(events, 0x1305d04, 0xd4);
+    if (!scope) (*(EditorScope **)0x1342920)->registered = 1;
+    *(Window **)0x1342900 = self;
+    Window *const menus[7] = {main_menu, sandbox, play, tools, custom, career, tutorial};
+    for (Window *m : menus) m->at(0x94) |= 0x18;
+
+    // ---- the game's logo, the boxes behind the buttons, and where it all goes
+    void *const logo = memory(0x1c);
+    word(0x114) = logo ? call<uint32_t, const char *, uint32_t, uint32_t>(0x41cb90, logo, name_at(0xf8e714), 0x1303cfc, 1) : 0;
+    *((uint8_t *)self + 0xfe) = 1;
+    float box_size[2];
+    call<void, float *, float, float>(0xa45310, self, box_size, 400.0f, 100.0f);
+    for (uint32_t k = 0; k < 5; k++) {
+        Window *const box = parts.named(0xfc, 0xf8e708, [k](void *p, const Text *full) { return call<Window *, uint32_t, const Text *, uint32_t>(0xa4aec0, p, 0, full, k); });
+        control(0x100 + 4 * k) = box;
+        const float apart = (float)(call<long double, uint32_t>(0xa45570, self, 0) * 1.15f);
+        const float first = (float)call<long double, uint32_t>(0xa45110, self, 0);
+        const float along = (float)call<long double, uint32_t, uint32_t>(0xa451d0, self, 0, k);
+        float at[2];
+        call<void, float *, float, float, float>(0xa45670, self, at, along, first, apart);
+        Rows::put(box, self, {at[0], at[1], (float)((long double)at[0] + box_size[0]), (float)((long double)at[1] + box_size[1])});
+        box->at(0x94) |= 0x18;
+    }
+    for (Window *m : menus) parts.fill(m);
+    main_menu->at(0xd8) = 1;             // (the one shown first)
+    *(Window **)0x13428fc = main_menu;
+
+    // ---- the career's and the tutorial's: the game's own parks (-1), then the two expansions' (0 and 1)
+    for (uint32_t at : {0x23c, 0x234, 0x248, 0x228}) parts.room_for_three(at);
+    for (int32_t k = 0; k < 3; k++) {
+        parts.one_of(0x234, k) = new_control(0x15c, 0xa586c0, k - 1);
+        parts.one_of(0x228, k) = new_control(0x18c, 0xa5a0e0, k - 1);
+        parts.fill(parts.one_of(0x228, k));
+    }
+    {
+        struct Calls {
+            void *calls0[2];
+            void(__thiscall *show)(void *, uint32_t);   // +8
+        };
+        void *const last = (uint8_t *)parts.one_of(0x228, 2) + 4;
+        (*(const Calls **)last)->show(last, 0);
+    }
+    const auto own_icon = [&](Window *button, Window *menu) {
+        const NamedPicture picture(0xf8e6f0);   // FrontScreen_Icon_RCT3
+        parts.icon(0, 0, button, picture.found, menu);
+    };
+    parts.one_of(0x23c, 0) = parts.window_button(0xf8e6f0, parts.opened(parts.one_of(0x234, 0)));
+    own_icon(parts.one_of(0x23c, 0), career);
+    parts.one_of(0x248, 0) = parts.window_button(0xf8e6f0, parts.opened(parts.one_of(0x228, 0)), 0x10f20b4);
+    own_icon(parts.one_of(0x248, 0), tutorial);
+    for (int32_t n = 0; n < 2; n++) {
+        parts.one_of(0x23c, n + 1) = parts.park_button("ProfileButtonAOP", n, parts.one_of(0x234, n + 1), 0x10f20b8);
+        parts.expansion_icon(n, parts.one_of(0x23c, n + 1), career);
+        parts.one_of(0x248, n + 1) = parts.park_button("TutorialButton", n, parts.one_of(0x228, n + 1), 0x10f20b4);
+        parts.expansion_icon(n, parts.one_of(0x248, n + 1), tutorial);
+        if (!has_expansion(n) && parts.one_of(0x23c, n + 1)) {
+            parts.dim(parts.one_of(0x23c, n + 1));
+            parts.dim(parts.one_of(0x248, n + 1));
+        }
+    }
+
+    // ---- the pictures: each button's, its place, the picture and the menu it is in
+    struct IconPlace {
+        uint16_t button, place;
+        uint32_t picture;
+        uint16_t menu;
+    };
+    static const IconPlace icons[15] = {{0x2b8, 0, 0x13027a8, 0x2b4}, {0x310, 1, 0x1303e30, 0x2b4}, {0x254, 0, 0x13027a8, 0x250}, {0x2ac, 1, 0x1303e30, 0x250},
+                                        {0x324, 0, 0x1303dc0, 0x314}, {0x318, 1, 0x13030d8, 0x314}, {0x320, 2, 0x1300bc4, 0x314}, {0x328, 3, 0x12fa65c, 0x314},
+                                        {0x334, 0, 0x12fdb50, 0x32c}, {0x330, 1, 0x1305bb8, 0x32c}, {0x338, 2, 0x13045a0, 0x32c}, {0x33c, 3, 0x12fcce0, 0x32c},
+                                        {0x344, 0, 0x12fc474, 0x340}, {0x348, 1, 0x12f9e0c, 0x340}, {0x350, 2, 0x12faf54, 0x340}};
+    for (uint32_t k = 0; k < 15; k++) {
+        const IconPlace &i = icons[k];
+        parts.icon(0, i.place, control(i.button), (const uint32_t *)(uintptr_t)i.picture, control(i.menu));
+        if (k != 3) continue;
+        // the sandbox's two, brought closer together
+        const Window *const fresh = control(0x254);
+        const float top = fresh->top;
+        const long double left = (long double)fresh->left + 60.0f;
+        const volatile float kept = (float)left;
+        parts.move(control(0x254), left, (long double)top + 30.0f);
+        parts.move(control(0x2ac), kept, (long double)top - 30.0f);
+    }
+    {
+        const NamedPicture map(0xf400f8);    // File_CareerMap
+        parts.icon(4, 4, control(0x358), map.found, self);
+    }
+    {
+        const NamedPicture quit(0xf40108);   // File_Quit
+        parts.icon(4, 5, control(0x354), quit.found, self);
+    }
+    const bool first_menu = *(Window **)0x13428fc == main_menu;   // (nowhere to go back to)
+    if (first_menu) call<void>(0x6b0990, control(0x358));
+    else call<void, uint32_t, Window *>(0x6b1330, control(0x358), 6, self);
+    *((uint8_t *)self + 0xfc) = first_menu;
+    Window *const over = control(0x35c) = new_control(0xec, 0xa4c320);
+    parts.fill(over);
+    control(0x35c)->at(0x94) |= 0x18;
+    return self;
+}
+static const uint8_t front_screen_original[] = {0x6a, 0xff, 0x68, 0xfc, 0x0d, 0xe8, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00};
+REWRITE("FrontScreen::Build", 0xa4c810, front_screen_original, &front_screen_build, &g_front_screens);

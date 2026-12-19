@@ -257,6 +257,57 @@ static H9cText *h9d_listed(U *self) {   // (a list: room for 20 entries)
 }
 static void *__thiscall h9d_named_list(U *self, U a, H9cText **name) { h9d_named<0x69f710>(self, a, name), h9d_listed(self); return self; }
 static const std::vector<uint32_t> h9d_laser_globals = {0x13ce4cc, 0xf516dc, 0x1305dd8};
+// FrontScreen::Build's: lists with a part to show, places as floats, and which expansions there are
+static void __thiscall h9d_shown(void *self, U a) {   // (at times another menu comes to be the one shown)
+    dev_note(0xe6, h6_at(self)), dev_note(0xe6, a);
+    if (dev_next() % 3 == 0) *(U *)0x13428fc = (U)(uintptr_t)self;
+}
+static void *g_h9d_shown_calls[3] = {nullptr, nullptr, (void *)h9d_shown};
+template <uint32_t TAG> static void *__thiscall h9d_parks(U *self, U a, U b, U n) {
+    h9d_made<TAG, U, U, U>(self, a, b, n);
+    self[1] = (U)(uintptr_t)g_h9d_shown_calls;
+    return self;
+}
+template <uint32_t TAG, class... A> static long double __thiscall h9d_length(void *self, A... a) {
+    h6_note<TAG>((U)(uintptr_t)self, a...);
+    return (long double)(int32_t)(dev_next() % 100000) / 97.0L;
+}
+template <uint32_t TAG, class... A> static void __thiscall h9d_two(void *self, float *to, A... a) {
+    h6_note<TAG>((U)(uintptr_t)self, a...);
+    to[0] = h9d_number(), to[1] = h9d_number();
+}
+static void __thiscall h9d_files(void *self, U a, U files, U choices, H9cText **path, U kind) {
+    h9c_note(0xa4c6c0, *path);
+    for (U v : {h6_at(self), a, files, choices, kind}) dev_note(0xa4c6c0, v);
+}
+static void *__thiscall h9d_scenarios(U *self, U a, U b, H9cText **fresh, U n, U names, U files, U choices, H9cText **old) {
+    h9c_note(0xa49240, *fresh), h9c_note(0xa49240, *old);
+    for (U v : {a, b, n, names, files, choices}) dev_note(0xa49240, v);
+    h9d_window(self);
+    return self;
+}
+static void *__thiscall h9d_button(U *self, U a, H9cText **name, U id, U look) {   // (two have no name)
+    for (U v : {h6_at(self), a, id, look}) dev_note(0x67be80, v);
+    h9c_note(0x67be80, name ? *name : nullptr);
+    h9d_window(self);
+    return self;
+}
+static H9cText **__fastcall h9d_digits(H9cText **out, U n) { dev_note(0xcd23d0, n); *out = h9c_new(true); return out; }
+static H9cText **__fastcall h9d_numbered(H9cText **out, const char *before, H9cText **number) {
+    h9c_note(0x403ce0, before), h9c_note(0x403ce0, *number);
+    *out = h9c_new(true);
+    return out;
+}
+static U *__thiscall h9d_picture_text(U *ref, H9cText **name, U table, U flag) {
+    h9d_note_bytes(0x41cab0, name), dev_note(0x41cab0, table), dev_note(0x41cab0, flag);
+    return h9d_pictured(ref);
+}
+static void __thiscall h9d_menu_icon(void *self, U a, U b, void *button, const U *found, void *on, U c) {   // (the game's own by where they are)
+    const U at = (U)(uintptr_t)found;
+    for (U v : {h6_at(self), a, b, h6_at(button), at > 0x12f0000 && at < 0x1400000 ? at : found[2], h6_at(on), c}) dev_note(0xa47190, v);
+}
+static void __thiscall h9d_expansions(U *self) { dev_note(0x80a7f0, (U)(uintptr_t)self); *self = dev_next(); *(uint8_t *)0x130ac24 = 1; }
+static const std::vector<uint32_t> h9d_front_globals = {0x1342920, 0x10f20b0, 0x10f20b4, 0x10f20b8, 0x130ac24, 0x130ac28, 0x1342900, 0x13428fc};
 #else
     {
         // GameOptionsDialog::Build: the dialog at 0x100 with some controls of before, its page at 0x600, up to 5 modes of the screen
@@ -468,5 +519,47 @@ static const std::vector<uint32_t> h9d_laser_globals = {0x13ce4cc, 0xf516dc, 0x1
                  {0x9ae410, (void *)&h9d_made<0x9ae410, U, U, U>}, {0x9aeed0, (void *)&h6t<0x9aeed0, U>}, {0x402c40, (void *)h9d_colour}, {0x6ad0b0, (void *)&h6t<0x6ad0b0, U>}},
                 h9d_laser_globals);
         quick(lasers);
+
+        // FrontScreen::Build: the screen at 0x100, named or not, in a scope of its own or its own one's; with expansions or not
+        Test front{0xa4c810,
+                   [](Rng &r) {
+                       h6_fresh(r);
+                       auto A = [](uint32_t at) { return (uint32_t)(uintptr_t)arena<void>(at); };
+                       U *a = arena<U>(0x60);
+                       a[0] = r.range(0, 1) ? A(0x1d00) : 0, a[1] = r.range(0, 2) ? A(0x80) : 0, a[2] = A(0x900), a[3] = A(0x920);
+                       arena<U>(0x80)[0] = A(0x1c00), arena<U>(0x1c00)[0] = r.range(1, 2), arena<U>(0x1c00)[1] = r.range(0, 6), arena<U>(0x1c00)[3] = A(0x1c20);
+                       for (U scope : {0x1d00, 0x1d40}) {
+                           arena<U>(scope)[1] = r.range(0, 1);
+                           arena<U>(scope)[2] = r.range(0, 2) ? A(0x1d80) : 0;
+                       }
+                       strcpy(arena<char>(0x1d80), "Scope");
+                       const U g[6] = {A(0x1d40), r.next(), r.next(), r.next(), (U)r.range(0, 1), r.next()};
+                       memcpy(arena<U>(0x1f00), g, sizeof g);
+                   },
+                   [](void *fn) {
+                       for (size_t k = 0; k < 6; k++) *(U *)(uintptr_t)h9d_front_globals[k] = arena<U>(0x1f00)[k];
+                       const U *a = arena<U>(0x60);
+                       void *got = ((void *(__thiscall *)(void *, U, U, U, U))fn)(arena<void>(0x100), a[0], a[1], a[2], a[3]);
+                       arena<U>(0x70)[0] = *(U *)0x1342900, arena<U>(0x70)[1] = *(U *)0x13428fc;
+                       return Result{h6_at(got)};
+                   }};
+        h6_with(front,
+                {{0xbcdfc0, (void *)h9d_alloc}, {0xbcdfd0, (void *)h9d_alloc}, {0xbce010, (void *)cheat_free_aligned}, {0xbce000, (void *)cheat_free},
+                 {0xbcf850, (void *)h9c_widened}, {0xbd0490, (void *)h9c_none}, {0xbd1880, (void *)h9c_ref_end}, {0x41cb90, (void *)h9d_picture},
+                 {0x403be0, (void *)h9d_with_mark}, {0x403bb0, (void *)h9d_joined}, {0x41c740, (void *)h9d_scope_name}, {0x6a39d0, (void *)h9d_full_name},
+                 {0xa46870, (void *)&h9d_named<0xa46870, U>}, {0x441030, (void *)&h6t<0x441030>}, {0x7468b0, (void *)&h9d_made<0x7468b0, U, U>},
+                 {0x6a5e20, (void *)&h6t<0x6a5e20, U, U, U>}, {0x6af7e0, (void *)&h9d_named<0x6af7e0>}, {0x67be80, (void *)h9d_button},
+                 {0x458150, (void *)&h9d_some_text<0x458150>}, {0x458130, (void *)&h9d_some_text<0x458130>}, {0xa4c6c0, (void *)h9d_files},
+                 {0x6a2620, (void *)&h9d_named<0x6a2620, U, U>}, {0xa49240, (void *)h9d_scenarios}, {0xa476b0, (void *)&h9d_named<0xa476b0, U, U>},
+                 {0x63a5b0, (void *)&h6t<0x63a5b0, U>}, {0xbdbd90, (void *)&h6t<0xbdbd90>}, {0xbeca40, (void *)h9d_event}, {0xbecc10, (void *)&h6t<0xbecc10, U>},
+                 {0xbec5e0, (void *)&h6t<0xbec5e0>}, {0xa45310, (void *)&h9d_two<0xa45310, U, U>}, {0xa4aec0, (void *)&h9d_named<0xa4aec0, U>},
+                 {0xa45570, (void *)&h9d_length<0xa45570, U>}, {0xa45110, (void *)&h9d_length<0xa45110, U>}, {0xa451d0, (void *)&h9d_length<0xa451d0, U, U>},
+                 {0xa45670, (void *)&h9d_two<0xa45670, U, U, U>}, {0x6b1640, (void *)h9d_put}, {0xa586c0, (void *)&h9d_parks<0xa586c0>},
+                 {0xa5a0e0, (void *)&h9d_parks<0xa5a0e0>}, {0xa47190, (void *)h9d_menu_icon}, {0xcd23d0, (void *)h9d_digits}, {0x403ce0, (void *)h9d_numbered},
+                 {0xbd01c0, (void *)h9c_narrowed}, {0x41cab0, (void *)h9d_picture_text}, {0x80a7f0, (void *)h9d_expansions}, {0x67a8c0, (void *)&h6t<0x67a8c0, U>},
+                 {0x6afaf0, (void *)&h9d_rect<0x6afaf0>}, {0x6b0990, (void *)&h6t<0x6b0990>}, {0x6b1330, (void *)&h6t<0x6b1330, U, U>},
+                 {0xa4c320, (void *)&h9d_made<0xa4c320, U, U>}},
+                h9d_front_globals);
+        quick(front);
     }
 #endif
