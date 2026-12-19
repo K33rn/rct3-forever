@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-18
+renewed: 2026-12-18
+covers: 0xcbb240 0xcbab10 0xcbb940 0xcbb740 0xcb9300 0xcb9370 0xcb9f50 0xcb9fc0 0xcafd80 0xcafdc0 0xcb0320 0xcb03b0 forever/src/rewrite/hand7.cpp tools/equiv/tests/hand7.inc
+note: zlib helpers
