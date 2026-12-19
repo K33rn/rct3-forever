@@ -14,7 +14,7 @@ address,size,name,callers,status
 0x4027b0,40,Text::Widen,0,rewritten
 0x4027f0,16,Object::AllocStore,10,rewritten
 0x4028c0,103,Text::Ctor401080,5,rewritten
-0x402970,11,,56,documented
+0x402970,11,SetTableAndCall402970,56,rewritten
 0x4029c0,36,Base::Delete4029C0,1,rewritten
 0x402a40,7,SetTable,4,rewritten
 0x402b90,48,,205,documented
@@ -40,7 +40,7 @@ address,size,name,callers,status
 0x403bb0,41,Text::FromRange403BB0,1034,rewritten
 0x403be0,52,Text::Store403BE0,1170,rewritten
 0x403c20,182,Text::Is403C20,39,rewritten
-0x403ce0,251,,139,documented
+0x403ce0,251,WideString::FromCAndWide,139,rewritten
 0x403de0,36,SharedBuffer::Release,1347,rewritten
 0x403e10,52,Text::Store403BE0,78,rewritten
 0x403e50,180,NamedTextRef::NamedTextRef(text),6,rewritten
@@ -102,8 +102,8 @@ address,size,name,callers,status
 0x409e00,36,,3,documented
 0x409ec0,39,Global::Delete,1,rewritten
 0x409f10,26,,1,documented
-0x40a010,122,,117,documented
-0x40a090,132,,526,documented
+0x40a010,122,PathManager::Get,117,rewritten
+0x40a090,132,Terrain::Get,526,rewritten
 0x40a120,19,,0,documented
 0x40a140,48,QueryInterface,4,rewritten
 0x40a1e0,48,QueryInterface,0,rewritten
@@ -414,7 +414,7 @@ address,size,name,callers,status
 0x41c180,138,,1,documented
 0x41c4d0,30,DeletingDestructor,2,rewritten
 0x41c660,182,Text::Is403C20,1,rewritten
-0x41c740,106,,618,documented
+0x41c740,106,WideString::Copy,618,rewritten
 0x41c900,245,,537,documented
 0x41ca00,167,,0,documented
 0x41cab0,180,NamedTextRef::NamedTextRef(text),33,rewritten
@@ -471,7 +471,7 @@ address,size,name,callers,status
 0x423d60,26,OwnedPointer::Reset,2,rewritten
 0x423d80,26,OwnedPointer::Reset,33,rewritten
 0x423da0,61,Array<4>::Allocate,1,rewritten
-0x423de0,261,,31,documented
+0x423de0,261,Array4::SetCapacity,31,rewritten
 0x423fb0,73,IntArray::Assign,15,rewritten
 0x424000,173,,1,documented
 0x4240b0,197,Spline::SegmentPoints,2,rewritten
@@ -856,7 +856,7 @@ address,size,name,callers,status
 0x443ee0,218,UpdateListMember::UpdateListMember,9,rewritten
 0x443fe0,60,Listener::~Listener,26,rewritten
 0x444020,102,Factory::Create,1,rewritten
-0x444090,106,,127,documented
+0x444090,106,GameTime::Get,127,rewritten
 0x444100,1651,,3,documented
 0x444780,262,,6,documented
 0x444890,630,,1,documented
@@ -1081,7 +1081,7 @@ address,size,name,callers,status
 0x457fa0,97,,2,documented
 0x458010,276,,5,documented
 0x458130,27,Sized::Construct458130,40,rewritten
-0x458150,25,,63,documented
+0x458150,25,SharedText::Copy1106DC4,63,rewritten
 0x458170,551,Folder::SpecialOrDocuments,6,rewritten
 0x4583a0,551,Folder::SpecialOrDocuments,4,rewritten
 0x4585d0,551,Folder::SpecialOrDocuments,3,rewritten
@@ -1345,7 +1345,7 @@ address,size,name,callers,status
 0x46f990,12,,84,documented
 0x46fad0,109,Section::Section,107,rewritten
 0x46fb40,182,,107,documented
-0x46fc00,152,,85,documented
+0x46fc00,152,Section::Enter,85,rewritten
 0x46fca0,1202,,2,documented
 0x470160,266,,1,documented
 0x470270,135,,2,documented
@@ -1700,7 +1700,7 @@ address,size,name,callers,status
 0x489b30,273,QuadTree::Move,1,rewritten
 0x489c50,259,,3,documented
 0x489e60,319,,0,documented
-0x48a400,31,,66,documented
+0x48a400,31,IdSet::IdSet,66,rewritten
 0x48a420,39,Vector::FreeField,1,rewritten
 0x48a450,86,,1,documented
 0x48a4b0,33,,1,documented
@@ -6934,7 +6934,7 @@ address,size,name,callers,status
 0x6a9c70,187,Destructor::Steps,1,rewritten
 0x6a9d30,182,,13,documented
 0x6a9df0,30,DeletingDestructor,2,rewritten
-0x6a9e50,151,,51,documented
+0x6a9e50,151,Window::SetFlagsDC,51,rewritten
 0x6a9ef0,1502,,44,documented
 0x6aa4d0,481,,4,documented
 0x6aa6c0,495,,2,documented
@@ -6995,7 +6995,7 @@ address,size,name,callers,status
 0x6ae2f0,412,,6,documented
 0x6ae4a0,380,,2,documented
 0x6ae630,391,,1,documented
-0x6ae7c0,196,,14,documented
+0x6ae7c0,196,Window::ForEachChild,14,rewritten
 0x6ae890,524,,3,documented
 0x6aeab0,667,,3,documented
 0x6aed50,797,,15,documented
@@ -10424,7 +10424,7 @@ address,size,name,callers,status
 0x800860,40,ManagedObject::Activate,1464,rewritten
 0x800940,155,,406,documented
 0x800a00,114,,1,documented
-0x800a80,284,,135,documented
+0x800a80,284,ManagedObject::ManagedObject,135,rewritten
 0x800ba0,30,DeletingDestructor,2,rewritten
 0x800bc0,102,Factory::Create,1,rewritten
 0x800c60,40,Text::Widen,0,rewritten
@@ -19850,14 +19850,14 @@ address,size,name,callers,status
 0xbd1420,9,,158,documented
 0xbd1430,114,,2,documented
 0xbd14b0,35,,5,documented
-0xbd14e0,108,,625,documented
+0xbd14e0,108,TextRef::Assign,625,rewritten
 0xbd1550,77,,52,documented
 0xbd15a0,122,,63,documented
 0xbd1620,174,,5,documented
 0xbd16d0,119,,0,documented
 0xbd1750,171,,0,documented
 0xbd1800,115,,34,documented
-0xbd1880,124,,2418,documented
+0xbd1880,124,TextRef::~TextRef,2418,rewritten
 0xbd1900,30,DeletingDestructor,0,rewritten
 0xbd1940,76,KeyCombination::Set,371,rewritten
 0xbd19c0,61,Record::SameBD19C0,2,rewritten
@@ -20124,7 +20124,7 @@ address,size,name,callers,status
 0xbe46c0,114,,4,documented
 0xbe4780,30,DeletingDestructor,1,rewritten
 0xbe47a0,7,SetTable,1,rewritten
-0xbe47b0,79,,106,documented
+0xbe47b0,79,Callback::~Callback,106,rewritten
 0xbe4800,30,DeletingDestructor,0,rewritten
 0xbe4940,163,Named::ConstructBE4940,1,rewritten
 0xbe49f0,131,,1,documented
@@ -20273,7 +20273,7 @@ address,size,name,callers,status
 0xbec340,39,,175,documented
 0xbec370,20,,4,documented
 0xbec390,30,DeletingDestructor,1,rewritten
-0xbec4b0,183,,818,documented
+0xbec4b0,183,String::String,818,rewritten
 0xbec570,97,,4,documented
 0xbec5e0,17,String::~String,2229,rewritten
 0xbec600,108,,4,documented
@@ -20286,7 +20286,7 @@ address,size,name,callers,status
 0xbecad0,30,DeletingDestructor,0,rewritten
 0xbecb20,30,DeletingDestructor,0,rewritten
 0xbecb50,178,,4,documented
-0xbecc10,343,,611,documented
+0xbecc10,343,NameTable::Set,611,rewritten
 0xbecd70,326,,290,documented
 0xbecec0,92,,1,documented
 0xbecf30,57,,1,documented
@@ -22848,7 +22848,7 @@ address,size,name,callers,status
 0xcd5640,263,Text::CompareCD5640,39,rewritten
 0xcd5750,146,String::CompareRaw,2,rewritten
 0xcd60e0,181,WideString::CompareRaw,1,rewritten
-0xcd63a0,203,,98,documented
+0xcd63a0,203,RenderStats::AddBatch,98,rewritten
 0xcd6470,3,,1,documented
 0xcd6480,4,,74,documented
 0xcd6560,56,,1,documented
@@ -22917,8 +22917,8 @@ address,size,name,callers,status
 0xcde660,1196,,1,documented
 0xcdeb10,262,,6,documented
 0xcdeca0,130,Array<4>::SetCapacity,1,rewritten
-0xcded30,171,,21,documented
-0xcdede0,158,,29,documented
+0xcded30,171,SlotPool::Init,21,rewritten
+0xcdede0,158,SlotPool::Remove,29,rewritten
 0xcdee80,145,,21,documented
 0xcdef50,42,,2,documented
 0xcdef80,75,Loop::PartCDEF80,1,rewritten
