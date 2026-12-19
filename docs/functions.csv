@@ -342,7 +342,7 @@ address,size,name,callers,status
 0x417fe0,105,,0,documented
 0x418050,53,,1,documented
 0x418090,66,,4,documented
-0x4180e0,1238,,5,documented
+0x4180e0,1238,Line::Join4180E0,5,rewritten
 0x4185c0,162,,1,documented
 0x418830,68,,1,documented
 0x418880,99,,1,documented
@@ -6723,7 +6723,7 @@ address,size,name,callers,status
 0x693460,3006,,1,documented
 0x6942a0,1069,,2,documented
 0x6948f0,798,,9,documented
-0x694c10,633,,9,documented
+0x694c10,633,Pool::Flush694C10,9,rewritten
 0x694e90,274,,73,documented
 0x694fb0,256,,2,documented
 0x6950b0,359,,46,documented
@@ -8335,7 +8335,7 @@ address,size,name,callers,status
 0x727d30,170,TileQuarter::Corners,8,rewritten
 0x727de0,183,Quad::EdgeMiddles,2,rewritten
 0x727ea0,631,Quad::Normal,2,rewritten
-0x728120,1470,,4,documented
+0x728120,1470,Terrain::TileQuarter728120,4,rewritten
 0x7286f0,729,,3,documented
 0x7289d0,100,Path::Case7289D0,3,rewritten
 0x728a50,386,,2,documented
@@ -11628,7 +11628,7 @@ address,size,name,callers,status
 0x85f820,150,,3,documented
 0x85f8c0,141,,1,documented
 0x85fd40,66,,3,documented
-0x85fd90,551,,0,documented
+0x85fd90,551,Fireworks::MakeShells2,0,rewritten
 0x85ffc0,678,,0,documented
 0x860320,29,,7,documented
 0x860340,125,,2,documented
@@ -11851,7 +11851,7 @@ address,size,name,callers,status
 0x87a780,58,,0,documented
 0x87a7c0,13,,1,documented
 0x87a7d0,26,OwnedPointer::Reset,2,rewritten
-0x87a7f0,2560,,1,documented
+0x87a7f0,2560,Mesh::Split87A7F0,1,rewritten
 0x87b210,53,,1,documented
 0x87b250,473,,1,documented
 0x87b430,73,,0,documented
@@ -12078,10 +12078,10 @@ address,size,name,callers,status
 0x8a08e0,259,Matrix::NearestAxis,12,rewritten
 0x8a09f0,199,,0,documented
 0x8a0ac0,190,,0,documented
-0x8a0b90,1866,,7,documented
-0x8a12e0,2811,,14,documented
-0x8a1de0,2165,,3,documented
-0x8a2660,2181,,9,documented
+0x8a0b90,1866,SceneryRenderer::AddInstance4,7,rewritten
+0x8a12e0,2811,SceneryRenderer::AddInstance,14,rewritten
+0x8a1de0,2165,SceneryRenderer::AddInstance3,3,rewritten
+0x8a2660,2181,SceneryRenderer::AddInstance2,9,rewritten
 0x8a2ef0,33271,,1,documented
 0x8ab170,11773,,1,documented
 0x8ae2d0,7,,1,documented
@@ -13261,7 +13261,7 @@ address,size,name,callers,status
 0x946640,106,,4,documented
 0x9466b0,121,,3,documented
 0x946730,195,,1,documented
-0x946800,892,,1,documented
+0x946800,892,Save::WriteGrid946800,1,rewritten
 0x946be0,874,,0,documented
 0x946f50,37,Listed::Construct4535C0,3,rewritten
 0x946f80,60,Listener::~Listener,9,rewritten
@@ -21369,7 +21369,7 @@ address,size,name,callers,status
 0xc443c0,312,,1,documented
 0xc44500,345,,1,documented
 0xc44660,142,,1,documented
-0xc44720,6655,,2,documented
+0xc44720,6655,DataExport::WriteArrays,2,rewritten
 0xc46160,402,,1,documented
 0xc46300,212,,1,documented
 0xc463f0,208,,1,documented
