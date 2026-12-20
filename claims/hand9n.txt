@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-20
+renewed: 2026-12-20
+covers: 0x8ef1e0 0x8efd20 0x8f1060 0xc73fe0 0xa6d7b0 0xa68080 forever/src/rewrite/hand9n.cpp tools/equiv/tests/hand9n.inc
+note: big arithmetic functions
