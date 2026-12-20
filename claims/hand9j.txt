@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-19
+renewed: 2026-12-19
+covers: 0x8883a0 0x710060 0x648940 0xaa7100 0x4224f0 0xa9dbb0 0x6c8cd0 0x63ba10 0xa423d0 0x790100 0x64c950 0x9806b0 0xa054d0 0x6edeb0 0x6ccf70 forever/src/rewrite/hand9j.cpp tools/equiv/tests/hand9j.inc
+note: more windows built whole
