@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-20
-renewed: 2026-12-20
-covers: 0x865c40 0xcb3320 forever/src/rewrite/hand9t.cpp forever/src/rewrite/growing_text.h tools/equiv/tests/hand9t.inc
-note: level of detail label, pixel shader text

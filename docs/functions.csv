@@ -1240,7 +1240,7 @@ address,size,name,callers,status
 0x466970,188,PairIds::Get,6,rewritten
 0x466a60,103,Vector::Lerp2,1,rewritten
 0x466ad0,94,,0,documented
-0x466b30,2923,,12,documented
+0x466b30,2923,Slicer::CutOff,12,rewritten
 0x4676d0,135,Destructor::Steps,10,rewritten
 0x467780,42,,5,documented
 0x4677b0,46,,5,documented
@@ -6729,7 +6729,7 @@ address,size,name,callers,status
 0x6950b0,359,,46,documented
 0x695220,704,,30,documented
 0x6954f0,749,,1,documented
-0x6957f0,1654,,52,documented
+0x6957f0,1654,Painter::DrawFrame,52,rewritten
 0x695e80,378,,45,documented
 0x696000,296,Once::Make696000,2,rewritten
 0x696130,230,Report::MissingResourceSymbol,5,rewritten
@@ -11687,7 +11687,7 @@ address,size,name,callers,status
 0x8656e0,625,,13,documented
 0x865960,108,,1,documented
 0x8659d0,72,,3,documented
-0x865c40,7602,,2,documented
+0x865c40,7602,Scenery::DescribeDetail,2,rewritten
 0x867a20,246,,1,documented
 0x867b20,80,,0,documented
 0x867b70,258,,1,documented
@@ -12268,7 +12268,7 @@ address,size,name,callers,status
 0x8c0cf0,2630,,1,documented
 0x8c1740,588,,1,documented
 0x8c1990,3069,,1,documented
-0x8c2590,2150,,1,documented
+0x8c2590,2150,Ground::ColourCorners,1,rewritten
 0x8c2e10,3064,,1,documented
 0x8c3a10,3329,,1,documented
 0x8c4730,665,,1,documented
@@ -12445,7 +12445,7 @@ address,size,name,callers,status
 0x8dbce0,30,DeletingDestructor,1,rewritten
 0x8dbd00,948,,1,documented
 0x8dc0c0,174,HeightPatch::Average,1,rewritten
-0x8dc170,1508,,1,documented
+0x8dc170,1508,Ground::SmoothHeights,1,rewritten
 0x8dc760,386,,21,documented
 0x8dc990,22,,1,documented
 0x8dc9b0,17,,4,documented
@@ -13344,9 +13344,9 @@ address,size,name,callers,status
 0x950c50,445,,3,documented
 0x950e10,287,,28,documented
 0x950f30,5725,,1,documented
-0x9525d0,2418,,2,documented
+0x9525d0,2418,Fountain::DrawDrops,2,rewritten
 0x952f50,4505,,0,documented
-0x954100,5694,,1,documented
+0x954100,5694,Fountain::DrawBendingDrops,1,rewritten
 0x955750,502,,4,documented
 0x955950,30,DeletingDestructor,0,rewritten
 0x955970,133,,2,documented
@@ -19926,7 +19926,7 @@ address,size,name,callers,status
 0xbd5200,77,,1,documented
 0xbd5250,166,,0,documented
 0xbd5300,85,,1,documented
-0xbd5360,2313,,1,documented
+0xbd5360,2313,Device::PartOfView,1,rewritten
 0xbd5c70,1261,,2,documented
 0xbd6160,379,,2,documented
 0xbd62e0,208,,4,documented
@@ -21051,7 +21051,7 @@ address,size,name,callers,status
 0xc25b50,1219,,0,documented
 0xc26020,3770,,2,documented
 0xc26ef0,3711,,3,documented
-0xc27d80,2384,,0,documented
+0xc27d80,2384,Moving::PlaceAll,0,rewritten
 0xc286d0,1981,Skeleton::UpdateParts,0,rewritten
 0xc28e90,130,,0,documented
 0xc28f20,582,,1,documented
@@ -21978,7 +21978,7 @@ address,size,name,callers,status
 0xc751b0,214,,0,documented
 0xc75290,122,,2,documented
 0xc75310,1156,,1,documented
-0xc75800,1896,,1,documented
+0xc75800,1896,Renderer::SetState,1,rewritten
 0xc75fe0,155,,1,documented
 0xc760f0,119,Record::CopyFields,1,rewritten
 0xc765a0,673,Lights::SetDirectional,1,rewritten
@@ -22392,7 +22392,7 @@ address,size,name,callers,status
 0xcb2ec0,209,Pool::InternCB2EC0,1,rewritten
 0xcb2fa0,209,Pool::InternCB2EC0,2,rewritten
 0xcb3080,662,,4,documented
-0xcb3320,6673,,1,documented
+0xcb3320,6673,ShaderCache::MakeStages,1,rewritten
 0xcb4f20,39,Vector::FreeField,2,rewritten
 0xcb5660,26,,0,documented
 0xcb5690,190,Vector::TransformTwice,0,rewritten
@@ -22855,7 +22855,7 @@ address,size,name,callers,status
 0xcd65a0,360,,1,documented
 0xcd6770,120,,12,documented
 0xcd6850,354,Record::CopyAndSet,16,rewritten
-0xcd69c0,3064,,15,documented
+0xcd69c0,3064,ShadowLight::MakePlanes,15,rewritten
 0xcd75c0,729,Camera::Projection,95,rewritten
 0xcd78a0,273,Camera::InverseView,22,rewritten
 0xcd79c0,487,Camera::ScreenRay,55,rewritten
@@ -22937,7 +22937,7 @@ address,size,name,callers,status
 0xcdf690,198,Loop::StepCDF690,12,rewritten
 0xcdf760,200,Loop::StepCDF760,0,rewritten
 0xcdf840,1667,,0,documented
-0xcdfed0,1641,,2,documented
+0xcdfed0,1641,Mesh::SortThreeWays,2,rewritten
 0xce0540,301,,0,documented
 0xce0670,1684,,0,documented
 0xce0d10,1652,,0,documented
@@ -26278,7 +26278,7 @@ address,size,name,callers,status
 0xe028d0,211,,1,documented
 0xe02ab0,189,,1,documented
 0xe02b70,725,,3,documented
-0xe030b0,2214,,1,documented
+0xe030b0,2214,Keyframes::Pose,1,rewritten
 0xe039f0,24,,1,documented
 0xe03ab0,45,,1,documented
 0xe03ae0,72,QueryInterface::OrReport,0,rewritten
