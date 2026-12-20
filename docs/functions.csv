@@ -2699,7 +2699,7 @@ address,size,name,callers,status
 0x4d8310,5675,,1,documented
 0x4d9940,456,,1,documented
 0x4d9b10,983,,2,documented
-0x4d9ef0,12573,,1,documented
+0x4d9ef0,12573,AttractionDialog::BuildIcons,1,rewritten
 0x4dd010,30,DeletingDestructor,2,rewritten
 0x4dd080,172,,2,documented
 0x4dd130,6,,1,documented
@@ -3571,7 +3571,7 @@ address,size,name,callers,status
 0x544740,614,,19,documented
 0x5449b0,777,,1,documented
 0x544cf0,252,,2,documented
-0x544e00,14565,,1,documented
+0x544e00,14565,RideOpModeDialog::Build,1,rewritten
 0x5486f0,30,DeletingDestructor,3,rewritten
 0x548730,18,Destructor::TablesThenBase,3,rewritten
 0x5487a0,30,,2,documented
@@ -7311,7 +7311,7 @@ address,size,name,callers,status
 0x6c9ca0,16,Object::CallThenTail,1,rewritten
 0x6c9d30,28,Member::Update6C6DB0,0,rewritten
 0x6c9d50,108,,0,documented
-0x6ca020,8826,,1,documented
+0x6ca020,8826,ChallengeSetupDialog::Build,1,rewritten
 0x6cc2b0,615,Window::Titled,0,rewritten
 0x6cc580,384,,1,documented
 0x6cc710,304,Window::Value6CC710,4,rewritten
@@ -7864,7 +7864,7 @@ address,size,name,callers,status
 0x6f9580,30,DeletingDestructor,2,rewritten
 0x6f95a0,30,DeletingDestructor,2,rewritten
 0x6f95c0,161,GameText::Copy,1,rewritten
-0x6f9670,11304,,1,documented
+0x6f9670,11304,VIPConditionSetupDialog::Build,1,rewritten
 0x6fc2a0,808,Window::Titled,1,rewritten
 0x6fc5d0,519,,1,documented
 0x6fc810,48,QueryInterface,12,rewritten
