@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-20
+renewed: 2026-12-20
+covers: 0xc8c160 0x8f4df0 forever/src/rewrite/hand9p.cpp tools/equiv/tests/hand9p.inc
+note: the renderer's queue, terrain walls
