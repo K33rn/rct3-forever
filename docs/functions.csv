@@ -9901,7 +9901,7 @@ address,size,name,callers,status
 0x7c8700,355,Info::NameText,18,rewritten
 0x7c8870,282,,1,documented
 0x7c8a90,126,ObjectRef::Assign,1,rewritten
-0x7c8b10,4226,,11,documented
+0x7c8b10,4226,Person::StatusText,11,rewritten
 0x7c9c60,511,,5,documented
 0x7c9e60,236,,19,documented
 0x7c9f50,1782,,12,documented
@@ -17342,7 +17342,7 @@ address,size,name,callers,status
 0xaecb60,78,,2,documented
 0xaecbb0,57,Children::EachAD1350,2,rewritten
 0xaed6a0,302,Destructor::Steps,1,rewritten
-0xaed820,5931,,2,documented
+0xaed820,5931,EffectDesigner::Build,2,rewritten
 0xaef020,1999,Window::Titled,2,rewritten
 0xaef7f0,30,DeletingDestructor,3,rewritten
 0xaef810,422,Designer::OpenFiles,1,rewritten
@@ -21187,7 +21187,7 @@ address,size,name,callers,status
 0xc347f0,93,,1,documented
 0xc34850,24,,159,documented
 0xc348b0,60,,0,documented
-0xc348f0,4089,,1,documented
+0xc348f0,4089,DebugMenu::Make,1,rewritten
 0xc35a20,497,,1,documented
 0xc35c20,109,,3,documented
 0xc35dd0,30,DeletingDestructor,0,rewritten
@@ -21899,9 +21899,9 @@ address,size,name,callers,status
 0xc6caa0,99,,9,documented
 0xc6cb10,5,,2,documented
 0xc6cb20,958,,0,documented
-0xc6cee0,3756,,0,documented
+0xc6cee0,3756,MessageBox::MessageBox,0,rewritten
 0xc6dd90,30,DeletingDestructor,1,rewritten
-0xc6ddc0,3056,,1,documented
+0xc6ddc0,3056,QuestionBox::QuestionBox,1,rewritten
 0xc6e9b0,30,DeletingDestructor,1,rewritten
 0xc6e9d0,100,Counted::DestroyC6C210,1,rewritten
 0xc6ea40,114,,0,documented
