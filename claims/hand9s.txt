@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-20
+renewed: 2026-12-20
+covers: 0xcd69c0 0x9525d0 0x954100 forever/src/rewrite/hand9s.cpp tools/equiv/tests/hand9s.inc
+note: light frustum, drops drawn as quads
