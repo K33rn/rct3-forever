@@ -1,5 +1,5 @@
 who: K3rn
 since: 2026-12-20
 renewed: 2026-12-20
-covers: 0x6367b0 0x6377d0 0x712190 0xa857e0 0xba78d0 0xc32f60 0xc6a720 forever/src/rewrite/hand9v.cpp tools/equiv/tests/hand9v.inc
+covers: 0x635e90 0x6367b0 0x637250 0x6377d0 0x712190 0xa857e0 0xba78d0 0xc32f60 0xc6a720 forever/src/rewrite/hand9v.cpp tools/equiv/tests/hand9v.inc
 note: attraction pages, tool menus, debug parts
