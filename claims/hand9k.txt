@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-19
+renewed: 2026-12-19
+covers: 0x8d0bf0 0x6f3750 0x6ef5d0 0xb4d870 0x655500 0xb504e0 0x705200 0xb05430 0x503f60 0x5ce1d0 0xa49ab0 0xa77740 0xb8a970 0x458a10 0x7fdb30 forever/src/rewrite/hand9k.cpp tools/equiv/tests/hand9k.inc
+note: larger windows and lists
