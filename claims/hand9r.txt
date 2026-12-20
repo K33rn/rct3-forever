@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-20
+renewed: 2026-12-20
+covers: 0xe030b0 0xc27d80 0xcdfed0 0xc1f1b0 0x8dc170 0x8c2590 0xbd5360 0x466b30 0xc75800 0x6957f0 0xcd69c0 0x434070 forever/src/rewrite/hand9r.cpp tools/equiv/tests/hand9r.inc
+note: poses, clipping, frustums, ground blending, render states
