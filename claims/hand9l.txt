@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-19
-renewed: 2026-12-19
-covers: 0x652c50 0x6512a0 0x651f40 0x634fa0 0x8cc740 0xb80690 0xaffc20 0xb07670 0x7f3260 0x9dfba0 0x70a6f0 0x9b0ca0 0xb0c650 0x67dfd0 0x6a4d20 0xa40c80 0x605980 0x7a4a90 0xa0b1c0 0x6c5210 0x6149d0 0xa98400 forever/src/rewrite/hand9l.cpp tools/equiv/tests/hand9l.inc forever/src/rewrite/hand9m.cpp tools/equiv/tests/hand9m.inc
-note: pages on the side bar, editors' windows, texts
