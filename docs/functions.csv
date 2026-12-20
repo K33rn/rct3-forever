@@ -3039,7 +3039,7 @@ address,size,name,callers,status
 0x503c90,114,WideText::CopyOf,9,rewritten
 0x503d10,498,Window::Construct,1,rewritten
 0x503f30,30,DeletingDestructor,2,rewritten
-0x503f60,7245,,13,documented
+0x503f60,7245,RideCam::Build,13,rewritten
 0x505c00,653,Matrix::MultiplyBy,0,rewritten
 0x505e90,159,Vector4::Transform,0,rewritten
 0x505f40,31,,1,documented
@@ -4843,7 +4843,7 @@ address,size,name,callers,status
 0x5ce000,30,DeletingDestructor,0,rewritten
 0x5ce020,29,Object::GetRef,1,rewritten
 0x5ce040,387,,4,documented
-0x5ce1d0,3821,,4,documented
+0x5ce1d0,3821,Platform::Piece,4,rewritten
 0x5cf2c0,194,,2,documented
 0x5cf390,332,Class::Construct,3,rewritten
 0x5cf510,30,DeletingDestructor,3,rewritten
@@ -6039,7 +6039,7 @@ address,size,name,callers,status
 0x655360,194,Window::Hit655360,1,rewritten
 0x655430,35,,1,documented
 0x6554d0,44,,2,documented
-0x655500,7554,,1,documented
+0x655500,7554,TopBar::Build,1,rewritten
 0x6572f0,696,Destructor::Steps,1,rewritten
 0x6575b0,3974,,1,documented
 0x658620,3559,StatusBar::Layout,1,rewritten
@@ -7790,7 +7790,7 @@ address,size,name,callers,status
 0x6ef4a0,37,,1,documented
 0x6ef4f0,165,,8,documented
 0x6ef5b0,30,DeletingDestructor,1,rewritten
-0x6ef5d0,4573,,2,documented
+0x6ef5d0,4573,Rewards::Give,2,rewritten
 0x6f07f0,669,,2,documented
 0x6f0b00,40,Text::Widen,0,rewritten
 0x6f0b70,48,QueryInterface,0,rewritten
@@ -7841,7 +7841,7 @@ address,size,name,callers,status
 0x6f35d0,61,Reference::Reference,0,rewritten
 0x6f3620,67,Reference::Reference(object),0,rewritten
 0x6f3670,212,ReferenceField::Load,1,rewritten
-0x6f3750,7971,,1,documented
+0x6f3750,7971,VIP::Condition,1,rewritten
 0x6f5680,505,,2,documented
 0x6f5880,352,,2,documented
 0x6f59e0,106,Factory::IntoField,1,rewritten
@@ -7979,7 +7979,7 @@ address,size,name,callers,status
 0x704e60,7,SetTable,1,rewritten
 0x704e70,712,,1,documented
 0x705170,133,,2,documented
-0x705200,7788,,3,documented
+0x705200,7788,Scenario::RatePark,3,rewritten
 0x707070,447,,1,documented
 0x707230,759,,7,documented
 0x707530,335,,2,documented
@@ -10375,7 +10375,7 @@ address,size,name,callers,status
 0x7fd920,52,Names::Value,5,rewritten
 0x7fd960,99,Factory::CreateFromRegisters,1,rewritten
 0x7fd9d0,339,,1,documented
-0x7fdb30,2485,,1,documented
+0x7fdb30,2485,ListSource::Load,1,rewritten
 0x7fe510,30,DeletingDestructor,1,rewritten
 0x7fe530,136,Shared::DropTwo7FD6F0,1,rewritten
 0x7fe5c0,127,Listener::Make7FD780,1,rewritten
@@ -12353,7 +12353,7 @@ address,size,name,callers,status
 0x8d0ad0,79,,1,documented
 0x8d0b20,30,DeletingDestructor,2,rewritten
 0x8d0b40,139,MEMBER_DTOR,1,rewritten
-0x8d0bf0,7292,,1,documented
+0x8d0bf0,7292,HeightTool::Build,1,rewritten
 0x8d2870,718,Window::Titled,4,rewritten
 0x8d2b40,107,Factory::CreateFromFields,0,rewritten
 0x8d2bb0,107,Factory::CreateFromFields,0,rewritten
@@ -15860,7 +15860,7 @@ address,size,name,callers,status
 0xa49240,610,,1,documented
 0xa494f0,179,Destructor::Steps,7,rewritten
 0xa495e0,1154,,1,documented
-0xa49ab0,3213,,1,documented
+0xa49ab0,3213,FrontScreen::HoverText,1,rewritten
 0xa4a750,1514,,1,documented
 0xa4ad40,379,,2,documented
 0xa4aec0,558,,1,documented
@@ -16217,7 +16217,7 @@ address,size,name,callers,status
 0xa75700,253,,1,documented
 0xa75800,318,,3,documented
 0xa75a00,7462,,1,documented
-0xa77740,10111,,5,documented
+0xa77740,10111,SoftBody::Build,5,rewritten
 0xa79ee0,280,,15,documented
 0xa7a000,249,,5,documented
 0xa7a100,223,,14,documented
@@ -17535,7 +17535,7 @@ address,size,name,callers,status
 0xb05170,481,,1,documented
 0xb05360,30,DeletingDestructor,1,rewritten
 0xb05390,137,,1,documented
-0xb05430,6885,,2,documented
+0xb05430,6885,DartCam::Build,2,rewritten
 0xb06f20,30,DeletingDestructor,1,rewritten
 0xb06f40,92,Owner::SetObject4E0F20,1,rewritten
 0xb06fe0,48,QueryInterface,1,rewritten
@@ -18235,7 +18235,7 @@ address,size,name,callers,status
 0xb4d450,30,DeletingDestructor,2,rewritten
 0xb4d470,577,,1,documented
 0xb4d6c0,398,,1,documented
-0xb4d870,6815,,1,documented
+0xb4d870,6815,AnimalInfo::Build,1,rewritten
 0xb4f310,589,Window::Titled,1,rewritten
 0xb4f560,509,Window::Titled,1,rewritten
 0xb4f790,30,DeletingDestructor,2,rewritten
@@ -18246,7 +18246,7 @@ address,size,name,callers,status
 0xb4fa50,30,DeletingDestructor,2,rewritten
 0xb4fa70,448,,2,documented
 0xb4fc30,2217,Window::Titled,1,rewritten
-0xb504e0,4716,,2,documented
+0xb504e0,4716,WildAnimalPages::Build,2,rewritten
 0xb51750,362,,1,documented
 0xb518c0,107,Factory::CreateFromFields,0,rewritten
 0xb51990,167,,0,documented
@@ -18888,7 +18888,7 @@ address,size,name,callers,status
 0xb8a7b0,61,Reference::Reference,2,rewritten
 0xb8a7f0,86,,2,documented
 0xb8a850,274,,2,documented
-0xb8a970,4213,,1,documented
+0xb8a970,4213,Animal::DrawWorkings,1,rewritten
 0xb8b9f0,109,,1,documented
 0xb8ba60,484,Info::SetText,1,rewritten
 0xb8bc50,535,,1,documented
