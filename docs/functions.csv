@@ -5340,11 +5340,11 @@ address,size,name,callers,status
 0x5fe210,112,Named::Send5FD440,1,rewritten
 0x5fe280,268,,1,documented
 0x5fe390,1290,,2,documented
-0x5fe8a0,11864,,2,documented
+0x5fe8a0,11864,GameOptionsDialog::BuildSound,2,rewritten
 0x601710,623,,11,documented
 0x601980,112,Named::Send5FD440,1,rewritten
 0x6019f0,274,,2,documented
-0x603660,8613,,2,documented
+0x603660,8613,GameOptionsDialog::BuildCamera,2,rewritten
 0x605810,112,Named::Send5FD440,1,rewritten
 0x605880,253,,1,documented
 0x605980,4040,,2,documented
@@ -5363,7 +5363,7 @@ address,size,name,callers,status
 0x608e50,699,Window::Titled,1,rewritten
 0x609140,298,,1,documented
 0x6092c0,74,,1,documented
-0x609310,6227,,1,documented
+0x609310,6227,GameOptionsDialog::BuildGraphicsDetails,1,rewritten
 0x60ab70,24970,GameOptionsDialog::Build,2,rewritten
 0x610d10,30,DeletingDestructor,3,rewritten
 0x610d30,246,,0,documented
