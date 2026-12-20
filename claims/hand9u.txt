@@ -1,5 +1,5 @@
 who: K3rn
 since: 2026-12-20
 renewed: 2026-12-20
-covers: 0x7c8b10 0xaed820 0xc348f0 forever/src/rewrite/hand9u.cpp tools/equiv/tests/hand9u.inc
+covers: 0x7c8b10 0xaed820 0xc348f0 0xc6cee0 0xc6ddc0 forever/src/rewrite/hand9u.cpp tools/equiv/tests/hand9u.inc
 note: window builders, status text
