@@ -1117,7 +1117,7 @@ address,size,name,callers,status
 0x45c3b0,337,MEMBER_DTOR,1,rewritten
 0x45c520,453,,1,documented
 0x45c760,30,DeletingDestructor,2,rewritten
-0x45c780,1296,,1,documented
+0x45c780,1296,Window::Layout45C780,1,rewritten
 0x45cc90,173,Destructor::Steps,103,rewritten
 0x45cdc0,5,,15,documented
 0x45cdd0,502,Window::Titled,0,rewritten
@@ -5242,7 +5242,7 @@ address,size,name,callers,status
 0x5f3f20,195,,1,documented
 0x5f4000,42,,2,documented
 0x5f4040,30,DeletingDestructor,2,rewritten
-0x5f4060,1503,,1,documented
+0x5f4060,1503,Window::Layout5F4060,1,rewritten
 0x5f4640,316,,1,documented
 0x5f4790,65,,1,documented
 0x5f4850,106,,1,documented
@@ -5764,7 +5764,7 @@ address,size,name,callers,status
 0x63acb0,27,Window::DeleteChild40,114,rewritten
 0x63ad20,30,DeletingDestructor,2,rewritten
 0x63ad40,92,,3,documented
-0x63ada0,1012,,3,documented
+0x63ada0,1012,Window::Layout63ADA0,3,rewritten
 0x63b1a0,195,,2,documented
 0x63b270,346,,11,documented
 0x63b3d0,40,,108,documented
@@ -5886,7 +5886,7 @@ address,size,name,callers,status
 0x642da0,83,,46,documented
 0x642e00,120,,47,documented
 0x642e80,425,,45,documented
-0x643030,1223,,46,documented
+0x643030,1223,Window::Layout643030,46,rewritten
 0x6435f0,523,,1,documented
 0x643800,500,Window::Construct,1,rewritten
 0x643a10,181,,1,documented
@@ -7859,7 +7859,7 @@ address,size,name,callers,status
 0x6f7a90,30,DeletingDestructor,2,rewritten
 0x6f7ac0,1813,,1,documented
 0x6f8240,143,Destructor::FiveTablesTwoMembers,1,rewritten
-0x6f8360,3579,,1,documented
+0x6f8360,3579,Window::Layout6F8360,1,rewritten
 0x6f9160,937,Destructor::Steps,1,rewritten
 0x6f9580,30,DeletingDestructor,2,rewritten
 0x6f95a0,30,DeletingDestructor,2,rewritten
@@ -8025,7 +8025,7 @@ address,size,name,callers,status
 0x70b860,371,,3,documented
 0x70b9e0,68,,1,documented
 0x70ba30,154,,1,documented
-0x70bad0,1992,,2,documented
+0x70bad0,1992,Window::Layout70BAD0,2,rewritten
 0x70c2a0,144,Text::Set57AC20,1,rewritten
 0x70c330,7779,Window::Titled,2,rewritten
 0x70e1e0,735,,1,documented
@@ -9512,7 +9512,7 @@ address,size,name,callers,status
 0x7a40a0,61,Array<4>::Allocate,0,rewritten
 0x7a40e0,130,Array<4>::SetCapacity,1,rewritten
 0x7a4170,476,,1,documented
-0x7a4380,1514,,1,documented
+0x7a4380,1514,Window::Layout7A4380,1,rewritten
 0x7a4970,244,,0,documented
 0x7a4a70,30,DeletingDestructor,3,rewritten
 0x7a4a90,3914,,1,documented
@@ -14127,7 +14127,7 @@ address,size,name,callers,status
 0x99b3d0,127,Holder::Destroy99B1F0,1,rewritten
 0x99b500,57,,0,documented
 0x99b560,115,,3,documented
-0x99b6a0,1402,,1,documented
+0x99b6a0,1402,Window::Layout99B6A0,1,rewritten
 0x99bc20,42,,1,documented
 0x99bc50,42,,1,documented
 0x99bca0,101,,1,documented
@@ -14350,17 +14350,17 @@ address,size,name,callers,status
 0x9b4400,30,DeletingDestructor,2,rewritten
 0x9b4420,731,,1,documented
 0x9b4700,30,DeletingDestructor,2,rewritten
-0x9b4720,1142,,1,documented
+0x9b4720,1142,Window::Layout9B4720,1,rewritten
 0x9b4ba0,30,DeletingDestructor,2,rewritten
-0x9b4bc0,1368,,1,documented
+0x9b4bc0,1368,Dial::Layout9B4BC0,1,rewritten
 0x9b5120,30,DeletingDestructor,2,rewritten
-0x9b5140,1015,,1,documented
+0x9b5140,1015,Window::Layout9B5140,1,rewritten
 0x9b5540,30,DeletingDestructor,2,rewritten
 0x9b5560,315,,1,documented
 0x9b56a0,855,,1,documented
-0x9b5a00,1159,,1,documented
+0x9b5a00,1159,Dial::Build9B5A00,1,rewritten
 0x9b5e90,30,DeletingDestructor,2,rewritten
-0x9b5eb0,1098,,1,documented
+0x9b5eb0,1098,Dial::Layout9B5EB0,1,rewritten
 0x9b6300,30,DeletingDestructor,2,rewritten
 0x9b6320,798,,1,documented
 0x9b6640,30,DeletingDestructor,2,rewritten
@@ -14421,7 +14421,7 @@ address,size,name,callers,status
 0x9bde70,194,,1,documented
 0x9bdf40,67,Reference::Reference(object),0,rewritten
 0x9bdfa0,67,Reference::Reference(object),0,rewritten
-0x9be000,1150,,2,documented
+0x9be000,1150,Window::Layout9BE000,2,rewritten
 0x9be480,78,,3,documented
 0x9be4d0,33,,1,documented
 0x9be500,214,,7,documented
@@ -14770,7 +14770,7 @@ address,size,name,callers,status
 0x9db1c0,264,,1,documented
 0x9db2d0,294,,1,documented
 0x9db400,98,Factory::GlobalWith,1,rewritten
-0x9db4c0,1069,,4,documented
+0x9db4c0,1069,Window::Layout9DB4C0,4,rewritten
 0x9db8f0,533,,1,documented
 0x9dbb10,836,,1,documented
 0x9dbe60,494,Window::Titled,0,rewritten
@@ -15485,7 +15485,7 @@ address,size,name,callers,status
 0xa1fb70,67,Window::WidthA1FB70,1,rewritten
 0xa1fbc0,439,Destructor::Steps,1,rewritten
 0xa1fd80,6,,2,documented
-0xa1fdb0,2875,,1,documented
+0xa1fdb0,2875,Window::LayoutA1FDB0,1,rewritten
 0xa20930,30,,1,documented
 0xa20990,69,,1,documented
 0xa209e0,185,,1,documented
@@ -15853,7 +15853,7 @@ address,size,name,callers,status
 0xa47940,61,Array<4>::Allocate,0,rewritten
 0xa479a0,30,DeletingDestructor,2,rewritten
 0xa479d0,139,,2,documented
-0xa47d30,3822,,1,documented
+0xa47d30,3822,Graph::LayoutA47D30,1,rewritten
 0xa48c20,118,,1,documented
 0xa48ca0,1367,,1,documented
 0xa49200,50,,2,documented
@@ -16532,7 +16532,7 @@ address,size,name,callers,status
 0xa94a30,934,Window::Titled,1,rewritten
 0xa94e20,349,MEMBER_DTOR,1,rewritten
 0xa95220,30,DeletingDestructor,2,rewritten
-0xa95240,1196,,1,documented
+0xa95240,1196,Window::LayoutA95240,1,rewritten
 0xa956f0,176,,1,documented
 0xa957a0,5544,,1,documented
 0xa96da0,104,,4,documented
