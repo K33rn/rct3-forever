@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-20
-renewed: 2026-12-20
-covers: 0x955a10 forever/src/rewrite/hand9o.cpp tools/equiv/tests/hand9o.inc
-note: water tubes and more arithmetic

@@ -3295,7 +3295,7 @@ address,size,name,callers,status
 0x5240b0,364,,3,documented
 0x524220,114,,1,documented
 0x5242a0,54,,0,documented
-0x5242e0,5993,,1,documented
+0x5242e0,5993,Body::ShowParts,1,rewritten
 0x525a50,1320,,32,documented
 0x525fc0,201,,1,documented
 0x526100,1690,,1,documented
@@ -12626,10 +12626,10 @@ address,size,name,callers,status
 0x8eee50,35,Arrays::Free8E7200,2,rewritten
 0x8eef10,622,,1,documented
 0x8ef180,96,Vertices::SetSecond,1,rewritten
-0x8ef1e0,2869,,1,documented
-0x8efd20,4104,,1,documented
+0x8ef1e0,2869,Outline::PlanesOfPairs,1,rewritten
+0x8efd20,4104,Outline::PlanesOfZigzag,1,rewritten
 0x8f0d30,800,Terrain::Indices8F0D30,1,rewritten
-0x8f1060,4896,,2,documented
+0x8f1060,4896,Outline::BlendColours,2,rewritten
 0x8f2380,253,Terrain::Near8F2380,1,rewritten
 0x8f2480,256,Terrain::Scale8F2480,1,rewritten
 0x8f2580,372,,2,documented
@@ -12647,7 +12647,7 @@ address,size,name,callers,status
 0x8f49a0,149,,1,documented
 0x8f4a40,260,,11,documented
 0x8f4b50,672,,1,documented
-0x8f4df0,6496,,1,documented
+0x8f4df0,6496,TerrainPatch::MakeWalls,1,rewritten
 0x8f6760,443,,27,documented
 0x8f6920,900,,2,documented
 0x8f6cb0,2127,,2,documented
@@ -13350,7 +13350,7 @@ address,size,name,callers,status
 0x955750,502,,4,documented
 0x955950,30,DeletingDestructor,0,rewritten
 0x955970,133,,2,documented
-0x955a10,11982,,2,documented
+0x955a10,11982,Fountain::DrawWater,2,rewritten
 0x958940,28,Id::Release910380,1,rewritten
 0x9589a0,26,OwnedPointer::Reset,2,rewritten
 0x9589c0,61,Array<4>::Allocate,0,rewritten
@@ -13393,7 +13393,7 @@ address,size,name,callers,status
 0x95b8d0,821,,1,documented
 0x95bc10,1590,,4,documented
 0x95c260,551,,1,documented
-0x95c490,4075,,3,documented
+0x95c490,4075,Water::MakeMesh,3,rewritten
 0x95dc10,57,,1,documented
 0x95dc50,24,,3,documented
 0x95dc70,115,,1,documented
@@ -16148,7 +16148,7 @@ address,size,name,callers,status
 0xa67de0,30,DeletingDestructor,2,rewritten
 0xa67e40,103,Vector::LerpMarked,2,rewritten
 0xa67ee0,101,VerletPoint::Interpolated,0,rewritten
-0xa68080,12132,,1,documented
+0xa68080,12132,Collision::GatherTriangles,1,rewritten
 0xa6b030,48,,1,documented
 0xa6b140,74,Record::Fields,30,rewritten
 0xa6b190,163,VerletPoint::Init,0,rewritten
@@ -16193,7 +16193,7 @@ address,size,name,callers,status
 0xa6c9a0,56,,5,documented
 0xa6c9e0,41,,3,documented
 0xa6ca10,3454,,2,documented
-0xa6d7b0,5493,,6,documented
+0xa6d7b0,5493,Placing::ByMarkers,6,rewritten
 0xa6ed40,513,Animal::PointA6ED40,4,rewritten
 0xa6ef50,152,PhysicsWorld::AtRest,1,rewritten
 0xa6eff0,161,VerletPoints::AllSettled,0,rewritten
@@ -17444,7 +17444,7 @@ address,size,name,callers,status
 0xaf8da0,30,DeletingDestructor,0,rewritten
 0xaf8e30,86,Contact::Make,0,rewritten
 0xaf8f10,146,,7,documented
-0xaf8fb0,3309,,1,documented
+0xaf8fb0,3309,Box::MakeInside,1,rewritten
 0xaf9d20,26,OwnedPointer::Reset,2,rewritten
 0xaf9d40,132,Array::Size9D1120,1,rewritten
 0xaf9dd0,290,,1,documented
@@ -18050,7 +18050,7 @@ address,size,name,callers,status
 0xb36bd0,310,,1,documented
 0xb36d10,274,,1,documented
 0xb36e30,97,Interface44c::Get,24,rewritten
-0xb36ea0,2488,,1,documented
+0xb36ea0,2488,Outlined::DrawBox,1,rewritten
 0xb37860,1083,,3,documented
 0xb37ca0,90,CachedInterface,11,rewritten
 0xb37d00,90,CachedInterface,4,rewritten
@@ -21972,7 +21972,7 @@ address,size,name,callers,status
 0xc73ba0,37,,0,documented
 0xc73bd0,19,,3,documented
 0xc73c20,238,,14,documented
-0xc73fe0,2782,,0,documented
+0xc73fe0,2782,ShaderConstants::SetMatrices,0,rewritten
 0xc74ac0,1485,,0,documented
 0xc75090,233,,1,documented
 0xc751b0,214,,0,documented
@@ -22000,8 +22000,8 @@ address,size,name,callers,status
 0xc8b760,142,Linked::DestroyC72810,1,rewritten
 0xc8b8e0,396,,1,documented
 0xc8ba70,1719,,3,documented
-0xc8c160,6372,,1,documented
-0xc8da50,3500,,1,documented
+0xc8c160,6372,Renderer::DrawQueued,1,rewritten
+0xc8da50,3500,Renderer::DrawList,1,rewritten
 0xc8e800,6080,,1,documented
 0xc8ffc0,44,,1,documented
 0xc903a0,47,RenderState::Set,0,rewritten
