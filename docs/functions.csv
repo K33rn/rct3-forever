@@ -1122,7 +1122,7 @@ address,size,name,callers,status
 0x45cdc0,5,,15,documented
 0x45cdd0,502,Window::Titled,0,rewritten
 0x45d060,30,DeletingDestructor,2,rewritten
-0x45d090,3224,,1,documented
+0x45d090,3224,LandscapeResize::Build,1,rewritten
 0x45dd90,40,Text::Widen,0,rewritten
 0x45de20,48,QueryInterface,0,rewritten
 0x45de80,48,QueryInterface,0,rewritten
@@ -2682,7 +2682,7 @@ address,size,name,callers,status
 0x4d6650,35,Level::Setting4D6650,0,rewritten
 0x4d6680,35,Level::Setting4D6650,0,rewritten
 0x4d66b0,122,,2,documented
-0x4d6730,1259,,1,documented
+0x4d6730,1259,Window::Build4D6730,1,rewritten
 0x4d6c40,30,DeletingDestructor,3,rewritten
 0x4d6c60,253,MEMBER_DTOR,1,rewritten
 0x4d6d80,67,Shared::Refresh4D6D80,1,rewritten
@@ -5471,7 +5471,7 @@ address,size,name,callers,status
 0x61c240,30,DeletingDestructor,2,rewritten
 0x61c280,142,Tabs::Animate,1,rewritten
 0x61c320,223,Array::Resize61C320,5,rewritten
-0x61c400,1007,,1,documented
+0x61c400,1007,MessageConsole::AddButtons,1,rewritten
 0x61c7f0,434,Class::Construct,9,rewritten
 0x61c9b0,436,Class::Construct,1,rewritten
 0x61cb70,111,Text::FromField61CB70,6,rewritten
@@ -5602,7 +5602,7 @@ address,size,name,callers,status
 0x62c950,113,,1,documented
 0x62c9d0,109,,1,documented
 0x62ca40,2122,,1,documented
-0x62d2a0,3009,,1,documented
+0x62d2a0,3009,ScenarioMenu::Build,1,rewritten
 0x62dfb0,198,,1,documented
 0x62e0b0,731,,0,documented
 0x62e390,30,DeletingDestructor,2,rewritten
@@ -5737,7 +5737,7 @@ address,size,name,callers,status
 0x6392e0,913,,2,documented
 0x639680,226,,0,documented
 0x639770,68,,1,documented
-0x6397c0,1455,,1,documented
+0x6397c0,1455,AutoConfig::Build,1,rewritten
 0x639d70,336,,0,documented
 0x639ec0,330,,4,documented
 0x63a030,48,Destructor::TablesThenBase,49,rewritten
@@ -6353,7 +6353,7 @@ address,size,name,callers,status
 0x673660,504,,1,documented
 0x673860,343,,6,documented
 0x673ac0,33,List::DeleteAll673AC0,2,rewritten
-0x673b90,1515,,2,documented
+0x673b90,1515,TrackImporter::Layout,2,rewritten
 0x674180,349,,1,documented
 0x6742e0,201,,4,documented
 0x6743c0,1672,ObjectFilter::Names,1,rewritten
@@ -6484,7 +6484,7 @@ address,size,name,callers,status
 0x67f640,131,,1,documented
 0x67f7d0,30,DeletingDestructor,2,rewritten
 0x67f7f0,757,,1,documented
-0x67faf0,1490,,1,documented
+0x67faf0,1490,DatePicker::Build,1,rewritten
 0x680110,47,,4,documented
 0x680140,30,,4,documented
 0x680160,898,Window::FillFiles,4,rewritten
@@ -7107,7 +7107,7 @@ address,size,name,callers,status
 0x6b49a0,489,Window::Construct,0,rewritten
 0x6b4bb0,30,DeletingDestructor,2,rewritten
 0x6b4be0,23,,1,documented
-0x6b4c00,2925,,1,documented
+0x6b4c00,2925,MapWindow::Build,1,rewritten
 0x6b5770,142,,3,documented
 0x6b5800,178,,1,documented
 0x6b58c0,29,,3,documented
@@ -7129,7 +7129,7 @@ address,size,name,callers,status
 0x6b6ad0,791,,1,documented
 0x6b6df0,452,,1,documented
 0x6b6fc0,1155,,1,documented
-0x6b7480,4171,,3,documented
+0x6b7480,4171,MapPage::Build,3,rewritten
 0x6b84f0,134,,2,documented
 0x6b8580,730,,2,documented
 0x6b8860,11,,12,documented
@@ -9538,7 +9538,7 @@ address,size,name,callers,status
 0x7a8270,498,,1,documented
 0x7a8490,458,,1,documented
 0x7a8670,126,ObjectRef::Assign,14,rewritten
-0x7a86f0,1709,,1,documented
+0x7a86f0,1709,Toolbar::Build7A86F0,1,rewritten
 0x7a8da0,391,,1,documented
 0x7a8f30,85,Objects::HasWithBit,4,rewritten
 0x7a8f90,301,,4,documented
@@ -10034,7 +10034,7 @@ address,size,name,callers,status
 0x7e2be0,30,DeletingDestructor,2,rewritten
 0x7e2c00,30,DeletingDestructor,2,rewritten
 0x7e2c20,530,Window::Titled,8,rewritten
-0x7e2e60,1602,,25,documented
+0x7e2e60,1602,Guest::DescribeCounts,25,rewritten
 0x7e3510,30,DeletingDestructor,2,rewritten
 0x7e3530,30,DeletingDestructor,2,rewritten
 0x7e3640,124,,1,documented
@@ -10198,11 +10198,11 @@ address,size,name,callers,status
 0x7f10e0,181,,1,documented
 0x7f11a0,185,,1,documented
 0x7f1260,30,DeletingDestructor,2,rewritten
-0x7f1280,1949,,1,documented
+0x7f1280,1949,Toolbar::Button7F1280,1,rewritten
 0x7f1a20,1190,,1,documented
 0x7f1ed0,187,,1,documented
 0x7f1fc0,2561,Window::Titled,1,rewritten
-0x7f2a50,933,,5,documented
+0x7f2a50,933,StaffWindow::BuildHire,5,rewritten
 0x7f2e20,139,,1,documented
 0x7f2ed0,30,DeletingDestructor,2,rewritten
 0x7f2f00,849,Window::Titled,1,rewritten
@@ -12501,7 +12501,7 @@ address,size,name,callers,status
 0x8dfe40,1277,,2,documented
 0x8e0340,153,,1,documented
 0x8e03e0,192,,1,documented
-0x8e04b0,1682,,0,documented
+0x8e04b0,1682,TerrainEditor::BuildShapes,0,rewritten
 0x8e0c30,89,Values4::Snap,9,rewritten
 0x8e0cd0,143,,1,documented
 0x8e0d90,23,,1,documented
@@ -14429,7 +14429,7 @@ address,size,name,callers,status
 0x9be750,448,Window::PointAt,4,rewritten
 0x9be910,448,Window::PointAt,5,rewritten
 0x9bead0,93,,22,documented
-0x9beb30,4101,,1,documented
+0x9beb30,4101,ParticleDesigner::Build,1,rewritten
 0x9bfb70,266,,3,documented
 0x9bfc80,232,,8,documented
 0x9bfd70,475,,1,documented
@@ -15737,7 +15737,7 @@ address,size,name,callers,status
 0xa3a040,221,,1,documented
 0xa3a120,2235,,1,documented
 0xa3aa10,1049,,3,documented
-0xa3ae30,2094,,1,documented
+0xa3ae30,2094,TrackImporter::LayoutSearch,1,rewritten
 0xa3b660,34,,1,documented
 0xa3b690,457,Files::Copy,1,rewritten
 0xa3b860,2392,,1,documented
@@ -16313,7 +16313,7 @@ address,size,name,callers,status
 0xa80b80,88,,1,documented
 0xa80bf0,30,DeletingDestructor,2,rewritten
 0xa80c10,97,Destructor::DeleteMember,1,rewritten
-0xa80c80,3605,,1,documented
+0xa80c80,3605,PoolDirt::Build,1,rewritten
 0xa81ac0,48,QueryInterface,0,rewritten
 0xa81af0,48,QueryInterface,0,rewritten
 0xa81b40,137,,1,documented
