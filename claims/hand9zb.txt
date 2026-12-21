@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-20
-renewed: 2026-12-20
-covers: 0x68b800 0x83bd00 0x610e30 0x8cbeb0 0x9abd00 0x6755a0 0x6846f0 0x6eedb0 forever/src/rewrite/hand9zb.cpp tools/equiv/tests/hand9zb.inc
-note: more windows

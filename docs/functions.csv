@@ -5367,7 +5367,7 @@ address,size,name,callers,status
 0x60ab70,24970,GameOptionsDialog::Build,2,rewritten
 0x610d10,30,DeletingDestructor,3,rewritten
 0x610d30,246,,0,documented
-0x610e30,1573,,1,documented
+0x610e30,1573,OptionsScreen::Build,1,rewritten
 0x611460,1554,,1,documented
 0x611a80,82,,25,documented
 0x611ae0,10,,75,documented
@@ -6361,7 +6361,7 @@ address,size,name,callers,status
 0x674b70,2490,,2,documented
 0x675550,33,List::DeleteAll673AC0,4,rewritten
 0x675580,30,DeletingDestructor,2,rewritten
-0x6755a0,1276,,4,documented
+0x6755a0,1276,ChildRow::Build,4,rewritten
 0x675ad0,159,,1,documented
 0x675b70,104,,1,documented
 0x675be0,1537,,5,documented
@@ -6545,7 +6545,7 @@ address,size,name,callers,status
 0x683e60,176,,2,documented
 0x6841a0,345,,1,documented
 0x684300,297,,2,documented
-0x6846f0,1315,,41,documented
+0x6846f0,1315,EditBox::Build,41,rewritten
 0x684c20,30,DeletingDestructor,2,rewritten
 0x684c40,1017,,2,documented
 0x685070,47,,4,documented
@@ -6614,7 +6614,7 @@ address,size,name,callers,status
 0x68b470,241,,1,documented
 0x68b570,270,,1,documented
 0x68b6a0,350,,1,documented
-0x68b800,1642,,1,documented
+0x68b800,1642,InfoCard::Build,1,rewritten
 0x68be70,678,,3,documented
 0x68c370,717,,3,documented
 0x68c640,30,DeletingDestructor,2,rewritten
@@ -7780,7 +7780,7 @@ address,size,name,callers,status
 0x6edeb0,1256,ObjectivesWindow::MakeRows,4,rewritten
 0x6ee3b0,2462,,1,documented
 0x6eed60,69,,1,documented
-0x6eedb0,1336,,1,documented
+0x6eedb0,1336,ObjectivesPanel::Build,1,rewritten
 0x6ef2f0,273,,1,documented
 0x6ef410,17,,1,documented
 0x6ef430,24,Destructor::Steps,1,rewritten
@@ -11163,7 +11163,7 @@ address,size,name,callers,status
 0x83b340,305,,8,documented
 0x83b480,1049,,6,documented
 0x83b8a0,1012,,3,documented
-0x83bd00,1316,,2,documented
+0x83bd00,1316,SceneryPlacer::Build,2,rewritten
 0x83c290,578,,1,documented
 0x83c520,2031,,2,documented
 0x83cd30,300,,1,documented
@@ -12308,7 +12308,7 @@ address,size,name,callers,status
 0x8cbae0,30,DeletingDestructor,2,rewritten
 0x8cbb10,805,,1,documented
 0x8cbe40,107,Factory::CreateFromFields,0,rewritten
-0x8cbeb0,1577,,2,documented
+0x8cbeb0,1577,ChoiceStrip::Build,2,rewritten
 0x8cc4f0,67,,1,documented
 0x8cc540,82,,1,documented
 0x8cc5b0,30,DeletingDestructor,2,rewritten
@@ -14286,7 +14286,7 @@ address,size,name,callers,status
 0x9ab5d0,546,,1,documented
 0x9ab8b0,786,,2,documented
 0x9abbd0,116,,2,documented
-0x9abd00,1289,,2,documented
+0x9abd00,1289,FileLabel::Build,2,rewritten
 0x9ac230,325,,1,documented
 0x9ac3b0,954,,4,documented
 0x9ac770,152,,1,documented
