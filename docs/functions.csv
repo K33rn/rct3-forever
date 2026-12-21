@@ -3405,7 +3405,7 @@ address,size,name,callers,status
 0x531730,135,Items::ByIndexUnchecked,45,rewritten
 0x5317c0,109,Attraction::EntryValue5317C0,2,rewritten
 0x531830,141,,1,documented
-0x5318c0,426,,1,documented
+0x5318c0,426,Ride::PeopleOnText,1,rewritten
 0x531a80,139,Items::ByIndex,2,rewritten
 0x531b10,139,Items::ByIndex,3,rewritten
 0x531ba0,139,Items::ByIndex,5,rewritten
@@ -3455,7 +3455,7 @@ address,size,name,callers,status
 0x534e60,281,,3,documented
 0x534f80,90,,1,documented
 0x534fe0,52,,5,documented
-0x535020,426,,1,documented
+0x535020,426,Ride::PeopleQueueingText,1,rewritten
 0x5351e0,614,,2,documented
 0x535450,200,,1,documented
 0x535520,143,,3,documented
@@ -4030,7 +4030,7 @@ address,size,name,callers,status
 0x57ca10,1040,,3,documented
 0x57ce30,807,,2,documented
 0x57d170,854,,2,documented
-0x57d4d0,3206,,1,documented
+0x57d4d0,3206,ParticleSourceDialog::Build,1,rewritten
 0x57e160,30,DeletingDestructor,2,rewritten
 0x57e180,6098,AttractionVehicleDialog::Build,1,rewritten
 0x57f960,30,DeletingDestructor,3,rewritten
@@ -6433,7 +6433,7 @@ address,size,name,callers,status
 0x67bb20,50,,44,documented
 0x67bb60,66,,74,documented
 0x67bbb0,709,Window::Titled,1,rewritten
-0x67be80,1138,,464,documented
+0x67be80,1138,Button::Build,464,rewritten
 0x67c300,30,DeletingDestructor,2,rewritten
 0x67c370,531,Window::Titled,9,rewritten
 0x67c5c0,13,,2,documented
@@ -10790,7 +10790,7 @@ address,size,name,callers,status
 0x81b850,573,,1,documented
 0x81ba90,33,,1,documented
 0x81bb00,194,,1,documented
-0x81bbd0,3064,,1,documented
+0x81bbd0,3064,VistaPointPanel::Build,1,rewritten
 0x81c7d0,30,DeletingDestructor,2,rewritten
 0x81c7f0,154,,0,documented
 0x81c890,107,Factory::CreateFromFields,0,rewritten
@@ -12869,8 +12869,8 @@ address,size,name,callers,status
 0x9123e0,226,,1,documented
 0x9124d0,782,,1,documented
 0x9127f0,65,Destructor::Steps,6,rewritten
-0x912840,489,,1,documented
-0x912a30,489,,3,documented
+0x912840,489,Fireworks::BlueLitColour,1,rewritten
+0x912a30,489,Fireworks::GreyLitColour,3,rewritten
 0x912c20,90,Spring::Constants,3,rewritten
 0x912c80,65,,1,documented
 0x912de0,137,,5,documented
@@ -13873,9 +13873,9 @@ address,size,name,callers,status
 0x984950,66,,1,documented
 0x984a80,237,StructArrayLoad,0,rewritten
 0x984b70,30,DeletingDestructor,1,rewritten
-0x984ba0,340,,2,documented
-0x984d30,340,,1,documented
-0x984ec0,340,,3,documented
+0x984ba0,340,ResearchKind::Name,2,rewritten
+0x984d30,340,ResearchKind::GreyName,1,rewritten
+0x984ec0,340,ResearchKind::Help,3,rewritten
 0x985050,20,,4,documented
 0x9850a0,281,StructArrayField<4>::Save,1,rewritten
 0x9851c0,116,EngineEntryField::Size<4>,1,rewritten
@@ -16046,7 +16046,7 @@ address,size,name,callers,status
 0xa5e740,128,Pairs::DestroyA5DF20,1,rewritten
 0xa5e810,30,DeletingDestructor,2,rewritten
 0xa5e830,110,,1,documented
-0xa5e8a0,1042,,1,documented
+0xa5e8a0,1042,CheatValues::Build,1,rewritten
 0xa5ece0,25,Pair::ConstructA5ECE0,4,rewritten
 0xa5ed60,7,SetTable,5,rewritten
 0xa5ed70,75,Animal::ValueA5ED70,6,rewritten
