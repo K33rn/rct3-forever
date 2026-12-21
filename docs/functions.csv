@@ -1249,7 +1249,7 @@ address,size,name,callers,status
 0x467950,212,,2,documented
 0x467a30,67,,2,documented
 0x467a80,520,Window::Construct,3,rewritten
-0x467cb0,1264,,1,documented
+0x467cb0,1264,NoticeIcon::Build,1,rewritten
 0x468210,30,DeletingDestructor,2,rewritten
 0x468230,311,,1,documented
 0x468370,51,ListNode::Unlink,1,rewritten
@@ -2655,7 +2655,7 @@ address,size,name,callers,status
 0x4d3eb0,62,,0,documented
 0x4d3f20,51,,4,documented
 0x4d4070,30,DeletingDestructor,2,rewritten
-0x4d4090,798,,1,documented
+0x4d4090,798,RideModelView::Build,1,rewritten
 0x4d4430,42,Level::Value,0,rewritten
 0x4d4460,101,Record::Fields,1,rewritten
 0x4d44f0,39,,1,documented
@@ -2706,7 +2706,7 @@ address,size,name,callers,status
 0x4dd140,86,Dtor::TablesPair4DD140,1,rewritten
 0x4dd200,30,DeletingDestructor,2,rewritten
 0x4dd230,30,DeletingDestructor,2,rewritten
-0x4dd260,1549,,1,documented
+0x4dd260,1549,ThemeChoices::Build,1,rewritten
 0x4dd870,113,,0,documented
 0x4dd930,120,,1,documented
 0x4dd9c0,6,,2,documented
@@ -2856,7 +2856,7 @@ address,size,name,callers,status
 0x4ec5e0,288,Destructor::Steps,1,rewritten
 0x4ec760,446,,1,documented
 0x4ec920,125,,1,documented
-0x4ec9a0,2172,,1,documented
+0x4ec9a0,2172,MusicNamePanel::Build,1,rewritten
 0x4ed220,30,DeletingDestructor,2,rewritten
 0x4ed270,40,Text::Widen,0,rewritten
 0x4ed2d0,62,,0,documented
@@ -5368,7 +5368,7 @@ address,size,name,callers,status
 0x610d10,30,DeletingDestructor,3,rewritten
 0x610d30,246,,0,documented
 0x610e30,1573,OptionsScreen::Build,1,rewritten
-0x611460,1554,,1,documented
+0x611460,1554,OptionsDialog::Build,1,rewritten
 0x611a80,82,,25,documented
 0x611ae0,10,,75,documented
 0x611af0,39,GraphedValue::Push,25,rewritten
@@ -5791,7 +5791,7 @@ address,size,name,callers,status
 0x63d300,233,,1,documented
 0x63d3f0,185,,2,documented
 0x63d4b0,44,,3,documented
-0x63d4e0,1314,,1,documented
+0x63d4e0,1314,SwatchGrid::Build,1,rewritten
 0x63da80,54,Record::Fields,2,rewritten
 0x63dad0,30,DeletingDestructor,1,rewritten
 0x63db00,957,,3,documented
@@ -6529,7 +6529,7 @@ address,size,name,callers,status
 0x682ed0,30,DeletingDestructor,2,rewritten
 0x682f10,30,DeletingDestructor,2,rewritten
 0x682f30,289,,1,documented
-0x683060,953,,59,documented
+0x683060,953,DragTool::Build,59,rewritten
 0x683420,291,,1,documented
 0x683570,30,DeletingDestructor,2,rewritten
 0x6835a0,47,,158,documented
@@ -6606,7 +6606,7 @@ address,size,name,callers,status
 0x6884c0,982,,1,documented
 0x6888a0,30,DeletingDestructor,2,rewritten
 0x6888d0,1393,,13,documented
-0x688e50,5433,,3,documented
+0x688e50,5433,FileDialog::Build,3,rewritten
 0x68a3d0,609,,18,documented
 0x68a640,2897,,13,documented
 0x68b1a0,591,,1,documented
@@ -6791,7 +6791,7 @@ address,size,name,callers,status
 0x69f500,111,Holder::Destroy69F500,4,rewritten
 0x69f570,135,Destructor::Steps,4,rewritten
 0x69f600,204,Destructor::Steps,17,rewritten
-0x69f710,1261,,66,documented
+0x69f710,1261,ColourField::Build,66,rewritten
 0x69fc00,30,DeletingDestructor,2,rewritten
 0x69fc20,518,Window::Titled,1,rewritten
 0x69fe70,30,DeletingDestructor,2,rewritten
@@ -7126,7 +7126,7 @@ address,size,name,callers,status
 0x6b67a0,379,,1,documented
 0x6b6920,186,,1,documented
 0x6b69e0,92,,2,documented
-0x6b6ad0,791,,1,documented
+0x6b6ad0,791,MapTiles::Build,1,rewritten
 0x6b6df0,452,,1,documented
 0x6b6fc0,1155,,1,documented
 0x6b7480,4171,MapPage::Build,3,rewritten
@@ -8821,7 +8821,7 @@ address,size,name,callers,status
 0x756bc0,60,Guest::Init756BC0,2,rewritten
 0x756c40,105,Factory::Create,1,rewritten
 0x756cb0,159,,1,documented
-0x756d60,1253,,1,documented
+0x756d60,1253,OptionPicker::Build,1,rewritten
 0x7572c0,83,,1,documented
 0x757320,30,DeletingDestructor,2,rewritten
 0x757340,157,Destructor::Steps,1,rewritten
@@ -11117,7 +11117,7 @@ address,size,name,callers,status
 0x836aa0,298,,1,documented
 0x836bd0,296,,3,documented
 0x836d00,200,,2,documented
-0x837060,1787,,5,documented
+0x837060,1787,ThemeButton::Build,5,rewritten
 0x837790,268,Destructor::Steps,1,rewritten
 0x8378f0,388,,1,documented
 0x837a80,30,DeletingDestructor,3,rewritten
@@ -12306,7 +12306,7 @@ address,size,name,callers,status
 0x8cba60,30,DeletingDestructor,2,rewritten
 0x8cba80,30,DeletingDestructor,2,rewritten
 0x8cbae0,30,DeletingDestructor,2,rewritten
-0x8cbb10,805,,1,documented
+0x8cbb10,805,GrowingPanel::Build,1,rewritten
 0x8cbe40,107,Factory::CreateFromFields,0,rewritten
 0x8cbeb0,1577,ChoiceStrip::Build,2,rewritten
 0x8cc4f0,67,,1,documented
@@ -14091,7 +14091,7 @@ address,size,name,callers,status
 0x997690,287,Destructor::Steps,1,rewritten
 0x997800,118,Destructor::Steps,1,rewritten
 0x9978a0,170,,2,documented
-0x997a30,797,,1,documented
+0x997a30,797,EightTicks::Build,1,rewritten
 0x997d60,30,DeletingDestructor,4,rewritten
 0x997ef0,1255,Window::Titled,1,rewritten
 0x9983e0,30,DeletingDestructor,2,rewritten
@@ -15519,7 +15519,7 @@ address,size,name,callers,status
 0xa24f30,30,DeletingDestructor,2,rewritten
 0xa24f50,100,,1,documented
 0xa24fc0,30,DeletingDestructor,2,rewritten
-0xa24fe0,1481,,1,documented
+0xa24fe0,1481,TutorialFolderBar::Build,1,rewritten
 0xa255b0,1321,,1,documented
 0xa25af0,672,Window::Titled,1,rewritten
 0xa25d90,117,Text::Create,1,rewritten
@@ -16364,7 +16364,7 @@ address,size,name,callers,status
 0xa857e0,3679,PoolTool::Build,5,rewritten
 0xa86640,30,DeletingDestructor,2,rewritten
 0xa86710,261,,2,documented
-0xa86820,1552,,2,documented
+0xa86820,1552,ThemeItemButton::Build,2,rewritten
 0xa86e30,30,DeletingDestructor,2,rewritten
 0xa86e50,205,,1,documented
 0xa86f20,48,QueryInterface,0,rewritten
@@ -17146,7 +17146,7 @@ address,size,name,callers,status
 0xacf3a0,505,,1,documented
 0xacf5a0,30,DeletingDestructor,3,rewritten
 0xacf5c0,199,,1,documented
-0xacf690,1544,,0,documented
+0xacf690,1544,ThingSlider::Build,0,rewritten
 0xacfcb0,159,,1,documented
 0xacfdb0,1641,,1,documented
 0xad0630,219,,1,documented
@@ -19247,7 +19247,7 @@ address,size,name,callers,status
 0xbaa9f0,1712,,1,documented
 0xbab1b0,1306,,6,documented
 0xbab6f0,77,,4,documented
-0xbab740,822,,1,documented
+0xbab740,822,ZooKeeperTool::Build,1,rewritten
 0xbaba80,1063,,1,documented
 0xbabee0,296,Destructor::Steps,1,rewritten
 0xbac0f0,2172,PropSizeFilter::Build,1,rewritten
