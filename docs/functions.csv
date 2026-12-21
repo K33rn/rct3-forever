@@ -2712,7 +2712,7 @@ address,size,name,callers,status
 0x4dd9c0,6,,2,documented
 0x4dd9d0,53,,3,documented
 0x4dda30,30,DeletingDestructor,2,rewritten
-0x4ddd80,681,,2,documented
+0x4ddd80,681,ThingViewer::Build,2,rewritten
 0x4de060,40,Text::Widen,0,rewritten
 0x4de0d0,38,,2,documented
 0x4de100,86,,6,documented
@@ -2781,7 +2781,7 @@ address,size,name,callers,status
 0x4e2c40,117,,1,documented
 0x4e2d30,30,DeletingDestructor,2,rewritten
 0x4e2d60,30,DeletingDestructor,3,rewritten
-0x4e2d80,674,,1,documented
+0x4e2d80,674,FittedPage::Build,1,rewritten
 0x4e3050,30,DeletingDestructor,2,rewritten
 0x4e3080,103,,0,documented
 0x4e30f0,4059,TrackTool::Build,3,rewritten
@@ -5299,7 +5299,7 @@ address,size,name,callers,status
 0x5fa1b0,75,,1,documented
 0x5fa250,2452,,1,documented
 0x5facd0,30,DeletingDestructor,2,rewritten
-0x5facf0,705,,19,documented
+0x5facf0,705,SettingSlider::Build,19,rewritten
 0x5fb030,40,Text::Widen,0,rewritten
 0x5fb1a0,114,,1,documented
 0x5fb220,34,,1,documented
@@ -5355,7 +5355,7 @@ address,size,name,callers,status
 0x607670,1492,Window::Titled,1,rewritten
 0x607c50,161,GameText::Copy,1,rewritten
 0x607d00,360,,4,documented
-0x607e70,658,,1,documented
+0x607e70,658,KeyBindingHelp::Build,1,rewritten
 0x608110,30,DeletingDestructor,2,rewritten
 0x608130,945,OptionsPanel::Build,1,rewritten
 0x6084f0,1571,,2,documented
@@ -5906,10 +5906,10 @@ address,size,name,callers,status
 0x644e90,59,,10,documented
 0x644f00,30,DeletingDestructor,2,rewritten
 0x644fc0,804,,1,documented
-0x6452f0,708,,15,documented
+0x6452f0,708,FlexicolourChooser::Build,15,rewritten
 0x6455c0,62,,6,documented
 0x645620,196,,1,documented
-0x6456f0,679,,8,documented
+0x6456f0,679,ObjectPictureButton::Build,8,rewritten
 0x6459c0,30,DeletingDestructor,2,rewritten
 0x6459e0,79,Destructor::MemberThenBase,1,rewritten
 0x645a60,40,Text::Widen,0,rewritten
@@ -6488,7 +6488,7 @@ address,size,name,callers,status
 0x680110,47,,4,documented
 0x680140,30,,4,documented
 0x680160,898,Window::FillFiles,4,rewritten
-0x6804f0,706,,2,documented
+0x6804f0,706,GameFileDialog::Build,2,rewritten
 0x680810,30,DeletingDestructor,2,rewritten
 0x680890,27,GlobalCleanup,1,rewritten
 0x6808f0,162,,1,documented
@@ -6573,7 +6573,7 @@ address,size,name,callers,status
 0x685ba0,38,Shared::Current685B70,3,rewritten
 0x685bd0,516,Window::Titled,1,rewritten
 0x685e00,30,DeletingDestructor,2,rewritten
-0x685e30,701,,1,documented
+0x685e30,701,NamingList::Build,1,rewritten
 0x686130,294,,1,documented
 0x686260,742,,0,documented
 0x686550,464,,1,documented
@@ -6874,7 +6874,7 @@ address,size,name,callers,status
 0x6a4b40,358,,1,documented
 0x6a4cb0,110,,1,documented
 0x6a4d20,1610,ScrollBar::Build,4,rewritten
-0x6a5370,659,,1,documented
+0x6a5370,659,SizedDragTool::Build,1,rewritten
 0x6a5640,30,DeletingDestructor,2,rewritten
 0x6a57c0,515,Window::Titled,0,rewritten
 0x6a59e0,30,DeletingDestructor,2,rewritten
@@ -10681,7 +10681,7 @@ address,size,name,callers,status
 0x814240,166,Destructor::Steps,1,rewritten
 0x814420,35,,1,documented
 0x814460,30,DeletingDestructor,2,rewritten
-0x814480,725,,1,documented
+0x814480,725,TickOpener::Build,1,rewritten
 0x814760,48,QueryInterface,0,rewritten
 0x8147a0,48,QueryInterface,0,rewritten
 0x814a00,26,OwnedPointer::Reset,0,rewritten
@@ -14197,7 +14197,7 @@ address,size,name,callers,status
 0x9a31d0,615,Window::BuildTitled9A3,1,rewritten
 0x9a3440,615,Window::BuildTitled9A3,1,rewritten
 0x9a36b0,615,Window::BuildTitled9A3,1,rewritten
-0x9a3920,637,,1,documented
+0x9a3920,637,WatchingPanel::Build,1,rewritten
 0x9a3bd0,30,DeletingDestructor,4,rewritten
 0x9a3bf0,127,Holder::Destroy99B1F0,1,rewritten
 0x9a3f10,766,,6,documented
@@ -14414,7 +14414,7 @@ address,size,name,callers,status
 0x9bd360,1413,,2,documented
 0x9bd8f0,126,ObjectRef::Assign,4,rewritten
 0x9bd970,126,ObjectRef::Assign,1,rewritten
-0x9bd9f0,693,,3,documented
+0x9bd9f0,693,FireworksFileDialog::Build,3,rewritten
 0x9bdcf0,30,DeletingDestructor,2,rewritten
 0x9bdd10,81,Destructor::MemberThenBaseNullSafe,1,rewritten
 0x9bdd70,256,Designer::FileButtonTip,1,rewritten
@@ -16042,7 +16042,7 @@ address,size,name,callers,status
 0xa5e0b0,30,DeletingDestructor,2,rewritten
 0xa5e120,803,,1,documented
 0xa5e450,30,DeletingDestructor,2,rewritten
-0xa5e480,672,,1,documented
+0xa5e480,672,SevenSlots::Build,1,rewritten
 0xa5e740,128,Pairs::DestroyA5DF20,1,rewritten
 0xa5e810,30,DeletingDestructor,2,rewritten
 0xa5e830,110,,1,documented
@@ -16234,7 +16234,7 @@ address,size,name,callers,status
 0xa7ad50,169,,1,documented
 0xa7aef0,35,,1,documented
 0xa7afc0,30,DeletingDestructor,2,rewritten
-0xa7afe0,656,,1,documented
+0xa7afe0,656,StoreViewer::Build,1,rewritten
 0xa7b310,109,Spawn::Start52F4C0,1,rewritten
 0xa7b3b0,47,VCOUNT_PROD,1,rewritten
 0xa7b3e0,20,,1,documented
@@ -16985,7 +16985,7 @@ address,size,name,callers,status
 0xac3f80,513,,1,documented
 0xac4980,54,Tasks::FinishAll733270,1,rewritten
 0xac49c0,30,DeletingDestructor,3,rewritten
-0xac4a60,716,,1,documented
+0xac4a60,716,EntryPairs::Build,1,rewritten
 0xac4d50,196,,1,documented
 0xac4e20,204,,1,documented
 0xac4ef0,861,ParkThingButton::Build,1,rewritten
