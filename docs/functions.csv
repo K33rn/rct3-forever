@@ -2686,7 +2686,7 @@ address,size,name,callers,status
 0x4d6c40,30,DeletingDestructor,3,rewritten
 0x4d6c60,253,MEMBER_DTOR,1,rewritten
 0x4d6d80,67,Shared::Refresh4D6D80,1,rewritten
-0x4d6dd0,944,,1,documented
+0x4d6dd0,944,ThingKindButton::Build,1,rewritten
 0x4d71b0,30,DeletingDestructor,2,rewritten
 0x4d71d0,81,Destructor::MemberThenBaseNullSafe,1,rewritten
 0x4d7230,586,,1,documented
@@ -6135,7 +6135,7 @@ address,size,name,callers,status
 0x65fba0,1004,TabStrip::Build,1,rewritten
 0x65ff90,30,DeletingDestructor,2,rewritten
 0x65ffe0,421,,2,documented
-0x660190,880,,1,documented
+0x660190,880,SideDialog::Build,1,rewritten
 0x660500,30,DeletingDestructor,2,rewritten
 0x660520,56,,1,documented
 0x660560,136,,2,documented
@@ -6930,7 +6930,7 @@ address,size,name,callers,status
 0x6a9550,32,,1,documented
 0x6a9570,38,,1,documented
 0x6a9600,618,,1,documented
-0x6a98f0,842,,1,documented
+0x6a98f0,842,ListedPicture::Build,1,rewritten
 0x6a9c70,187,Destructor::Steps,1,rewritten
 0x6a9d30,182,,13,documented
 0x6a9df0,30,DeletingDestructor,2,rewritten
@@ -7160,7 +7160,7 @@ address,size,name,callers,status
 0x6ba270,30,DeletingDestructor,2,rewritten
 0x6ba290,605,,2,documented
 0x6ba5a0,314,,1,documented
-0x6ba6e0,854,,1,documented
+0x6ba6e0,854,ValueRows::Build,1,rewritten
 0x6baa40,30,DeletingDestructor,2,rewritten
 0x6baae0,112,Named::Send5FD440,1,rewritten
 0x6bab50,30,DeletingDestructor,2,rewritten
@@ -7910,7 +7910,7 @@ address,size,name,callers,status
 0x6ff580,161,GameText::Copy,1,rewritten
 0x6ff630,557,,1,documented
 0x6ff860,30,DeletingDestructor,2,rewritten
-0x6ff880,836,,1,documented
+0x6ff880,836,RideNameDialog::Build,1,rewritten
 0x6ffbf0,18,Destructor::TablesThenBase,1,rewritten
 0x6ffc30,249,,1,documented
 0x6ffd40,30,DeletingDestructor,2,rewritten
@@ -8142,7 +8142,7 @@ address,size,name,callers,status
 0x719580,47,,1,documented
 0x7195c0,162,,3,documented
 0x719710,644,,2,documented
-0x7199a0,942,,1,documented
+0x7199a0,942,PersonPictureButton::Build,1,rewritten
 0x719d80,242,Destructor::Steps,1,rewritten
 0x719e80,30,DeletingDestructor,3,rewritten
 0x719f10,19,,1,documented
@@ -10169,7 +10169,7 @@ address,size,name,callers,status
 0x7ef310,78,,1,documented
 0x7ef360,30,DeletingDestructor,2,rewritten
 0x7ef3d0,514,Window::Titled,5,rewritten
-0x7ef5e0,855,,4,documented
+0x7ef5e0,855,SwatchButton::Build,4,rewritten
 0x7ef970,30,DeletingDestructor,2,rewritten
 0x7ef990,102,Dtor::Parts6B1EB0,1,rewritten
 0x7efa20,288,,1,documented
@@ -10927,7 +10927,7 @@ address,size,name,callers,status
 0x825bd0,410,,1,documented
 0x825da0,779,,1,documented
 0x8260b0,709,,1,documented
-0x826380,877,,1,documented
+0x826380,877,NamedThingTool::Build,1,rewritten
 0x8266f0,30,DeletingDestructor,2,rewritten
 0x826710,48,QueryInterface,0,rewritten
 0x826760,95,,1,documented
@@ -14251,7 +14251,7 @@ address,size,name,callers,status
 0x9a7ee0,159,ObjectRef::CallWith,0,rewritten
 0x9a7f80,213,,6,documented
 0x9a8060,51,,0,documented
-0x9a80a0,837,,1,documented
+0x9a80a0,837,ScreenWidePanel::Build,1,rewritten
 0x9a83f0,107,Factory::CreateFromFields,0,rewritten
 0x9a8460,4965,FireworksTool::Build,3,rewritten
 0x9a9810,40,Text::Widen,0,rewritten
@@ -16293,7 +16293,7 @@ address,size,name,callers,status
 0xa7f6b0,330,,1,documented
 0xa7f800,105,Factory::Create,1,rewritten
 0xa7f870,475,,1,documented
-0xa7fa90,889,,1,documented
+0xa7fa90,889,ChoiceColumns::Build,1,rewritten
 0xa7fe30,212,,1,documented
 0xa7ff10,763,Window::Titled,1,rewritten
 0xa80240,71,Cached::PassA80240,1,rewritten
@@ -16988,7 +16988,7 @@ address,size,name,callers,status
 0xac4a60,716,,1,documented
 0xac4d50,196,,1,documented
 0xac4e20,204,,1,documented
-0xac4ef0,861,,1,documented
+0xac4ef0,861,ParkThingButton::Build,1,rewritten
 0xac52e0,30,DeletingDestructor,2,rewritten
 0xac5300,112,Four::DestroyA80350,1,rewritten
 0xac5370,30,DeletingDestructor,2,rewritten
@@ -17120,7 +17120,7 @@ address,size,name,callers,status
 0xaccd00,90,CachedInterface,2,rewritten
 0xaccd60,87,CachedInterface,4,rewritten
 0xaccdc0,90,CachedInterface,4,rewritten
-0xacce20,733,,2,documented
+0xacce20,733,TabbedDialog::Build,2,rewritten
 0xacd140,161,GameText::Copy,1,rewritten
 0xacd1f0,161,GameText::Copy,1,rewritten
 0xacd2a0,161,GameText::Copy,1,rewritten
@@ -17307,7 +17307,7 @@ address,size,name,callers,status
 0xae8ce0,83,CachedInterface,2,rewritten
 0xae8d40,90,CachedInterface,2,rewritten
 0xae8da0,90,CachedInterface,3,rewritten
-0xae8e00,733,,2,documented
+0xae8e00,733,TabbedDialog::Build,2,rewritten
 0xae9120,161,GameText::Copy,1,rewritten
 0xae91d0,161,GameText::Copy,1,rewritten
 0xae9280,161,GameText::Copy,1,rewritten
@@ -17584,7 +17584,7 @@ address,size,name,callers,status
 0xb0e790,30,DeletingDestructor,1,rewritten
 0xb0e7b0,7,BaseClass::SetClass,1,rewritten
 0xb0e7c0,1185,,0,documented
-0xb0ed00,889,,1,documented
+0xb0ed00,889,ChoiceColumns::Build,1,rewritten
 0xb0f0a0,223,,1,documented
 0xb0f180,67,Reference::Reference(object),0,rewritten
 0xb0f1e0,1168,ThingButton::Build,1,rewritten
