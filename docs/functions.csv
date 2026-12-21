@@ -4303,7 +4303,7 @@ address,size,name,callers,status
 0x597ec0,169,,1,documented
 0x597f80,19,,1,documented
 0x597fb0,557,,1,documented
-0x5981e0,947,,0,documented
+0x5981e0,947,ThingRows::Build,0,rewritten
 0x5985a0,30,DeletingDestructor,2,rewritten
 0x5985e0,41,,0,documented
 0x598620,110,Parts::Drop598620,1,rewritten
@@ -5357,7 +5357,7 @@ address,size,name,callers,status
 0x607d00,360,,4,documented
 0x607e70,658,,1,documented
 0x608110,30,DeletingDestructor,2,rewritten
-0x608130,945,,1,documented
+0x608130,945,OptionsPanel::Build,1,rewritten
 0x6084f0,1571,,2,documented
 0x608b40,778,,1,documented
 0x608e50,699,Window::Titled,1,rewritten
@@ -5550,7 +5550,7 @@ address,size,name,callers,status
 0x622bf0,996,Window::Titled,1,rewritten
 0x622fe0,161,GameText::Copy,1,rewritten
 0x623090,1607,,1,documented
-0x6236e0,1207,,1,documented
+0x6236e0,1207,AboutDialog::Build,1,rewritten
 0x623bc0,125,Three::Destroy623BC0,1,rewritten
 0x623d00,119,,1,documented
 0x623d90,30,DeletingDestructor,2,rewritten
@@ -7145,7 +7145,7 @@ address,size,name,callers,status
 0x6b8d20,30,DeletingDestructor,2,rewritten
 0x6b8d40,30,DeletingDestructor,2,rewritten
 0x6b8d60,1286,Window::Titled,1,rewritten
-0x6b9270,1183,,2,documented
+0x6b9270,1183,FinancesWindow::Build,2,rewritten
 0x6b9710,161,GameText::Copy,1,rewritten
 0x6b97c0,167,,1,documented
 0x6b98d0,344,,3,documented
@@ -9258,7 +9258,7 @@ address,size,name,callers,status
 0x789b00,179,Destructor::Steps,1,rewritten
 0x789be0,182,,0,documented
 0x789ca0,379,,3,documented
-0x789e20,963,,1,documented
+0x789e20,963,MemberLook::Build,1,rewritten
 0x78a1f0,30,DeletingDestructor,2,rewritten
 0x78a210,111,Try::Both4CC090,2,rewritten
 0x78a280,641,Window::Titled,1,rewritten
@@ -11981,7 +11981,7 @@ address,size,name,callers,status
 0x8883a0,7020,SoundTrackEditor::Build,1,rewritten
 0x889f20,1700,Window::Titled,1,rewritten
 0x88a5d0,30,DeletingDestructor,2,rewritten
-0x88a5f0,923,,1,documented
+0x88a5f0,923,SoundTrackList::Build,1,rewritten
 0x88a9a0,30,DeletingDestructor,2,rewritten
 0x88aa10,823,Window::Titled,1,rewritten
 0x88ad50,339,,3,documented
@@ -13777,7 +13777,7 @@ address,size,name,callers,status
 0x97e320,30,DeletingDestructor,3,rewritten
 0x97e520,4657,InventionEditor::Build,1,rewritten
 0x97f7c0,630,Window::Titled,1,rewritten
-0x97fa40,1163,,1,documented
+0x97fa40,1163,ThingNameRow::Build,1,rewritten
 0x980030,143,Destructor::FiveTablesTwoMembers,1,rewritten
 0x980120,26,OwnedPointer::Reset,2,rewritten
 0x980160,625,,2,documented
@@ -14103,7 +14103,7 @@ address,size,name,callers,status
 0x998ef0,1048,,4,documented
 0x999310,1860,,1,documented
 0x999a60,90,CachedInterface,1,rewritten
-0x999ac0,1148,,1,documented
+0x999ac0,1148,FireworkSlotTool::Build,1,rewritten
 0x999f90,225,Destructor::Steps,1,rewritten
 0x99a080,456,,3,documented
 0x99a250,22,,5,documented
@@ -14112,7 +14112,7 @@ address,size,name,callers,status
 0x99a7a0,30,DeletingDestructor,3,rewritten
 0x99a7f0,117,Dtor::FourTables41B1A0,1,rewritten
 0x99a8e0,30,DeletingDestructor,2,rewritten
-0x99a900,1009,,0,documented
+0x99a900,1009,ShowMusicPanel::Build,0,rewritten
 0x99ad00,179,Text::NameOr99AD00,1,rewritten
 0x99ae00,52,,0,documented
 0x99ae50,48,QueryInterface,0,rewritten
@@ -14163,7 +14163,7 @@ address,size,name,callers,status
 0x99d410,573,Window::Titled,1,rewritten
 0x99d660,30,DeletingDestructor,2,rewritten
 0x99d680,98,Destructor::TablesAndMember,1,rewritten
-0x99da30,1203,,1,documented
+0x99da30,1203,ShowPartRow::Build,1,rewritten
 0x99def0,233,,1,documented
 0x99e160,779,Window::Titled,1,rewritten
 0x99e490,885,,1,documented
@@ -14473,7 +14473,7 @@ address,size,name,callers,status
 0x9c2d00,30,DeletingDestructor,2,rewritten
 0x9c2d20,30,DeletingDestructor,2,rewritten
 0x9c2d40,526,Window::Titled,3,rewritten
-0x9c2f50,1368,,1,documented
+0x9c2f50,1368,ParticlePictureGrid::Build,1,rewritten
 0x9c34b0,740,,1,documented
 0x9c37a0,930,ColourBar::Build,1,rewritten
 0x9c3b50,1962,Window::Build9C3B50,1,rewritten
@@ -15983,7 +15983,7 @@ address,size,name,callers,status
 0xa591e0,153,ObjectArray::Resize,1,rewritten
 0xa59280,360,,1,documented
 0xa59430,3236,,1,documented
-0xa5a0e0,1317,,1,documented
+0xa5a0e0,1317,TutorialCard::Build,1,rewritten
 0xa5a610,30,DeletingDestructor,2,rewritten
 0xa5a640,8,,2,documented
 0xa5a650,28,,2,documented
