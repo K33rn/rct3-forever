@@ -1,5 +1,5 @@
 who: K3rn
 since: 2026-12-20
 renewed: 2026-12-20
-covers: 0x62ca40 0x638790 0x642160 0x6621b0 0x664da0 0xa09420 0xa8c7b0 0xb08510 forever/src/rewrite/hand9x.cpp tools/equiv/tests/hand9x.inc
+covers: 0x62ca40 0x638790 0x642160 0x6621b0 0x664da0 0xa09420 0xa8c7b0 0xb08510 0xba8320 forever/src/rewrite/hand9x.cpp tools/equiv/tests/hand9x.inc
 note: more pages and tools
