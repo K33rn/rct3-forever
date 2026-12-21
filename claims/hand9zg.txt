@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-21
+renewed: 2026-12-21
+covers: 0x67be80 0x81bbd0 0x57d4d0 0xa5e8a0 0x984ba0 0x984d30 0x984ec0 0x5318c0 0x535020 0x912840 0x912a30  forever/src/rewrite/hand9zg.cpp tools/equiv/tests/hand9zg.inc
+note: 
