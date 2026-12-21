@@ -1,5 +1,5 @@
 who: K3rn
 since: 2026-12-20
 renewed: 2026-12-20
-covers: 0x8417f0 0xa34280 0xa37a50 forever/src/rewrite/hand9za.cpp tools/equiv/tests/hand9za.inc
+covers: 0x8417f0 0xa34280 0xa37a50 0xa46870 forever/src/rewrite/hand9za.cpp tools/equiv/tests/hand9za.inc
 note: more windows
