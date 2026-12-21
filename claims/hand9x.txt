@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-20
+renewed: 2026-12-20
+covers: 0x664da0 0x638790 forever/src/rewrite/hand9x.cpp tools/equiv/tests/hand9x.inc
+note: more pages and tools
