@@ -5601,7 +5601,7 @@ address,size,name,callers,status
 0x62c900,80,,1,documented
 0x62c950,113,,1,documented
 0x62c9d0,109,,1,documented
-0x62ca40,2122,,1,documented
+0x62ca40,2122,ViewFilters::Build,1,rewritten
 0x62d2a0,3009,ScenarioMenu::Build,1,rewritten
 0x62dfb0,198,,1,documented
 0x62e0b0,731,,0,documented
@@ -5728,7 +5728,7 @@ address,size,name,callers,status
 0x6367b0,2710,StallPages::Build,1,rewritten
 0x637250,1407,TransportPages::Build,1,rewritten
 0x6377d0,4023,RidePages::Build,3,rewritten
-0x638790,1496,,5,documented
+0x638790,1496,CoasterPages::Build,5,rewritten
 0x638da0,395,,1,documented
 0x638f30,21,,0,documented
 0x638f80,478,,3,documented
@@ -5871,7 +5871,7 @@ address,size,name,callers,status
 0x641bd0,532,Window::Titled,2,rewritten
 0x641e10,30,DeletingDestructor,2,rewritten
 0x641e40,695,,2,documented
-0x642160,1259,,1,documented
+0x642160,1259,DeleteSelectionTool::Build,1,rewritten
 0x642700,60,,32,documented
 0x642740,238,,7,documented
 0x642860,60,,46,documented
@@ -6165,7 +6165,7 @@ address,size,name,callers,status
 0x661e20,54,,1,documented
 0x661e60,598,,1,documented
 0x6620e0,207,,0,documented
-0x6621b0,1169,,4,documented
+0x6621b0,1169,SceneryTool::Show,4,rewritten
 0x662750,2151,SceneryTool::Build,1,rewritten
 0x662fc0,30,DeletingDestructor,2,rewritten
 0x662fe0,237,,3,documented
@@ -6188,7 +6188,7 @@ address,size,name,callers,status
 0x664b10,538,Window::Titled,1,rewritten
 0x664d30,30,DeletingDestructor,2,rewritten
 0x664d50,79,Destructor::MemberThenBase,1,rewritten
-0x664da0,2342,,2,documented
+0x664da0,2342,SceneryItemPages::Build,2,rewritten
 0x6656d0,30,DeletingDestructor,3,rewritten
 0x665770,10,,2,documented
 0x665780,125,Words::Resize,28,rewritten
@@ -15227,7 +15227,7 @@ address,size,name,callers,status
 0xa09290,189,,1,documented
 0xa09390,107,Factory::CreateFromFields,0,rewritten
 0xa09400,30,DeletingDestructor,2,rewritten
-0xa09420,1052,,1,documented
+0xa09420,1052,SavedSelectionTool::Build,1,rewritten
 0xa09840,30,DeletingDestructor,1,rewritten
 0xa09880,179,Destructor::Steps,1,rewritten
 0xa09a10,30,DeletingDestructor,2,rewritten
@@ -16447,7 +16447,7 @@ address,size,name,callers,status
 0xa8c5a0,30,DeletingDestructor,3,rewritten
 0xa8c5e0,20,,1,documented
 0xa8c600,197,,1,documented
-0xa8c7b0,1068,,1,documented
+0xa8c7b0,1068,RotatingWindow::Build,1,rewritten
 0xa8cbe0,30,DeletingDestructor,2,rewritten
 0xa8d020,30,DeletingDestructor,1,rewritten
 0xa8d050,30,DeletingDestructor,1,rewritten
@@ -17551,7 +17551,7 @@ address,size,name,callers,status
 0xb07670,3595,AnimalDetails::Build,1,rewritten
 0xb08480,30,DeletingDestructor,2,rewritten
 0xb084a0,107,Factory::CreateFromFields,0,rewritten
-0xb08510,1254,,1,documented
+0xb08510,1254,WildAnimalItemPages::Build,1,rewritten
 0xb08a00,114,Destructor::Steps,1,rewritten
 0xb08ab0,341,,1,documented
 0xb08c10,30,DeletingDestructor,2,rewritten
@@ -19206,7 +19206,7 @@ address,size,name,callers,status
 0xba78d0,2474,ShelterTool::Build,3,rewritten
 0xba8280,30,DeletingDestructor,2,rewritten
 0xba82d0,40,Text::Widen,0,rewritten
-0xba8320,1382,,1,documented
+0xba8320,1382,AnimalChoices::Build,1,rewritten
 0xba88b0,238,,1,documented
 0xba89a0,984,,1,documented
 0xba8db0,71,Cached::PassA80240,1,rewritten
