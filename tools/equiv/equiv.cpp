@@ -101,7 +101,8 @@ struct Rng {
 };
 
 // Test objects live here; it's compared too.
-alignas(16) static uint8_t g_arena[1 << 17];
+alignas(4096) static uint8_t g_arena[1 << 17];   // (page-aligned, so the low bytes of its addresses are the same in every build: a test that reads
+                                                   // one as a flag, as Class::Construct's 0x4C43C0 copy reads its list's, then takes the same path)
 template <class T> static T *arena(size_t offset) { return (T *)(g_arena + offset); }
 
 // ---- running original and rewrite ---------------------------------------------------------------------------
