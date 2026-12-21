@@ -5992,16 +5992,16 @@ address,size,name,callers,status
 0x64beb0,107,Factory::CreateFromFields,0,rewritten
 0x64bf60,106,Linked::LeaveBoth49B6E0,3,rewritten
 0x64c030,30,DeletingDestructor,2,rewritten
-0x64c060,2275,,2,documented
+0x64c060,2275,ParkSummaryPanel::Build,2,rewritten
 0x64c950,2292,GuestNeeds::Build,2,rewritten
-0x64d250,2529,,1,documented
+0x64d250,2529,VipDetailsPanel::Build,1,rewritten
 0x64dc40,1225,,1,documented
 0x64e110,922,,1,documented
 0x64e4e0,30,DeletingDestructor,2,rewritten
 0x64e510,30,DeletingDestructor,2,rewritten
 0x64e530,30,DeletingDestructor,2,rewritten
 0x64e550,1228,Window::Titled,2,rewritten
-0x64ea20,1928,,1,documented
+0x64ea20,1928,ParkRowsPanel::Build,1,rewritten
 0x64f1c0,1799,Window::Titled,2,rewritten
 0x64f8d0,2218,Window::Titled,1,rewritten
 0x650180,2236,Window::Titled,1,rewritten
@@ -15724,7 +15724,7 @@ address,size,name,callers,status
 0xa38860,520,,1,documented
 0xa38ae0,979,,2,documented
 0xa38f40,38,,1,documented
-0xa38fd0,2404,,1,documented
+0xa38fd0,2404,StallItemsWindow::Build,1,rewritten
 0xa39940,30,DeletingDestructor,3,rewritten
 0xa39b40,98,,1,documented
 0xa39bb0,212,,1,documented
@@ -17484,7 +17484,7 @@ address,size,name,callers,status
 0xafe310,122,,1,documented
 0xafe3c0,237,,1,documented
 0xafe4b0,67,Reference::Reference(object),0,rewritten
-0xafe510,2159,,4,documented
+0xafe510,2159,AnimalKindCard::Build,4,rewritten
 0xafed80,30,DeletingDestructor,3,rewritten
 0xafedd0,40,Text::Widen,0,rewritten
 0xafeea0,10,,2,documented
@@ -18957,7 +18957,7 @@ address,size,name,callers,status
 0xb91810,315,,1,documented
 0xb91980,446,,1,documented
 0xb91b40,184,,1,documented
-0xb91c00,2237,,1,documented
+0xb91c00,2237,AnimalNameBar::Build,1,rewritten
 0xb924c0,30,DeletingDestructor,2,rewritten
 0xb92540,16,,3,documented
 0xb92560,27,GlobalCleanup,1,rewritten
@@ -19250,7 +19250,7 @@ address,size,name,callers,status
 0xbab740,822,,1,documented
 0xbaba80,1063,,1,documented
 0xbabee0,296,Destructor::Steps,1,rewritten
-0xbac0f0,2172,,1,documented
+0xbac0f0,2172,PropSizeFilter::Build,1,rewritten
 0xbac970,30,DeletingDestructor,2,rewritten
 0xbacb00,95,,1,documented
 0xbacb70,109,Spawn::Start52F4C0,1,rewritten
