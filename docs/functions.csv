@@ -1107,7 +1107,7 @@ address,size,name,callers,status
 0x45b690,522,,1,documented
 0x45baa0,23,,1,documented
 0x45bb00,101,,1,documented
-0x45bb70,982,,4,documented
+0x45bb70,982,FileList::Build,4,rewritten
 0x45c000,117,Text::Create,8,rewritten
 0x45c080,117,Text::Create,8,rewritten
 0x45c100,117,Text::Create,8,rewritten
@@ -3509,7 +3509,7 @@ address,size,name,callers,status
 0x53b930,200,,1,documented
 0x53ba70,928,,1,documented
 0x53be10,353,,1,documented
-0x53bf80,938,,6,documented
+0x53bf80,938,MusicList::Build,6,rewritten
 0x53c330,30,DeletingDestructor,2,rewritten
 0x53c380,40,Text::Widen,0,rewritten
 0x53c4e0,27,GlobalCleanup,1,rewritten
@@ -6504,7 +6504,7 @@ address,size,name,callers,status
 0x681280,32,COND_VCALL_H,10,rewritten
 0x6812a0,72,QueryInterface::OrReport,1,rewritten
 0x681330,36,,2,documented
-0x681360,1163,,1,documented
+0x681360,1163,Desktop::Build,1,rewritten
 0x6817f0,30,DeletingDestructor,2,rewritten
 0x681810,1002,,1,documented
 0x681c00,179,,2,documented
@@ -9229,7 +9229,7 @@ address,size,name,callers,status
 0x7873d0,325,,3,documented
 0x787520,161,GameText::Copy,1,rewritten
 0x7875d0,563,,2,documented
-0x787810,1085,,1,documented
+0x787810,1085,GuestsSummary::Build,1,rewritten
 0x787da0,26,OwnedPointer::Reset,2,rewritten
 0x787dc0,130,Array<4>::SetCapacity,1,rewritten
 0x787e70,26,OwnedPointer::Reset,2,rewritten
@@ -12334,7 +12334,7 @@ address,size,name,callers,status
 0x8ce090,30,DeletingDestructor,2,rewritten
 0x8ce0c0,30,DeletingDestructor,2,rewritten
 0x8ce0f0,30,DeletingDestructor,2,rewritten
-0x8ce120,1197,,2,documented
+0x8ce120,1197,LandButtons::Build,2,rewritten
 0x8ce5e0,30,DeletingDestructor,2,rewritten
 0x8ce600,193,Destructor::Steps,1,rewritten
 0x8ce740,86,,2,documented
@@ -14475,7 +14475,7 @@ address,size,name,callers,status
 0x9c2d40,526,Window::Titled,3,rewritten
 0x9c2f50,1368,,1,documented
 0x9c34b0,740,,1,documented
-0x9c37a0,930,,1,documented
+0x9c37a0,930,ColourBar::Build,1,rewritten
 0x9c3b50,1962,Window::Build9C3B50,1,rewritten
 0x9c4310,18,,1,documented
 0x9c4370,72,QueryInterface::OrReport,0,rewritten
@@ -17587,7 +17587,7 @@ address,size,name,callers,status
 0xb0ed00,889,,1,documented
 0xb0f0a0,223,,1,documented
 0xb0f180,67,Reference::Reference(object),0,rewritten
-0xb0f1e0,1168,,1,documented
+0xb0f1e0,1168,ThingButton::Build,1,rewritten
 0xb0f6b0,202,,1,documented
 0xb0f780,48,QueryInterface,1,rewritten
 0xb0f7b0,30,DeletingDestructor,2,rewritten
@@ -19208,7 +19208,7 @@ address,size,name,callers,status
 0xba82d0,40,Text::Widen,0,rewritten
 0xba8320,1382,AnimalChoices::Build,1,rewritten
 0xba88b0,238,,1,documented
-0xba89a0,984,,1,documented
+0xba89a0,984,SpeciesButton::Build,1,rewritten
 0xba8db0,71,Cached::PassA80240,1,rewritten
 0xba8e00,159,,1,documented
 0xba90e0,30,DeletingDestructor,2,rewritten
