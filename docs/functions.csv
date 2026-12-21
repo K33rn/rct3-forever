@@ -3563,7 +3563,7 @@ address,size,name,callers,status
 0x543d80,128,,2,documented
 0x543e70,33,,0,documented
 0x543ea0,92,,2,documented
-0x544250,771,,1,documented
+0x544250,771,PlusButton::Build,1,rewritten
 0x544570,36,,1,documented
 0x5445b0,30,DeletingDestructor,2,rewritten
 0x5445e0,181,,1,documented
@@ -5359,7 +5359,7 @@ address,size,name,callers,status
 0x608110,30,DeletingDestructor,2,rewritten
 0x608130,945,OptionsPanel::Build,1,rewritten
 0x6084f0,1571,,2,documented
-0x608b40,778,,1,documented
+0x608b40,778,SoundOptions::Build,1,rewritten
 0x608e50,699,Window::Titled,1,rewritten
 0x609140,298,,1,documented
 0x6092c0,74,,1,documented
@@ -5604,7 +5604,7 @@ address,size,name,callers,status
 0x62ca40,2122,ViewFilters::Build,1,rewritten
 0x62d2a0,3009,ScenarioMenu::Build,1,rewritten
 0x62dfb0,198,,1,documented
-0x62e0b0,731,,0,documented
+0x62e0b0,731,EditorsMenu::Build,0,rewritten
 0x62e390,30,DeletingDestructor,2,rewritten
 0x62e3b0,35,,1,documented
 0x62e460,41,,1,documented
@@ -5780,7 +5780,7 @@ address,size,name,callers,status
 0x63c840,239,,83,documented
 0x63c960,97,Destructor::DeleteMember,1,rewritten
 0x63ca10,30,DeletingDestructor,2,rewritten
-0x63ccb0,853,,2,documented
+0x63ccb0,853,ClosablePicture::Build,2,rewritten
 0x63d010,68,,69,documented
 0x63d060,65,,23,documented
 0x63d0b0,89,,1,documented
@@ -6508,7 +6508,7 @@ address,size,name,callers,status
 0x6817f0,30,DeletingDestructor,2,rewritten
 0x681810,1002,,1,documented
 0x681c00,179,,2,documented
-0x681cc0,765,,1,documented
+0x681cc0,765,TipWindow::Build,1,rewritten
 0x681fe0,30,DeletingDestructor,2,rewritten
 0x682000,97,Destructor::DeleteMember,1,rewritten
 0x682080,101,,1,documented
@@ -6683,7 +6683,7 @@ address,size,name,callers,status
 0x6902d0,78,,0,documented
 0x690320,514,Window::Titled,0,rewritten
 0x690550,30,DeletingDestructor,2,rewritten
-0x690580,874,,1,documented
+0x690580,874,PopupButton::Build,1,rewritten
 0x690930,18,Destructor::TablesThenBase,1,rewritten
 0x690960,343,,1,documented
 0x690b00,52,,1,documented
@@ -7427,7 +7427,7 @@ address,size,name,callers,status
 0x6d4690,448,,4,documented
 0x6d4850,30,DeletingDestructor,2,rewritten
 0x6d4870,171,,8,documented
-0x6d4920,738,,3,documented
+0x6d4920,738,ThingNameLabel::Build,3,rewritten
 0x6d4c10,1889,ConditionSetupArea::Build,4,rewritten
 0x6d5380,677,Window::Titled,7,rewritten
 0x6d5660,40,Text::Widen,0,rewritten
@@ -9341,7 +9341,7 @@ address,size,name,callers,status
 0x791540,18,Destructor::TablesThenBase,1,rewritten
 0x791590,107,Factory::CreateFromFields,0,rewritten
 0x791600,107,Factory::CreateFromFields,0,rewritten
-0x791670,2748,,5,documented
+0x791670,2748,EmployeeDetails::Build,5,rewritten
 0x792130,1201,Window::Titled,1,rewritten
 0x7925f0,1619,Window::Titled,1,rewritten
 0x792c50,1276,Window::Titled,1,rewritten
@@ -14065,7 +14065,7 @@ address,size,name,callers,status
 0x994c60,26,OwnedPointer::Reset,3,rewritten
 0x994c80,61,Array<4>::Allocate,0,rewritten
 0x994ce0,366,,1,documented
-0x994e60,782,,1,documented
+0x994e60,782,KeyedList::Build,1,rewritten
 0x9951c0,888,,1,documented
 0x995560,104,,6,documented
 0x9956a0,48,ObjectArray::Free,2,rewritten
@@ -14449,7 +14449,7 @@ address,size,name,callers,status
 0x9c1710,144,,2,documented
 0x9c1870,420,,2,documented
 0x9c1a20,205,Window::Check9C1A20,2,rewritten
-0x9c1af0,765,,3,documented
+0x9c1af0,765,ParticleDesignerBar::Build,3,rewritten
 0x9c1df0,30,DeletingDestructor,3,rewritten
 0x9c1e10,219,,3,documented
 0x9c1f30,13,,1,documented
@@ -14474,7 +14474,7 @@ address,size,name,callers,status
 0x9c2d20,30,DeletingDestructor,2,rewritten
 0x9c2d40,526,Window::Titled,3,rewritten
 0x9c2f50,1368,ParticlePictureGrid::Build,1,rewritten
-0x9c34b0,740,,1,documented
+0x9c34b0,740,ParticleDesignerTools::Build,1,rewritten
 0x9c37a0,930,ColourBar::Build,1,rewritten
 0x9c3b50,1962,Window::Build9C3B50,1,rewritten
 0x9c4310,18,,1,documented
@@ -15206,7 +15206,7 @@ address,size,name,callers,status
 0xa06fc0,898,Window::FillFiles,1,rewritten
 0xa07350,2722,,1,documented
 0xa07e00,250,,0,documented
-0xa08010,892,,2,documented
+0xa08010,892,BuildingFileDialog::Build,2,rewritten
 0xa083d0,30,DeletingDestructor,2,rewritten
 0xa083f0,81,Destructor::MemberThenBaseNullSafe,1,rewritten
 0xa08450,161,GameText::Copy,1,rewritten
@@ -18254,7 +18254,7 @@ address,size,name,callers,status
 0xb51a90,46,,1,documented
 0xb51ad0,1708,,3,documented
 0xb52180,164,,1,documented
-0xb522e0,786,,1,documented
+0xb522e0,786,ReferringList::Build,1,rewritten
 0xb52630,113,Destructor::Steps,1,rewritten
 0xb526b0,755,,1,documented
 0xb529b0,447,,2,documented
