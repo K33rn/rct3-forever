@@ -5724,10 +5724,10 @@ address,size,name,callers,status
 0x634ef0,30,DeletingDestructor,3,rewritten
 0x634f10,137,Dtor::TextAndPart45C1C0,1,rewritten
 0x634fa0,3812,AttractionPages::Build,5,rewritten
-0x635e90,2333,,1,documented
-0x6367b0,2710,,1,documented
-0x637250,1407,,1,documented
-0x6377d0,4023,,3,documented
+0x635e90,2333,ShopPages::Build,1,rewritten
+0x6367b0,2710,StallPages::Build,1,rewritten
+0x637250,1407,TransportPages::Build,1,rewritten
+0x6377d0,4023,RidePages::Build,3,rewritten
 0x638790,1496,,5,documented
 0x638da0,395,,1,documented
 0x638f30,21,,0,documented
@@ -8063,7 +8063,7 @@ address,size,name,callers,status
 0x712040,114,Titled::SetTitle712040,2,rewritten
 0x712140,30,DeletingDestructor,2,rewritten
 0x712170,30,DeletingDestructor,2,rewritten
-0x712190,3364,,1,documented
+0x712190,3364,PathTool::Build,1,rewritten
 0x712f80,48,QueryInterface,4,rewritten
 0x713080,48,QueryInterface,4,rewritten
 0x713110,108,Description::Compare,3,rewritten
@@ -16361,7 +16361,7 @@ address,size,name,callers,status
 0xa85640,112,Four::DestroyA80350,1,rewritten
 0xa85740,61,Reference::Reference,0,rewritten
 0xa85790,67,Reference::Reference(object),0,rewritten
-0xa857e0,3679,,5,documented
+0xa857e0,3679,PoolTool::Build,5,rewritten
 0xa86640,30,DeletingDestructor,2,rewritten
 0xa86710,261,,2,documented
 0xa86820,1552,,2,documented
@@ -19203,7 +19203,7 @@ address,size,name,callers,status
 0xba7710,30,DeletingDestructor,2,rewritten
 0xba7730,30,DeletingDestructor,2,rewritten
 0xba7780,302,,1,documented
-0xba78d0,2474,,3,documented
+0xba78d0,2474,ShelterTool::Build,3,rewritten
 0xba8280,30,DeletingDestructor,2,rewritten
 0xba82d0,40,Text::Widen,0,rewritten
 0xba8320,1382,,1,documented
