@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-21
+renewed: 2026-12-21
+covers: 0x8ce120 0xb0f1e0 0xba89a0 0x45bb70 0x53bf80 0x681360 0x787810 forever/src/rewrite/hand9zc.cpp tools/equiv/tests/hand9zc.inc
+note: more windows
