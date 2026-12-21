@@ -8731,7 +8731,7 @@ address,size,name,callers,status
 0x7500d0,183,,1,documented
 0x750190,446,,2,documented
 0x750350,703,,1,documented
-0x7507d0,1736,,1,documented
+0x7507d0,1736,AvatarScreen::Build,1,rewritten
 0x750ea0,208,,1,documented
 0x750f90,218,,1,documented
 0x7510f0,26,OwnedPointer::Reset,1,rewritten
@@ -11222,7 +11222,7 @@ address,size,name,callers,status
 0x8410f0,1527,,3,documented
 0x841750,110,Factory::LazyWith,60,rewritten
 0x8417c0,30,DeletingDestructor,3,rewritten
-0x8417f0,1707,,4,documented
+0x8417f0,1707,SceneryKindFilter::Build,4,rewritten
 0x841ed0,153,ObjectArray::Resize,1,rewritten
 0x841f70,1373,,0,documented
 0x8424d0,563,,5,documented
@@ -15691,7 +15691,7 @@ address,size,name,callers,status
 0xa33ce0,374,,1,documented
 0xa341c0,30,DeletingDestructor,2,rewritten
 0xa341e0,153,,1,documented
-0xa34280,3612,,1,documented
+0xa34280,3612,StallItemRows::Build,1,rewritten
 0xa35130,40,Text::Widen,0,rewritten
 0xa351a0,60,,0,documented
 0xa35250,31,,0,documented
@@ -15719,7 +15719,7 @@ address,size,name,callers,status
 0xa37040,344,,1,documented
 0xa371a0,1114,,1,documented
 0xa37610,1073,,1,documented
-0xa37a50,3424,,1,documented
+0xa37a50,3424,StallItemLine::Build,1,rewritten
 0xa387b0,30,DeletingDestructor,2,rewritten
 0xa38860,520,,1,documented
 0xa38ae0,979,,2,documented
@@ -15835,7 +15835,7 @@ address,size,name,callers,status
 0xa46590,78,List::Insert,1,rewritten
 0xa465e0,515,Window::Titled,2,rewritten
 0xa46840,30,DeletingDestructor,2,rewritten
-0xa46870,1776,,4,documented
+0xa46870,1776,ScreenPanel::Build,4,rewritten
 0xa46fa0,154,,2,documented
 0xa47070,283,Destructor::Steps,13,rewritten
 0xa47190,697,,40,documented
