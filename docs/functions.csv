@@ -3755,7 +3755,7 @@ address,size,name,callers,status
 0x557dc0,168,Ride::Pass557DC0,4,rewritten
 0x557e70,99,Entries::Differs,1,rewritten
 0x557ee0,1043,,2,documented
-0x558380,2554,,1,documented
+0x558380,2554,RepeatsD::DoorsPlaced,1,rewritten
 0x558da0,376,RepeatsC::KeptAgain,1,rewritten
 0x558f20,83,CachedInterface,19,rewritten
 0x558f80,83,CachedInterface,29,rewritten
@@ -3809,7 +3809,7 @@ address,size,name,callers,status
 0x55c450,411,,1,documented
 0x55c610,30,DeletingDestructor,2,rewritten
 0x55c630,30,DeletingDestructor,2,rewritten
-0x55c650,3218,,3,documented
+0x55c650,3218,RepeatsD::FiguresShown,3,rewritten
 0x55d300,605,Dialog::Label,14,rewritten
 0x55d570,684,Window::Titled,1,rewritten
 0x55d820,5008,Window::Titled,1,rewritten
@@ -4803,7 +4803,7 @@ address,size,name,callers,status
 0x5c5ee0,159,,2,documented
 0x5c5f80,475,,2,documented
 0x5c6160,27,,2,documented
-0x5c6180,991,,2,documented
+0x5c6180,991,RepeatsD::MayGoOn,2,rewritten
 0x5c6560,162,ObjectRef::CallWith,1,rewritten
 0x5c6610,1643,,3,documented
 0x5c6c80,428,,3,documented
@@ -8724,7 +8724,7 @@ address,size,name,callers,status
 0x74ebb0,132,,1,documented
 0x74ec40,30,DeletingDestructor,2,rewritten
 0x74ec60,32,,2,documented
-0x74ec80,3559,,9,documented
+0x74ec80,3559,RepeatsD::FaceStep,9,rewritten
 0x74fde0,493,,1,documented
 0x74ffd0,108,,1,documented
 0x750040,130,Array<4>::SetCapacity,1,rewritten
@@ -8917,7 +8917,7 @@ address,size,name,callers,status
 0x75c3b0,1668,,1,documented
 0x75ca40,789,,1,documented
 0x75cd70,126,ObjectRef::Assign,7,rewritten
-0x75cdf0,2299,,3,documented
+0x75cdf0,2299,RepeatsD::DoingNamed,3,rewritten
 0x75d9e0,1773,,3,documented
 0x75e0d0,1002,,4,documented
 0x75e4c0,632,,1,documented
@@ -16935,7 +16935,7 @@ address,size,name,callers,status
 0xabed50,89,Dtor::TwoTexts4C68D0,8,rewritten
 0xabedb0,162,,3,documented
 0xabee60,225,,2,documented
-0xabf250,2876,,30,documented
+0xabf250,2876,RepeatsD::PlaceChanged,30,rewritten
 0xabfda0,125,,4,documented
 0xabfe20,57,,1,documented
 0xabfec0,153,ObjectArray::Resize,1,rewritten
@@ -17566,7 +17566,7 @@ address,size,name,callers,status
 0xb0aa90,301,NearTwinsC::BarColouredB0AA90,6,rewritten
 0xb0abc0,111,Text::FromField61CB70,3,rewritten
 0xb0ac30,602,Destructor::Steps,1,rewritten
-0xb0aec0,4400,,1,documented
+0xb0aec0,4400,RepeatsD::StateTold,1,rewritten
 0xb0c1b0,1184,,2,documented
 0xb0c650,4925,AnimalNeeds::Build,1,rewritten
 0xb0d990,30,DeletingDestructor,2,rewritten
