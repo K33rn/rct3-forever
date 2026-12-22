@@ -4,6 +4,7 @@
 #include "game_text.h"
 #include "growing_text.h"
 #include "interfaces.h"
+#include "language_text.h"
 
 namespace {
 
@@ -13,20 +14,6 @@ Block words(const char *from) { return wide_text(from); }
 Block named(const uint16_t *name) { return wide_or_none(name); }
 
 // ---- what the game's language is ----------------------------------------------------------------------------------------------
-bool same_text(const Block &a, const char *b) {
-    const Text other(words(b));
-    return tell<int32_t>(0xbce970, (void *)&a, &other.block) == 0;
-}
-template <int N> bool any_of(const Block &text, const char *const (&names)[N]) {
-    for (const char *const name : names)
-        if (same_text(text, name)) return true;
-    return false;
-}
-Block language() {
-    Block now;
-    ((void(__fastcall *)(Block *))0x453630)(&now);
-    return now;
-}
 bool __cdecl names_put_shortly() {
     g_repeats_a++;
     static const char *const NOT[] = {"French", "Italian", "Norwegian", "Chinese", "Korean", "SChinese", "Japanese", "Danish"};
