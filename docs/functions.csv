@@ -1194,7 +1194,7 @@ address,size,name,callers,status
 0x461650,1022,,1,documented
 0x461a50,2084,,2,documented
 0x462280,493,Class::Construct,2,rewritten
-0x4624a0,755,,1,documented
+0x4624a0,755,RepeatsM::TwoListsGone,1,rewritten
 0x4627a0,913,,1,documented
 0x462b40,609,,1,documented
 0x462db0,237,StructArrayLoad,1,rewritten
@@ -2194,7 +2194,7 @@ address,size,name,callers,status
 0x4abd00,234,Part::Update4ABD00,1,rewritten
 0x4abdf0,662,,1,documented
 0x4ac090,435,,1,documented
-0x4ac5a0,1175,,1,documented
+0x4ac5a0,1175,RepeatsM::SeatPlace,1,rewritten
 0x4aca40,323,,1,documented
 0x4acc70,234,,1,documented
 0x4acd60,250,,1,documented
@@ -2237,7 +2237,7 @@ address,size,name,callers,status
 0x4b0bd0,3374,,2,documented
 0x4b1920,1079,,1,documented
 0x4b1d60,349,,9,documented
-0x4b1ec0,987,,1,documented
+0x4b1ec0,987,RepeatsM::MovesOn,1,rewritten
 0x4b22a0,610,,1,documented
 0x4b2510,324,,2,documented
 0x4b2660,2283,,1,documented
@@ -3287,7 +3287,7 @@ address,size,name,callers,status
 0x51ed00,230,StructArrayLoad,0,rewritten
 0x51edf0,105,Factory::Create,1,rewritten
 0x51ee60,17005,,1,documented
-0x5230f0,1687,,3,documented
+0x5230f0,1687,RepeatsM::BigToolGone,3,rewritten
 0x523790,375,,6,documented
 0x523910,234,,4,documented
 0x523a00,1672,,2,documented
@@ -3924,7 +3924,7 @@ address,size,name,callers,status
 0x567e40,343,,1,documented
 0x567fa0,418,,1,documented
 0x568150,497,,1,documented
-0x568350,788,,1,documented
+0x568350,788,RepeatsM::StopsPassed,1,rewritten
 0x568670,229,,1,documented
 0x568760,243,,2,documented
 0x568860,787,,3,documented
@@ -4251,7 +4251,7 @@ address,size,name,callers,status
 0x592600,690,,1,documented
 0x5928c0,191,,1,documented
 0x592980,328,,1,documented
-0x592da0,1174,,2,documented
+0x592da0,1174,RepeatsM::StallPlaced,2,rewritten
 0x593250,36,,1,documented
 0x593280,232,,1,documented
 0x593370,395,,1,documented
@@ -4358,7 +4358,7 @@ address,size,name,callers,status
 0x59b0f0,122,Ref::Walk59ABE0,1,rewritten
 0x59b170,131,InterfaceWalks::PiecesCleared,1,rewritten
 0x59b200,35,,1,documented
-0x59b230,1612,,6,documented
+0x59b230,1612,RepeatsM::SectionOrMessage,6,rewritten
 0x59b880,206,,1,documented
 0x59b950,122,Ref::Walk59ABE0,1,rewritten
 0x59b9d0,125,InterfaceCalls::PiecesTold,0,rewritten
@@ -5154,7 +5154,7 @@ address,size,name,callers,status
 0x5eb8f0,90,CachedInterface,2,rewritten
 0x5eb950,90,CachedInterface,1,rewritten
 0x5eb9b0,126,ObjectRef::Assign,6,rewritten
-0x5eba30,1143,,2,documented
+0x5eba30,1143,RepeatsM::SameAsStop,2,rewritten
 0x5ebeb0,126,AttractionPerson::Slot5EBEB0,6,rewritten
 0x5ebf30,624,AttractionPerson::FartherPoint,1,rewritten
 0x5ec200,90,CachedInterface,2,rewritten
@@ -6343,7 +6343,7 @@ address,size,name,callers,status
 0x672440,223,,1,documented
 0x672520,804,Window::Titled,2,rewritten
 0x6728b0,197,,5,documented
-0x672990,870,,2,documented
+0x672990,870,RepeatsM::TreeLines,2,rewritten
 0x672d00,201,,7,documented
 0x672dd0,24,,4,documented
 0x672df0,1269,,3,documented
@@ -7151,7 +7151,7 @@ address,size,name,callers,status
 0x6b98d0,344,Ledger::Amount,3,rewritten
 0x6b9a90,169,Values::Map,1,rewritten
 0x6b9ba0,81,,1,documented
-0x6b9c10,580,,1,documented
+0x6b9c10,580,RepeatsM::ManyPartsGone,1,rewritten
 0x6b9e70,101,,1,documented
 0x6b9f70,61,Array<4>::Allocate,0,rewritten
 0x6ba070,80,,1,documented
@@ -9147,7 +9147,7 @@ address,size,name,callers,status
 0x77dc70,285,,1,documented
 0x77dd90,289,,1,documented
 0x77dec0,761,,1,documented
-0x77e1c0,524,,1,documented
+0x77e1c0,524,RepeatsM::HowManyWant,1,rewritten
 0x77e3d0,691,RepeatsB::RidersTold,1,rewritten
 0x77e690,4210,Class::Construct,2,rewritten
 0x77f760,497,,1,documented
@@ -14238,7 +14238,7 @@ address,size,name,callers,status
 0x9a67e0,161,GameText::Copy,1,rewritten
 0x9a6890,161,GameText::Copy,1,rewritten
 0x9a6940,161,GameText::Copy,1,rewritten
-0x9a6ac0,988,,1,documented
+0x9a6ac0,988,RepeatsM::GridWindowGone,1,rewritten
 0x9a6ed0,189,,1,documented
 0x9a6ff0,46,,1,documented
 0x9a7020,61,Reference::Reference,0,rewritten
@@ -14366,7 +14366,7 @@ address,size,name,callers,status
 0x9b6640,30,DeletingDestructor,2,rewritten
 0x9b6660,670,ToolbarPanel::Lay,1,rewritten
 0x9b6900,114,WideText::CopyOf,1,rewritten
-0x9b6980,1841,,2,documented
+0x9b6980,1841,RepeatsM::KindsListed,2,rewritten
 0x9b70c0,2170,Window::Titled,1,rewritten
 0x9b7940,2364,Window::Titled,1,rewritten
 0x9b8290,2214,Window::Titled,1,rewritten
@@ -14498,7 +14498,7 @@ address,size,name,callers,status
 0x9c5600,20,,1,documented
 0x9c5660,170,,2,documented
 0x9c5710,315,,3,documented
-0x9c5850,548,,1,documented
+0x9c5850,548,RepeatsM::KeptOrFound,1,rewritten
 0x9c5a80,247,,1,documented
 0x9c5b80,227,,2,documented
 0x9c5c70,30,DeletingDestructor,0,rewritten
@@ -15367,7 +15367,7 @@ address,size,name,callers,status
 0xa16210,1298,,3,documented
 0xa16740,1074,,1,documented
 0xa16b80,107,Factory::CreateAround,1,rewritten
-0xa16bf0,824,,1,documented
+0xa16bf0,824,RepeatsM::OneOfTwoGone,1,rewritten
 0xa16f30,1140,,3,documented
 0xa173e0,30,DeletingDestructor,3,rewritten
 0xa17420,18,Destructor::TablesThenBase,2,rewritten
@@ -15899,7 +15899,7 @@ address,size,name,callers,status
 0xa51a80,721,,3,documented
 0xa51d60,36,,3,documented
 0xa51d90,491,,4,documented
-0xa51f80,1972,,1,documented
+0xa51f80,1972,RepeatsM::ScenarioFile,1,rewritten
 0xa52740,884,RepeatsL::CampaignFolder,7,rewritten
 0xa52ac0,113,Handle::Named453340,3,rewritten
 0xa52b40,360,,5,documented
@@ -17825,7 +17825,7 @@ address,size,name,callers,status
 0xb22f20,162,ObjectRef::CallWith,1,rewritten
 0xb22fd0,30,DeletingDestructor,2,rewritten
 0xb22ff0,92,Dtor::TwoTexts6E8280,1,rewritten
-0xb23050,1076,,1,documented
+0xb23050,1076,RepeatsM::VisitStep,1,rewritten
 0xb235c0,206,,1,documented
 0xb23690,105,Factory::Create,1,rewritten
 0xb23700,335,Link::Make,2,rewritten
@@ -18123,7 +18123,7 @@ address,size,name,callers,status
 0xb43380,18,Destructor::TablesThenBase,1,rewritten
 0xb433a0,1001,Window::Titled,3,rewritten
 0xb43790,30,DeletingDestructor,2,rewritten
-0xb437b0,730,,2,documented
+0xb437b0,730,RepeatsM::AttachedAnew,2,rewritten
 0xb43a90,904,,2,documented
 0xb43e30,521,Window::Titled,1,rewritten
 0xb44070,30,DeletingDestructor,2,rewritten
@@ -18296,7 +18296,7 @@ address,size,name,callers,status
 0xb55020,62,,1,documented
 0xb551c0,105,Factory::Create,1,rewritten
 0xb55230,102,Factory::Create,1,rewritten
-0xb552a0,742,,2,documented
+0xb552a0,742,RepeatsM::TwoBroughtTogether,2,rewritten
 0xb55590,316,Watch::Make,1,rewritten
 0xb556d0,30,DeletingDestructor,2,rewritten
 0xb556f0,210,,1,documented
