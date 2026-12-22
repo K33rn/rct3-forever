@@ -534,8 +534,8 @@ address,size,name,callers,status
 0x428290,138,,2,documented
 0x428320,147,,1,documented
 0x428450,92,,31,documented
-0x4284b0,2811,,3,documented
-0x428fb0,440,,4,documented
+0x4284b0,2811,DayLighting::SetKeys,3,rewritten
+0x428fb0,440,DayLighting::SetStillKeys,4,rewritten
 0x429190,276,,1,documented
 0x429370,43,,1,documented
 0x4293a0,1951,,1,documented
@@ -1508,7 +1508,7 @@ address,size,name,callers,status
 0x478700,30,DeletingDestructor,0,rewritten
 0x478720,48,ObjectArray::Free,4,rewritten
 0x478760,41,,1,documented
-0x4787c0,616,,1,documented
+0x4787c0,616,Startup::MakeEverything,1,rewritten
 0x478a30,1805,,1,documented
 0x479170,40,Text::Widen,0,rewritten
 0x479530,245,,0,documented
@@ -6292,7 +6292,7 @@ address,size,name,callers,status
 0x66db80,583,,2,documented
 0x66ddd0,1460,,2,documented
 0x66e3e0,5728,Window::Titled,1,rewritten
-0x66fa40,933,,1,documented
+0x66fa40,933,ThingPictureWindow::Build,1,rewritten
 0x66fdf0,415,,2,documented
 0x66ffa0,550,,2,documented
 0x6701d0,91,,1,documented
@@ -7938,7 +7938,7 @@ address,size,name,callers,status
 0x701da0,163,Destructor::Steps,1,rewritten
 0x701e50,30,DeletingDestructor,2,rewritten
 0x701ec0,98,Destructor::TablesAndMember,1,rewritten
-0x701f50,318,,12,documented
+0x701f50,318,PartsPanel::SetPage,12,rewritten
 0x702110,192,,2,documented
 0x7021e0,292,,2,documented
 0x702310,130,,1,documented
@@ -7980,7 +7980,7 @@ address,size,name,callers,status
 0x704e70,712,,1,documented
 0x705170,133,,2,documented
 0x705200,7788,Scenario::RatePark,3,rewritten
-0x707070,447,,1,documented
+0x707070,447,ParkGraphs::Restart,1,rewritten
 0x707230,759,,7,documented
 0x707530,335,,2,documented
 0x707680,3600,Class::Construct,2,rewritten
@@ -8022,7 +8022,7 @@ address,size,name,callers,status
 0x70b6f0,42,,0,documented
 0x70b720,47,,1,documented
 0x70b750,268,,3,documented
-0x70b860,371,,3,documented
+0x70b860,371,ModeWindows::Show,3,rewritten
 0x70b9e0,68,,1,documented
 0x70ba30,154,,1,documented
 0x70bad0,1992,Window::Layout70BAD0,2,rewritten
@@ -15504,7 +15504,7 @@ address,size,name,callers,status
 0xa21a40,71,Window::PointToScreenB8,0,rewritten
 0xa21ab0,125,Three::Destroy623BC0,1,rewritten
 0xa21b30,6142,Window::Titled,1,rewritten
-0xa23330,460,,7,documented
+0xa23330,460,StepPanel::Refresh,7,rewritten
 0xa236b0,1852,Window::Titled,1,rewritten
 0xa23df0,30,DeletingDestructor,2,rewritten
 0xa23ed0,30,DeletingDestructor,3,rewritten
@@ -20754,7 +20754,7 @@ address,size,name,callers,status
 0xc0bd40,55,Pooled::SetC0BC10,0,rewritten
 0xc0bdc0,61,,0,documented
 0xc0be40,98,Scanner::CreateBufferC0BE40,2,rewritten
-0xc0bed0,2778,,3,documented
+0xc0bed0,2778,SharedStates::Construct,3,rewritten
 0xc0c9b0,477,,1,documented
 0xc0cbd0,85,,3,documented
 0xc0cc30,86,,3,documented
@@ -22340,15 +22340,15 @@ address,size,name,callers,status
 0xcaff20,954,Zlib::Inflate,1,rewritten
 0xcb0320,134,Zlib::InflateSetDictionary,0,rewritten
 0xcb03b0,187,Zlib::InflateSync,0,rewritten
-0xcb0510,398,,1,documented
+0xcb0510,398,RecordFile30::Write,1,rewritten
 0xcb06a0,60,,2,documented
 0xcb06e0,59,,2,documented
 0xcb09a0,21,,3,documented
 0xcb09c0,93,,2,documented
-0xcb0a20,313,,2,documented
+0xcb0a20,313,RecordFile22::Write,2,rewritten
 0xcb0b60,78,Zip::CheckEndCB0B60,2,rewritten
 0xcb0bb0,39,Attached::AttachCB0BB0,2,rewritten
-0xcb0be0,584,,2,documented
+0xcb0be0,584,RecordFile46::Write,2,rewritten
 0xcb0e30,31,,0,documented
 0xcb0e50,25,,1,documented
 0xcb0e70,429,,1,documented
