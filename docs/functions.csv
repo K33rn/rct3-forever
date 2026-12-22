@@ -425,7 +425,7 @@ address,size,name,callers,status
 0x41ce20,506,Window::Titled,0,rewritten
 0x41d030,30,DeletingDestructor,2,rewritten
 0x41d050,18,Destructor::TablesThenBase,1,rewritten
-0x41d080,1073,,1,documented
+0x41d080,1073,RepeatsH::IsPicture,1,rewritten
 0x41d4c0,551,ListEntryView::Build,1,rewritten
 0x41d700,30,DeletingDestructor,2,rewritten
 0x41d720,18,Destructor::TablesThenBase,1,rewritten
@@ -844,7 +844,7 @@ address,size,name,callers,status
 0x4420e0,53,,37,documented
 0x442120,263,,51,documented
 0x442230,659,Class::Construct,2,rewritten
-0x442570,1384,,2,documented
+0x442570,1384,RepeatsH::DayText,2,rewritten
 0x442af0,365,,7,documented
 0x442c60,847,Window::MessageNumbered,3,rewritten
 0x442fd0,847,Window::MessageNumbered,3,rewritten
@@ -2695,7 +2695,7 @@ address,size,name,callers,status
 0x4d7b70,209,Destructor::Steps,1,rewritten
 0x4d7c50,535,,1,documented
 0x4d7e70,299,,69,documented
-0x4d7fc0,792,,1,documented
+0x4d7fc0,792,RepeatsH::RideWindowClosed,1,rewritten
 0x4d8310,5675,RepeatsG::RideWindowTold,1,rewritten
 0x4d9940,456,NearTwinsB::NameChangedAndShown,1,rewritten
 0x4d9b10,983,,2,documented
@@ -2903,7 +2903,7 @@ address,size,name,callers,status
 0x4ef190,21,,0,documented
 0x4ef1b0,28,Object::FreeField,23,rewritten
 0x4ef1d0,164,,5,documented
-0x4ef280,1055,,0,documented
+0x4ef280,1055,RepeatsH::CameraSet,0,rewritten
 0x4ef6c0,626,,0,documented
 0x4ef940,80,,3,documented
 0x4ef990,213,,0,documented
@@ -3700,7 +3700,7 @@ address,size,name,callers,status
 0x552110,30,DeletingDestructor,2,rewritten
 0x552130,203,,1,documented
 0x552200,27,,3,documented
-0x552240,1310,,1,documented
+0x552240,1310,RepeatsH::SceneTidied,1,rewritten
 0x552760,30,DeletingDestructor,2,rewritten
 0x552780,54,Reference::Interface,12,rewritten
 0x5527c0,144,InterfaceWalks::PartAnswers,5,rewritten
@@ -6288,7 +6288,7 @@ address,size,name,callers,status
 0x66d0d0,30,DeletingDestructor,0,rewritten
 0x66d100,192,,1,documented
 0x66d1c0,1023,Window::Titled,1,rewritten
-0x66d5c0,1350,,2,documented
+0x66d5c0,1350,RepeatsH::PieceShown,2,rewritten
 0x66db80,583,,2,documented
 0x66ddd0,1460,,2,documented
 0x66e3e0,5728,Window::Titled,1,rewritten
@@ -11154,7 +11154,7 @@ address,size,name,callers,status
 0x839290,957,,4,documented
 0x839660,524,,3,documented
 0x839870,2288,,1,documented
-0x83a160,1001,,9,documented
+0x83a160,1001,RepeatsH::BodyPlace,9,rewritten
 0x83a550,598,,0,documented
 0x83a7b0,259,,2,documented
 0x83a8c0,2298,,4,documented
@@ -15658,7 +15658,7 @@ address,size,name,callers,status
 0xa31150,460,Class::Construct,2,rewritten
 0xa31340,133,,1,documented
 0xa313d0,89,Dtor::TablesMember456980,1,rewritten
-0xa31430,1947,,0,documented
+0xa31430,1947,RepeatsH::StrengthsText,0,rewritten
 0xa31c90,61,Reference::Reference,0,rewritten
 0xa31dc0,293,StructArrayField<12>::Save,1,rewritten
 0xa31ef0,124,StructArrayField<12>::Size,1,rewritten
@@ -18449,7 +18449,7 @@ address,size,name,callers,status
 0xb63e40,67,Reference::Reference(object),2,rewritten
 0xb63ea0,212,ReferenceField::Load,0,rewritten
 0xb63f80,2169,Class::Construct,7,rewritten
-0xb64800,2508,,6,documented
+0xb64800,2508,RepeatsH::FlareFollowed,6,rewritten
 0xb651d0,2955,,2,documented
 0xb65d60,1316,,1,documented
 0xb66290,1445,,2,documented
@@ -22018,7 +22018,7 @@ address,size,name,callers,status
 0xc907d0,85,,1,documented
 0xc90830,72,,0,documented
 0xc90880,7,SetTable,3,rewritten
-0xc90990,1233,,0,documented
+0xc90990,1233,RepeatsH::PassBegun,0,rewritten
 0xc90e70,198,,0,documented
 0xc912c0,1213,,0,documented
 0xc91780,4838,,0,documented
@@ -22883,7 +22883,7 @@ address,size,name,callers,status
 0xcd93a0,31,,2,documented
 0xcd9730,260,Vector::ConeCD9730,0,rewritten
 0xcd9840,4005,,6,documented
-0xcda7f0,2093,,26,documented
+0xcda7f0,2093,RepeatsH::LineMeetsBox,26,rewritten
 0xcdb0e0,446,Plane::BelowCDB0E0,5,rewritten
 0xcdb2a0,227,Vector::NearCDB2A0,1,rewritten
 0xcdb390,587,Vector::DistanceToLine,2,rewritten
