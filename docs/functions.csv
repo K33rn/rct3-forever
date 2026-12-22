@@ -1016,7 +1016,7 @@ address,size,name,callers,status
 0x453630,1347,,62,documented
 0x453b80,835,,3,documented
 0x453ed0,86,Linked::Delete,1,rewritten
-0x453f30,2159,,3,documented
+0x453f30,2159,RepeatsL::LanguageFiles,3,rewritten
 0x4547b0,70,,2,documented
 0x454800,27,,21,documented
 0x454820,35,,0,documented
@@ -1998,7 +1998,7 @@ address,size,name,callers,status
 0x49cd70,26,Word::MakeDefault49CD50,1,rewritten
 0x49cd90,277,,2,documented
 0x49ceb0,248,Text::Mode49CEB0,2,rewritten
-0x49cfb0,690,,2,documented
+0x49cfb0,690,RepeatsL::SpeedsIn,2,rewritten
 0x49d270,248,Text::Mode49D270,2,rewritten
 0x49d370,113,Handle::Named453340,2,rewritten
 0x49d480,250,,17,documented
@@ -2698,7 +2698,7 @@ address,size,name,callers,status
 0x4d7fc0,792,RepeatsH::RideWindowClosed,1,rewritten
 0x4d8310,5675,RepeatsG::RideWindowTold,1,rewritten
 0x4d9940,456,NearTwinsB::NameChangedAndShown,1,rewritten
-0x4d9b10,983,,2,documented
+0x4d9b10,983,RepeatsL::EntranceButtons,2,rewritten
 0x4d9ef0,12573,AttractionDialog::BuildIcons,1,rewritten
 0x4dd010,30,DeletingDestructor,2,rewritten
 0x4dd080,172,,2,documented
@@ -3545,7 +3545,7 @@ address,size,name,callers,status
 0x53eb40,362,,4,documented
 0x53ecb0,440,,1,documented
 0x53eea0,3359,RepeatsE::MusicFound,3,rewritten
-0x53fbd0,2435,,1,documented
+0x53fbd0,2435,RepeatsL::FileLineRead,1,rewritten
 0x540570,71,,1,documented
 0x5405c0,40,,3,documented
 0x5405f0,30,DeletingDestructor,1,rewritten
@@ -4527,7 +4527,7 @@ address,size,name,callers,status
 0x5a63b0,1945,,1,documented
 0x5a6b50,114,InterfaceCalls::EndIfOpen,3,rewritten
 0x5a6bd0,475,,3,documented
-0x5a6db0,1159,,3,documented
+0x5a6db0,1159,RepeatsL::TrainByName,3,rewritten
 0x5a7240,181,,4,documented
 0x5a7300,115,Refs::InterfaceAt,59,rewritten
 0x5a7380,952,,2,documented
@@ -5121,7 +5121,7 @@ address,size,name,callers,status
 0x5e6a40,488,,2,documented
 0x5e6c30,1539,,2,documented
 0x5e7240,721,,1,documented
-0x5e7520,642,,1,documented
+0x5e7520,642,RepeatsL::TrackTold,1,rewritten
 0x5e77c0,1930,,4,documented
 0x5e7f50,777,,2,documented
 0x5e8260,542,,1,documented
@@ -5129,7 +5129,7 @@ address,size,name,callers,status
 0x5e9220,119,,3,documented
 0x5e92a0,2726,,1,documented
 0x5e9d60,939,,2,documented
-0x5ea110,1098,,5,documented
+0x5ea110,1098,RepeatsL::PieceJoined,5,rewritten
 0x5ea560,635,RepeatsJ::TrainFaced,3,rewritten
 0x5ea7e0,31,,2,documented
 0x5ea870,18,Destructor::TablesThenBase,1,rewritten
@@ -7977,7 +7977,7 @@ address,size,name,callers,status
 0x704e20,19,,1,documented
 0x704e40,30,DeletingDestructor,1,rewritten
 0x704e60,7,SetTable,1,rewritten
-0x704e70,712,,1,documented
+0x704e70,712,RepeatsL::GroundToolGone,1,rewritten
 0x705170,133,,2,documented
 0x705200,7788,Scenario::RatePark,3,rewritten
 0x707070,447,ParkGraphs::Restart,1,rewritten
@@ -9370,7 +9370,7 @@ address,size,name,callers,status
 0x797bb0,418,,1,documented
 0x797d70,1183,,2,documented
 0x798210,332,,1,documented
-0x798370,722,,1,documented
+0x798370,722,RepeatsL::NextLookedFor,1,rewritten
 0x798650,1273,,1,documented
 0x798b50,142,,1,documented
 0x798be0,1001,,1,documented
@@ -9442,7 +9442,7 @@ address,size,name,callers,status
 0x79e580,30,DeletingDestructor,1,rewritten
 0x79e5b0,1358,Class::Construct,2,rewritten
 0x79eb70,1231,Guest::MakeRandom,2,rewritten
-0x79f040,1217,,1,documented
+0x79f040,1217,RepeatsL::StaffUpTo,1,rewritten
 0x79f770,75,InterfaceCalls::FirstPart79F770,7,rewritten
 0x79f810,183,,3,documented
 0x79f8d0,16,Object::CallThenTail,1,rewritten
@@ -11757,7 +11757,7 @@ address,size,name,callers,status
 0x86fe60,86,InterfaceCalls::WatcherSet,0,rewritten
 0x86fef0,30,DeletingDestructor,3,rewritten
 0x870010,512,,2,documented
-0x870210,1681,,5,documented
+0x870210,1681,RepeatsL::PictureWindow,5,rewritten
 0x8709e0,6,,2,documented
 0x8709f0,38,,0,documented
 0x870a20,28,Part::Attach67ABE0,1,rewritten
@@ -11917,7 +11917,7 @@ address,size,name,callers,status
 0x881ee0,123,Map::Get881EE0,2,rewritten
 0x881f60,112,,14,documented
 0x881fd0,456,NearTwinsC::PutInPlace881FD0,1,rewritten
-0x8821a0,1069,,2,documented
+0x8821a0,1069,RepeatsL::StylesFound,2,rewritten
 0x8825d0,105,Factory::Create,1,rewritten
 0x882640,30,DeletingDestructor,1,rewritten
 0x882660,131,,2,documented
@@ -14582,7 +14582,7 @@ address,size,name,callers,status
 0x9ccb20,1881,Class::Construct,3,rewritten
 0x9cd2a0,126,,1,documented
 0x9cd320,280,,1,documented
-0x9cd440,571,,1,documented
+0x9cd440,571,RepeatsL::AnotherLikeIt,1,rewritten
 0x9cd680,105,Factory::Create,1,rewritten
 0x9cd6f0,30,DeletingDestructor,2,rewritten
 0x9cd740,40,Text::Widen,0,rewritten
@@ -15164,7 +15164,7 @@ address,size,name,callers,status
 0xa03df0,69,,2,documented
 0xa03e40,44,List::EachVirtual9817B0,1,rewritten
 0xa03ef0,281,,1,documented
-0xa04010,640,,1,documented
+0xa04010,640,RepeatsL::LastOneKept,1,rewritten
 0xa04380,149,Destructor::Steps,2,rewritten
 0xa04420,411,,1,documented
 0xa045c0,814,,1,documented
@@ -15900,7 +15900,7 @@ address,size,name,callers,status
 0xa51d60,36,,3,documented
 0xa51d90,491,,4,documented
 0xa51f80,1972,,1,documented
-0xa52740,884,,7,documented
+0xa52740,884,RepeatsL::CampaignFolder,7,rewritten
 0xa52ac0,113,Handle::Named453340,3,rewritten
 0xa52b40,360,,5,documented
 0xa52cb0,1515,,2,documented
@@ -17182,7 +17182,7 @@ address,size,name,callers,status
 0xad7b80,633,,8,documented
 0xad7e10,1378,Designer::DefaultName,2,rewritten
 0xad8380,126,ObjectRef::Assign,2,rewritten
-0xad8400,622,,3,documented
+0xad8400,622,RepeatsL::FourLetGo,3,rewritten
 0xad86a0,357,RepeatsC::FourTold,3,rewritten
 0xad8810,200,NearTwins::GatheredAllAD8810,2,rewritten
 0xad88e0,215,NearTwins::GatheredAllAD88E0,2,rewritten
@@ -17419,7 +17419,7 @@ address,size,name,callers,status
 0xaf5f90,177,,2,documented
 0xaf6050,139,,2,documented
 0xaf60e0,928,,1,documented
-0xaf6480,864,,3,documented
+0xaf6480,864,RepeatsL::FourCopied,3,rewritten
 0xaf67e0,1403,NearTwinsJ::MadeLike,1,rewritten
 0xaf6d60,1596,NearTwinsE::LooksOnly,2,rewritten
 0xaf73a0,432,Name::MakeObject,2,rewritten
@@ -18086,7 +18086,7 @@ address,size,name,callers,status
 0xb3b480,628,,1,documented
 0xb3b700,2248,,1,documented
 0xb3c110,78,,1,documented
-0xb3c160,696,,1,documented
+0xb3c160,696,RepeatsL::AnimalCalled,1,rewritten
 0xb3c420,1366,,1,documented
 0xb3c980,977,,1,documented
 0xb3cd60,458,,1,documented
