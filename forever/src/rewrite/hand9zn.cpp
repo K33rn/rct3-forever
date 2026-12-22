@@ -32,28 +32,6 @@ void array_ended(uint8_t *self, uint32_t member, uint32_t size, uintptr_t ends, 
     ((Free)0xbce010)(items - header);
     *(uint32_t *)(self + member) = 0;
 }
-// what is in a file named by its path (a narrow text), opened as the other stream is (0xBDAA50; the copy of the other is the callee's to end)
-struct NamedFileStream {
-    uint32_t words[kStreamSize / 4];
-    NamedFileStream(const char *path, const Stream &as) {
-        __asm__ volatile(
-            "subl $0x34, %%esp\n\t"
-            "movl %%esp, %%ecx\n\t"
-            "pushl %[as]\n\t"
-            "movl $0xbd9c10, %%eax\n\t"
-            "call *%%eax\n\t"
-            "movl %[to], %%ecx\n\t"
-            "movl %[path], %%edx\n\t"
-            "movl $0xbdaa50, %%eax\n\t"
-            "call *%%eax\n\t"
-            :
-            : [as] "S"(&as), [to] "D"(this), [path] "b"(path)
-            : "eax", "ecx", "edx", "memory", "cc");
-    }
-    NamedFileStream(const NamedFileStream &) = delete;
-    ~NamedFileStream() { call<void>(0xbd99e0, this); }
-    const Stream &stream() const { return *(const Stream *)this; }
-};
 }
 
 // ---- SourcesKeeper::LetGo(this) (0xA0ACB0): its stream's six sources (+4) each given an empty stream, the last first ------------------------

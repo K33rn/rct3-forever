@@ -311,7 +311,7 @@ address,size,name,callers,status
 0x415d80,841,,1,documented
 0x4160d0,64,,0,documented
 0x416110,214,,41,documented
-0x4161f0,364,,1,documented
+0x4161f0,364,Thrown::Construct,1,rewritten
 0x416360,30,DeletingDestructor,1,rewritten
 0x416380,298,,1,documented
 0x4164c0,285,Table::Make,3,rewritten
@@ -1642,7 +1642,7 @@ address,size,name,callers,status
 0x483fd0,48,QueryInterface,3,rewritten
 0x484020,72,QueryInterface::OrReport,0,rewritten
 0x484070,59,,1,documented
-0x4840b0,337,,1,documented
+0x4840b0,337,DeleteItemDialog::Construct,1,rewritten
 0x484210,208,,1,documented
 0x4842e0,736,,3,documented
 0x4845c0,446,,1,documented
@@ -2665,7 +2665,7 @@ address,size,name,callers,status
 0x4d4b90,805,Class::Construct,2,rewritten
 0x4d4ef0,30,DeletingDestructor,2,rewritten
 0x4d4f10,89,Dtor::TwoTexts4C68D0,1,rewritten
-0x4d4f70,293,,1,documented
+0x4d4f70,293,Effect::AimAt,1,rewritten
 0x4d50a0,1234,,1,documented
 0x4d5580,175,,1,documented
 0x4d5630,105,Factory::Create,1,rewritten
@@ -3778,7 +3778,7 @@ address,size,name,callers,status
 0x55a020,108,Cached::Find559FB0,1,rewritten
 0x55a090,489,Record::Make55A090,2,rewritten
 0x55a280,680,,2,documented
-0x55a530,368,,2,documented
+0x55a530,368,Placed::Take,2,rewritten
 0x55a6a0,697,RidePart::TakeOver,2,rewritten
 0x55a960,813,,1,documented
 0x55ac90,158,,3,documented
@@ -3787,7 +3787,7 @@ address,size,name,callers,status
 0x55ae80,172,,1,documented
 0x55af30,594,,6,documented
 0x55b190,29,,1,documented
-0x55b1b0,283,,2,documented
+0x55b1b0,283,Placed::Construct,2,rewritten
 0x55b2d0,697,RidePart::TakeOver,1,rewritten
 0x55b5f0,64,,2,documented
 0x55b630,54,,1,documented
@@ -6736,7 +6736,7 @@ address,size,name,callers,status
 0x696220,7477,,0,documented
 0x697f90,7836,,6,documented
 0x699e90,15,,0,documented
-0x699ea0,352,,75,documented
+0x699ea0,352,GuiRenderers::Construct,75,rewritten
 0x69a000,595,,2,documented
 0x69a280,523,Window::Titled,167,rewritten
 0x69a4b0,30,DeletingDestructor,2,rewritten
@@ -11363,7 +11363,7 @@ address,size,name,callers,status
 0x84ac30,212,ReferenceField::Load,1,rewritten
 0x84ad10,212,ReferenceField::Load,1,rewritten
 0x84adf0,54,,0,documented
-0x84ae30,402,,2,documented
+0x84ae30,402,Mover::Construct,2,rewritten
 0x84afe0,367,,5,documented
 0x84b150,394,,16,documented
 0x84b2e0,32,,6,documented
@@ -11374,10 +11374,10 @@ address,size,name,callers,status
 0x84ba40,80,,2,documented
 0x84ba90,134,,1,documented
 0x84bb20,64,,8,documented
-0x84bb60,317,,4,documented
+0x84bb60,317,Mover::Take,4,rewritten
 0x84bca0,695,,6,documented
-0x84bf60,512,,1,documented
-0x84c160,443,,2,documented
+0x84bf60,512,Mover::ConstructCopy,1,rewritten
+0x84c160,443,Mover::ConstructFor,2,rewritten
 0x84c320,128,,6,documented
 0x84cae0,1247,Class::Construct,19,rewritten
 0x84cff0,124,,1,documented
@@ -13835,7 +13835,7 @@ address,size,name,callers,status
 0x982f10,121,SORTED_MAP_CTOR,0,rewritten
 0x982fe0,154,,1,documented
 0x983080,30,DeletingDestructor,0,rewritten
-0x9830a0,276,,1,documented
+0x9830a0,276,Inventions::Construct,1,rewritten
 0x9831c0,45,,2,documented
 0x9831f0,60,,0,documented
 0x983230,436,,1,documented
@@ -14425,7 +14425,7 @@ address,size,name,callers,status
 0x9be480,78,,3,documented
 0x9be4d0,33,,1,documented
 0x9be500,214,,7,documented
-0x9be5e0,359,,5,documented
+0x9be5e0,359,Marker::Construct,5,rewritten
 0x9be750,448,Window::PointAt,4,rewritten
 0x9be910,448,Window::PointAt,5,rewritten
 0x9bead0,93,,22,documented
@@ -16266,7 +16266,7 @@ address,size,name,callers,status
 0xa7caa0,61,Reference::Reference,2,rewritten
 0xa7caf0,67,Reference::Reference(object),4,rewritten
 0xa7cb40,212,ReferenceField::Load,1,rewritten
-0xa7cc20,355,,1,documented
+0xa7cc20,355,SellPoolDialog::Construct,1,rewritten
 0xa7cde0,89,,1,documented
 0xa7ce40,93,,1,documented
 0xa7cea0,813,,1,documented
@@ -17828,7 +17828,7 @@ address,size,name,callers,status
 0xb23050,1076,,1,documented
 0xb235c0,206,,1,documented
 0xb23690,105,Factory::Create,1,rewritten
-0xb23700,335,,2,documented
+0xb23700,335,Link::Make,2,rewritten
 0xb23850,48,QueryInterface,0,rewritten
 0xb23940,69,WildAnimal::AddB23940,0,rewritten
 0xb23990,81,WAS_PlayWithItem::AddProgress,1,rewritten
@@ -17862,7 +17862,7 @@ address,size,name,callers,status
 0xb25b60,30,DeletingDestructor,2,rewritten
 0xb25b80,105,Factory::Create,1,rewritten
 0xb25bf0,105,Factory::Create,1,rewritten
-0xb25c60,303,,1,documented
+0xb25c60,303,Spot::Make,1,rewritten
 0xb25d90,202,,1,documented
 0xb25e60,4228,,1,documented
 0xb26f10,48,QueryInterface,0,rewritten
@@ -17870,7 +17870,7 @@ address,size,name,callers,status
 0xb27000,1426,Class::Construct,2,rewritten
 0xb275d0,30,DeletingDestructor,2,rewritten
 0xb275f0,140,,1,documented
-0xb27680,277,,1,documented
+0xb27680,277,Pair::ReferTo,1,rewritten
 0xb277a0,6759,,1,documented
 0xb29210,544,Class::Construct,2,rewritten
 0xb29450,30,DeletingDestructor,2,rewritten
@@ -17955,7 +17955,7 @@ address,size,name,callers,status
 0xb31440,1506,,1,documented
 0xb31a40,105,Factory::Create,1,rewritten
 0xb31ab0,105,Factory::Create,1,rewritten
-0xb31b20,353,,1,documented
+0xb31b20,353,Sight::Make,1,rewritten
 0xb31c90,1893,,4,documented
 0xb32420,425,,1,documented
 0xb32670,168,Names::AddStem87ED50,1,rewritten
@@ -18297,7 +18297,7 @@ address,size,name,callers,status
 0xb551c0,105,Factory::Create,1,rewritten
 0xb55230,102,Factory::Create,1,rewritten
 0xb552a0,742,,2,documented
-0xb55590,316,,1,documented
+0xb55590,316,Watch::Make,1,rewritten
 0xb556d0,30,DeletingDestructor,2,rewritten
 0xb556f0,210,,1,documented
 0xb557d0,37,,1,documented
@@ -21487,7 +21487,7 @@ address,size,name,callers,status
 0xc4f0c0,30,,2,documented
 0xc4f0e0,405,,2,documented
 0xc4f280,766,,1,documented
-0xc4f590,621,,1,documented
+0xc4f590,621,ShaderLibrary::Construct,1,rewritten
 0xc4f800,298,Destructor::Steps,1,rewritten
 0xc4f930,30,DeletingDestructor,1,rewritten
 0xc4f9f0,40,,0,documented
