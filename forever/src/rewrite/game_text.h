@@ -55,6 +55,20 @@ struct Text {
     }
 };
 
+// a letter of a text to change or read, the text made its own first (and longer when the letter is past its end)
+inline uint16_t &own_letter(TextBlock *&text, uint32_t at) {
+    if (text->holders > 1) {
+        --text->holders;
+        void *const room = ((void *(__cdecl *)(uint32_t))0xbcdfc0)(0x10);
+        text = room ? ((TextBlock * (__thiscall *)(void *, const uint16_t *, uint32_t))0xbcf710)(room, text->wide, text->length) : nullptr;
+    }
+    if (at >= text->length) {
+        ((void(__thiscall *)(TextBlock **, uint32_t))0xbcffe0)(&text, at + 1);
+        text->length = at + 1;
+    }
+    return text->wide[at];
+}
+
 // a reference to one of the game's own texts, found by name in the texts table (0x1303CFC)
 struct GameTextRef {
     uint32_t room[16];

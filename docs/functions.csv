@@ -8,7 +8,7 @@ address,size,name,callers,status
 0x4012e0,36,SharedBuffer::Release,9633,rewritten
 0x401310,408,,11,documented
 0x4014b0,1911,,3,documented
-0x401c30,2315,,2,documented
+0x401c30,2315,RepeatsA::DesignName,2,rewritten
 0x402550,501,,5,documented
 0x402750,33,,2,documented
 0x4027b0,40,Text::Widen,0,rewritten
@@ -857,7 +857,7 @@ address,size,name,callers,status
 0x443fe0,60,Listener::~Listener,26,rewritten
 0x444020,102,Factory::Create,1,rewritten
 0x444090,106,GameTime::Get,127,rewritten
-0x444100,1651,,3,documented
+0x444100,1651,RepeatsA::DayAndMonth,3,rewritten
 0x444780,262,,6,documented
 0x444890,630,,1,documented
 0x444b10,274,,3,documented
@@ -1006,11 +1006,11 @@ address,size,name,callers,status
 0x452d60,6,,1,documented
 0x452d70,15,,1,documented
 0x452e40,44,GlobalList::Each452E40,2,rewritten
-0x452ed0,763,,1,documented
+0x452ed0,763,RepeatsA::NeedsOwnLetters,1,rewritten
 0x4531d0,360,,3,documented
 0x453340,113,Handle::Named453340,6,rewritten
 0x4533c0,99,,11,documented
-0x453430,395,,5,documented
+0x453430,395,RepeatsA::IsLanguage,5,rewritten
 0x4535c0,37,Listed::Construct4535C0,12,rewritten
 0x4535f0,60,Listener::~Listener,33,rewritten
 0x453630,1347,,62,documented
@@ -3569,7 +3569,7 @@ address,size,name,callers,status
 0x5445e0,181,,1,documented
 0x5446a0,155,,1,documented
 0x544740,614,,19,documented
-0x5449b0,777,,1,documented
+0x5449b0,777,RepeatsA::TrainPageEnded,1,rewritten
 0x544cf0,252,,2,documented
 0x544e00,14565,RideOpModeDialog::Build,1,rewritten
 0x5486f0,30,DeletingDestructor,3,rewritten
@@ -3868,7 +3868,7 @@ address,size,name,callers,status
 0x561b80,114,,1,documented
 0x561c00,363,,4,documented
 0x561d70,1961,,1,documented
-0x562520,1608,,2,documented
+0x562520,1608,RepeatsA::TrackSoundsMade,2,rewritten
 0x562b70,200,,1,documented
 0x562c40,174,,1,documented
 0x562cf0,135,InterfaceWalks::RowTold562CF0,1,rewritten
@@ -5339,7 +5339,7 @@ address,size,name,callers,status
 0x5fd5c0,3138,,1,documented
 0x5fe210,112,Named::Send5FD440,1,rewritten
 0x5fe280,268,NearTwinsC::SizeWanted5FE280,1,rewritten
-0x5fe390,1290,,2,documented
+0x5fe390,1290,RepeatsA::SettingsWorded,2,rewritten
 0x5fe8a0,11864,GameOptionsDialog::BuildSound,2,rewritten
 0x601710,623,,11,documented
 0x601980,112,Named::Send5FD440,1,rewritten
@@ -5375,7 +5375,7 @@ address,size,name,callers,status
 0x611b70,10,,10,documented
 0x611b80,10,,10,documented
 0x611b90,31,,0,documented
-0x611c20,882,,1,documented
+0x611c20,882,RepeatsA::MapColour,1,rewritten
 0x612000,330,,1,documented
 0x612170,179,,1,documented
 0x612250,9655,,1,documented
@@ -7791,7 +7791,7 @@ address,size,name,callers,status
 0x6ef4f0,165,,8,documented
 0x6ef5b0,30,DeletingDestructor,1,rewritten
 0x6ef5d0,4573,Rewards::Give,2,rewritten
-0x6f07f0,669,,2,documented
+0x6f07f0,669,RepeatsA::KindName,2,rewritten
 0x6f0b00,40,Text::Widen,0,rewritten
 0x6f0b70,48,QueryInterface,0,rewritten
 0x6f0bf0,48,QueryInterface,0,rewritten
@@ -8625,7 +8625,7 @@ address,size,name,callers,status
 0x742710,103,Reference::ResetAt742710,1,rewritten
 0x742780,1594,,2,documented
 0x742dc0,135,,4,documented
-0x742e50,1706,,1,documented
+0x742e50,1706,RepeatsA::MemberNoted,1,rewritten
 0x743500,1378,,1,documented
 0x743a70,424,,1,documented
 0x743c20,496,,1,documented
@@ -9126,7 +9126,7 @@ address,size,name,callers,status
 0x779a20,305,NearTwinsC::MembersSentHow,1,rewritten
 0x779b60,347,,6,documented
 0x779d20,528,,1,documented
-0x779f30,1351,,1,documented
+0x779f30,1351,RepeatsA::WantsNoted,1,rewritten
 0x77a480,67,Reference::Reference(object),1,rewritten
 0x77a4d0,48,ObjectArray::Free,1,rewritten
 0x77a500,44,ObjectRef::Construct,3,rewritten
@@ -9188,7 +9188,7 @@ address,size,name,callers,status
 0x784970,431,,5,documented
 0x784b20,179,Watch::Add784B20,2,rewritten
 0x784be0,495,,0,documented
-0x784dd0,1480,,1,documented
+0x784dd0,1480,RepeatsA::Answered,1,rewritten
 0x7853a0,312,,4,documented
 0x7854e0,119,Seven::First7854E0,3,rewritten
 0x785560,119,Seven::First7854E0,1,rewritten
@@ -10925,7 +10925,7 @@ address,size,name,callers,status
 0x825b20,60,ObjectRef::CopyTo,3,rewritten
 0x825b60,106,,2,documented
 0x825bd0,410,,1,documented
-0x825da0,779,,1,documented
+0x825da0,779,RepeatsA::PointedAt,1,rewritten
 0x8260b0,709,,1,documented
 0x826380,877,NamedThingTool::Build,1,rewritten
 0x8266f0,30,DeletingDestructor,2,rewritten
@@ -14292,8 +14292,8 @@ address,size,name,callers,status
 0x9ac770,152,,1,documented
 0x9ac830,126,ObjectRef::Assign,3,rewritten
 0x9ac8b0,126,ObjectRef::Assign,3,rewritten
-0x9ac930,567,,9,documented
-0x9acb70,983,,4,documented
+0x9ac930,567,RepeatsA::ParticlesStarted,9,rewritten
+0x9acb70,983,RepeatsA::ParticlesPutUpright,4,rewritten
 0x9acf50,399,,2,documented
 0x9ad0f0,794,,6,documented
 0x9ad410,67,Reference::Reference(object),1,rewritten
@@ -16250,7 +16250,7 @@ address,size,name,callers,status
 0xa7bd40,190,Interface::Forward,1,rewritten
 0xa7be00,190,Interface::Forward,1,rewritten
 0xa7bec0,189,Kept::Value4ABC40,1,rewritten
-0xa7bf80,520,,2,documented
+0xa7bf80,520,RepeatsA::PlaceOf,2,rewritten
 0xa7c190,234,Part::Update4ABD00,1,rewritten
 0xa7c280,344,,1,documented
 0xa7c3e0,90,CachedInterface,9,rewritten
@@ -16559,7 +16559,7 @@ address,size,name,callers,status
 0xa97cd0,293,StructArrayField<28>::Save,1,rewritten
 0xa97e00,124,StructArrayField<28>::Size,1,rewritten
 0xa97ef0,126,ObjectRef::AssignWide,1,rewritten
-0xa97f70,1153,,3,documented
+0xa97f70,1153,RepeatsA::PlaceMoved,3,rewritten
 0xa98400,2144,PoolPiece::Read,1,rewritten
 0xa98c60,545,,1,documented
 0xa98f10,48,ObjectArray::Free,2,rewritten
@@ -16863,7 +16863,7 @@ address,size,name,callers,status
 0xab5130,122,,1,documented
 0xab51b0,20,,6,documented
 0xab51d0,1474,,21,documented
-0xab57a0,968,,1,documented
+0xab57a0,968,RepeatsA::PieceTakenOut,1,rewritten
 0xab5b70,411,,1,documented
 0xab5d30,113,InterfaceCalls::ChainTold,1,rewritten
 0xab5de0,48,ObjectArray::Free,2,rewritten
@@ -18065,7 +18065,7 @@ address,size,name,callers,status
 0xb39150,271,WildAnimal::Tick,1,rewritten
 0xb39260,372,,3,documented
 0xb393e0,2134,Language::Index,4,rewritten
-0xb39c40,1130,,1,documented
+0xb39c40,1130,RepeatsA::NamesPutShortly,1,rewritten
 0xb3a0b0,226,,2,documented
 0xb3a1a0,1046,,1,documented
 0xb3a680,61,Reference::Reference,2,rewritten
@@ -18891,8 +18891,8 @@ address,size,name,callers,status
 0xb8a970,4213,Animal::DrawWorkings,1,rewritten
 0xb8b9f0,109,,1,documented
 0xb8ba60,484,Info::SetText,1,rewritten
-0xb8bc50,535,,1,documented
-0xb8be80,487,,4,documented
+0xb8bc50,535,RepeatsA::ListTested,1,rewritten
+0xb8be80,487,RepeatsA::InAList,4,rewritten
 0xb8c070,123,InterfaceCalls::HasAnyNamed,1,rewritten
 0xb8c0f0,82,,1,documented
 0xb8c150,312,,1,documented
@@ -22014,7 +22014,7 @@ address,size,name,callers,status
 0xc904f0,47,RenderState::Set,0,rewritten
 0xc90520,47,RenderState::Set,0,rewritten
 0xc90550,47,RenderState::Set,0,rewritten
-0xc90590,572,,1,documented
+0xc90590,572,RepeatsA::UsedWithTables,1,rewritten
 0xc907d0,85,,1,documented
 0xc90830,72,,0,documented
 0xc90880,7,SetTable,3,rewritten

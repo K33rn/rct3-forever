@@ -302,19 +302,6 @@ void __thiscall list_page_ended(uint8_t *self) {
 
 // ---- a window about a guest who comes from a file --------------------------------------------------------------------------------------
 using Block = TextBlock *;
-// a letter of a text, which is made its own first
-uint32_t own_letter(Block &text, uint32_t at) {
-    if (text->holders > 1) {
-        --text->holders;
-        void *const room = ((void *(__cdecl *)(uint32_t))0xbcdfc0)(0x10);
-        text = room ? tell<Block>(0xbcf710, room, text->wide, text->length) : nullptr;
-    }
-    if (at >= text->length) {
-        tell(0xbcffe0, &text, at + 1);
-        text->length = at + 1;
-    }
-    return text->wide[at];
-}
 bool ends_in_demo(Block &text) {
     static const char LETTERS[] = "Demo";
     if (text->length < 4) return false;

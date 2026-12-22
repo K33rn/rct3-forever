@@ -10,6 +10,7 @@ static Result nc_call(const NcCase &n, void *fn) {   // (the globals it may set:
     if (n.how == 'f') got.i = ((U(__fastcall *)(U, U))fn)(a[0], a[1]);
     else if (n.how == 's') ((void(__stdcall *)(U, U))fn)(a[0], a[1]);
     else if (n.how == 'o') ((void(__stdcall *)(U))fn)(a[0]);
+    else if (n.how == '4') got.i = ((U(__fastcall *)(U, U, U, U))fn)(a[0], a[1], a[2], a[3]);
     else if (n.how == '5') ((void(__fastcall *)(U, U, U, U, U))fn)(a[0], a[1], a[2], a[3], a[4]);
     else if (n.how == '7') ((void(__fastcall *)(U, U, U, U, U, U, U))fn)(a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
     else if (n.c.args == 5) got.i = ((U(__thiscall *)(void *, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4]);
