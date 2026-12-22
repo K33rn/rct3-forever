@@ -24,11 +24,11 @@ address,size,name,callers,status
 0x402dc0,59,Record::Fields,0,rewritten
 0x402f70,83,Single::Get402F70,89,rewritten
 0x402ff0,30,DeletingDestructor,0,rewritten
-0x403020,177,,2,documented
+0x403020,177,OpenStream::LetGo403020,2,rewritten
 0x4030e0,9,,1,documented
 0x4030e9,60,,0,documented
 0x403130,216,,1,documented
-0x403210,177,,2,documented
+0x403210,177,OpenStream::LetGo403210,2,rewritten
 0x4032d0,354,,1,documented
 0x4034a0,30,DeletingDestructor,0,rewritten
 0x4034c0,30,DeletingDestructor,0,rewritten
@@ -1002,7 +1002,7 @@ address,size,name,callers,status
 0x4506f0,8314,,1,documented
 0x452790,105,Factory::Create,1,rewritten
 0x452800,760,,1,documented
-0x452bd0,342,,0,documented
+0x452bd0,342,GameFiles::LetGo,0,rewritten
 0x452d60,6,,1,documented
 0x452d70,15,,1,documented
 0x452e40,44,GlobalList::Each452E40,2,rewritten
@@ -2266,7 +2266,7 @@ address,size,name,callers,status
 0x4b6710,31,,1,documented
 0x4b6730,48,ObjectArray::Free,2,rewritten
 0x4b6760,294,,1,documented
-0x4b6890,405,,1,documented
+0x4b6890,405,SceneryEffect::Construct4B6890,1,rewritten
 0x4b6ab0,214,Destructor::Steps,1,rewritten
 0x4b6b90,372,,1,documented
 0x4b6d10,380,,2,documented
@@ -2747,7 +2747,7 @@ address,size,name,callers,status
 0x4df670,216,Ride::Check4DF670,1,rewritten
 0x4df7b0,114,WideText::CopyOf,1,rewritten
 0x4df8f0,67,Reference::Reference(object),0,rewritten
-0x4df960,390,,1,documented
+0x4df960,390,SceneryEffect::Construct4DF960,1,rewritten
 0x4dfaf0,30,DeletingDestructor,1,rewritten
 0x4dfb10,440,,5,documented
 0x4dfe40,3446,,1,documented
@@ -5407,7 +5407,7 @@ address,size,name,callers,status
 0x617350,26,OwnedPointer::Reset,2,rewritten
 0x617370,61,Array<8>::Allocate,0,rewritten
 0x6173b0,139,Array<8>::SetCapacity,8,rewritten
-0x617440,325,,2,documented
+0x617440,325,LoadingScreen::Hold,2,rewritten
 0x617590,35,,1,documented
 0x6175c0,54,,1,documented
 0x617600,320,,14,documented
@@ -7946,7 +7946,7 @@ address,size,name,callers,status
 0x702400,1929,,2,documented
 0x702ca0,536,Window::Titled,1,rewritten
 0x702f80,27,GlobalCleanup,1,rewritten
-0x702fa0,424,,1,documented
+0x702fa0,424,TrackPieces::Destruct,1,rewritten
 0x703170,101,Grid::GrowChanged,0,rewritten
 0x7031e0,65,,1,documented
 0x703280,30,DeletingDestructor,0,rewritten
@@ -7963,7 +7963,7 @@ address,size,name,callers,status
 0x703950,305,,2,documented
 0x703a90,438,NamedTextRef::NamedTextRef,4,rewritten
 0x703c50,30,DeletingDestructor,0,rewritten
-0x703c70,530,,1,documented
+0x703c70,530,TerrainGrids::Construct,1,rewritten
 0x703e90,705,,22,documented
 0x704160,1900,,2,documented
 0x7048e0,110,Factory::LazyWith,35,rewritten
@@ -8425,7 +8425,7 @@ address,size,name,callers,status
 0x730720,79,Grid::InterfaceAt730720,3,rewritten
 0x730770,79,Grid::InterfaceAt730720,3,rewritten
 0x7307c0,57,Reference::Interface,1,rewritten
-0x730800,250,,2,documented
+0x730800,250,SoundHolder::LetGo,2,rewritten
 0x730980,30,DeletingDestructor,0,rewritten
 0x730aa0,133,Refs::FindNamed730AA0,4,rewritten
 0x730b30,66,Refs::First,6,rewritten
@@ -9741,7 +9741,7 @@ address,size,name,callers,status
 0x7bb7c0,7,SetTable,2,rewritten
 0x7bb7d0,300,Class::Construct,3,rewritten
 0x7bb910,92,Managed::Destroy46D230,1,rewritten
-0x7bb970,348,,3,documented
+0x7bb970,348,StreamHolder::LetGo,3,rewritten
 0x7bbba0,30,DeletingDestructor,0,rewritten
 0x7bbc70,102,Factory::Create,1,rewritten
 0x7bbce0,89,Single::Get436350,0,rewritten
@@ -10054,7 +10054,7 @@ address,size,name,callers,status
 0x7e4030,266,,2,documented
 0x7e4140,49,,1,documented
 0x7e4180,40,,3,documented
-0x7e4230,291,,1,documented
+0x7e4230,291,RideCamera::Destruct,1,rewritten
 0x7e4360,608,,1,documented
 0x7e45c0,895,,1,documented
 0x7e4940,757,,1,documented
@@ -10172,7 +10172,7 @@ address,size,name,callers,status
 0x7ef5e0,855,SwatchButton::Build,4,rewritten
 0x7ef970,30,DeletingDestructor,2,rewritten
 0x7ef990,102,Dtor::Parts6B1EB0,1,rewritten
-0x7efa20,288,,1,documented
+0x7efa20,288,MusicPlayer::Destruct,1,rewritten
 0x7efb60,251,,1,documented
 0x7efc60,124,,8,documented
 0x7efce0,743,,2,documented
@@ -13183,7 +13183,7 @@ address,size,name,callers,status
 0x93d080,35,Record::Fields,1,rewritten
 0x93d140,437,Water::Below93D140,2,rewritten
 0x93d340,287,,1,documented
-0x93d580,196,,1,documented
+0x93d580,196,KeptStream::LetGo,1,rewritten
 0x93d650,30,DeletingDestructor,0,rewritten
 0x93d670,30,DeletingDestructor,0,rewritten
 0x93d690,30,DeletingDestructor,0,rewritten
@@ -13830,7 +13830,7 @@ address,size,name,callers,status
 0x982c70,147,,5,documented
 0x982d30,30,DeletingDestructor,1,rewritten
 0x982d50,105,OwnedPair::FreeFields,3,rewritten
-0x982dc0,247,,2,documented
+0x982dc0,247,SoundBank::Destruct,2,rewritten
 0x982ee0,30,DeletingDestructor,0,rewritten
 0x982f10,121,SORTED_MAP_CTOR,0,rewritten
 0x982fe0,154,,1,documented
@@ -14003,7 +14003,7 @@ address,size,name,callers,status
 0x98e4f0,403,,2,documented
 0x98e690,173,,3,documented
 0x98e740,32,,1,documented
-0x98e760,424,,1,documented
+0x98e760,424,SceneryEffect::Construct98E760,1,rewritten
 0x98e940,88,Singleton::Get40DA80,3,rewritten
 0x98e9a0,389,,5,documented
 0x98eb30,498,,2,documented
@@ -14830,7 +14830,7 @@ address,size,name,callers,status
 0x9e1ec0,153,Blocks::Reset462FC0,1,rewritten
 0x9e1f60,258,ObjectArray::SetCapacity,1,rewritten
 0x9e2070,1027,,12,documented
-0x9e24b0,354,,1,documented
+0x9e24b0,354,WeatherSettings::Destruct,1,rewritten
 0x9e2620,30,DeletingDestructor,1,rewritten
 0x9e2640,230,,3,documented
 0x9e2730,519,,2,documented
@@ -15241,7 +15241,7 @@ address,size,name,callers,status
 0xa0abc0,30,DeletingDestructor,3,rewritten
 0xa0abe0,105,Factory::Create,1,rewritten
 0xa0ac90,27,GlobalCleanup,1,rewritten
-0xa0acb0,361,,1,documented
+0xa0acb0,361,SourcesKeeper::LetGo,1,rewritten
 0xa0ae40,30,DeletingDestructor,0,rewritten
 0xa0ae70,88,,0,documented
 0xa0aee0,83,Destructor::Steps,1,rewritten
@@ -16128,7 +16128,7 @@ address,size,name,callers,status
 0xa63cb0,26,OwnedPointer::Reset,6,rewritten
 0xa63cd0,61,Array<4>::Allocate,0,rewritten
 0xa63d10,1929,,1,documented
-0xa644a0,353,,1,documented
+0xa644a0,353,SceneryEffect::ConstructA644A0,1,rewritten
 0xa64650,175,Destructor::Steps,1,rewritten
 0xa64700,88,Singleton::Get40DA80,2,rewritten
 0xa64760,154,,2,documented
@@ -17521,14 +17521,14 @@ address,size,name,callers,status
 0xb024b0,1345,,2,documented
 0xb02a00,1979,,1,documented
 0xb031c0,90,CachedInterface,1,rewritten
-0xb03220,591,,1,documented
-0xb03470,288,,1,documented
+0xb03220,591,FountainNozzle::Construct,1,rewritten
+0xb03470,288,FountainNozzle::Destruct,1,rewritten
 0xb03590,1734,,0,documented
 0xb03c60,137,,2,documented
 0xb04200,871,,1,documented
 0xb045c0,117,Text::Create,1,rewritten
 0xb04640,117,Text::Create,1,rewritten
-0xb046c0,384,,1,documented
+0xb046c0,384,FountainShow::Destruct,1,rewritten
 0xb04840,88,Singleton::Get40DA80,6,rewritten
 0xb048a0,570,,2,documented
 0xb04ae0,1040,,1,documented
@@ -17632,7 +17632,7 @@ address,size,name,callers,status
 0xb11d10,48,ObjectArray::Free,3,rewritten
 0xb11d40,339,Texts::Resize460F20,1,rewritten
 0xb11ea0,127,,3,documented
-0xb11f20,332,,1,documented
+0xb11f20,332,ScenarioParts::Destruct,1,rewritten
 0xb12070,196,,1,documented
 0xb12140,156,,0,documented
 0xb121e0,114,,0,documented
