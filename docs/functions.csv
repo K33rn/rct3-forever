@@ -15332,7 +15332,7 @@ address,size,name,callers,status
 0xa11b50,212,ReferenceField::Load,1,rewritten
 0xa11c30,763,Class::Construct,3,rewritten
 0xa11f70,1080,,2,documented
-0xa123b0,1498,,4,documented
+0xa123b0,1498,NearTwinsE::PlaceChangedA123B0,4,rewritten
 0xa12990,788,,3,documented
 0xa12cb0,56,Setup::OnceA12CB0,0,rewritten
 0xa12cf0,482,,3,documented
@@ -15361,7 +15361,7 @@ address,size,name,callers,status
 0xa15390,67,Reference::Reference(object),14,rewritten
 0xa153f0,212,ReferenceField::Load,1,rewritten
 0xa154d0,943,Class::Construct,3,rewritten
-0xa158d0,1471,,2,documented
+0xa158d0,1471,NearTwinsE::PlaceChangedA158D0,2,rewritten
 0xa15ea0,809,,4,documented
 0xa161d0,56,Setup::OnceA12CB0,1,rewritten
 0xa16210,1298,,3,documented
@@ -16841,9 +16841,9 @@ address,size,name,callers,status
 0xab1f20,1015,,2,documented
 0xab23c0,1171,,2,documented
 0xab2d00,411,,1,documented
-0xab2ec0,832,,1,documented
-0xab3220,865,,1,documented
-0xab35b0,865,,2,documented
+0xab2ec0,832,NearTwinsE::PlacedBeside,1,rewritten
+0xab3220,865,NearTwinsE::PlacedAtHeightAB3220,1,rewritten
+0xab35b0,865,NearTwinsE::PlacedAtHeightAB35B0,2,rewritten
 0xab3940,304,,1,documented
 0xab3a80,199,,4,documented
 0xab3b50,487,,2,documented
@@ -17199,7 +17199,7 @@ address,size,name,callers,status
 0xad9530,105,Factory::Create,1,rewritten
 0xad95a0,1106,,3,documented
 0xad9a00,1794,,1,documented
-0xada110,1843,,2,documented
+0xada110,1843,NearTwinsE::LooksAndMore,2,rewritten
 0xada8b0,24,Tree::InitADA8B0,1,rewritten
 0xada8d0,108,,3,documented
 0xada9c0,231,,2,documented
@@ -17421,7 +17421,7 @@ address,size,name,callers,status
 0xaf60e0,928,,1,documented
 0xaf6480,864,,3,documented
 0xaf67e0,1403,,1,documented
-0xaf6d60,1596,,2,documented
+0xaf6d60,1596,NearTwinsE::LooksOnly,2,rewritten
 0xaf73a0,432,Name::MakeObject,2,rewritten
 0xaf7570,24,Tree::InitADA8B0,1,rewritten
 0xaf75d0,86,Contact::Make2,0,rewritten
@@ -20336,9 +20336,9 @@ address,size,name,callers,status
 0xbf1a10,549,Skin::Full,1,rewritten
 0xbf1c40,1041,Skin::FullX87,1,rewritten
 0xbf2060,549,Skin::Full,1,rewritten
-0xbf2290,977,,1,documented
+0xbf2290,977,NearTwinsE::VerticesForCardBF2290,1,rewritten
 0xbf2670,523,Skin::Full,1,rewritten
-0xbf2880,981,,1,documented
+0xbf2880,981,NearTwinsE::VerticesForCardBF2880,1,rewritten
 0xbf2c60,523,Skin::Full,1,rewritten
 0xbf2e70,1081,,1,documented
 0xbf32b0,585,Skin::Full,1,rewritten
@@ -21049,8 +21049,8 @@ address,size,name,callers,status
 0xc259c0,75,,1,documented
 0xc25a10,314,List::PassC25A10,1,rewritten
 0xc25b50,1219,,0,documented
-0xc26020,3770,,2,documented
-0xc26ef0,3711,,3,documented
+0xc26020,3770,NearTwinsE::SkeletonMoved,2,rewritten
+0xc26ef0,3711,NearTwinsE::SkeletonMovedAsNeeded,3,rewritten
 0xc27d80,2384,Moving::PlaceAll,0,rewritten
 0xc286d0,1981,Skeleton::UpdateParts,0,rewritten
 0xc28e90,130,,0,documented

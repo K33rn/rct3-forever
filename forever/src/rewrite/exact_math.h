@@ -16,6 +16,11 @@ inline int32_t whole(Exact v) {   // as the FPU rounds
     __asm__("fistpll %0" : "=m"(n) : "t"(v) : "st");
     return (int32_t)n;
 }
+inline Exact below(float v) {   // the whole number at or below
+    Exact r = v;
+    __asm__("frndint" : "+t"(r));
+    return (Exact)v >= r ? r : r - 1.0f;
+}
 // (a[i] + a[j]) + a[k], the order written as three digits: 102 is (y + x) + z
 template <int ORDER> inline Exact summed(Exact x, Exact y, Exact z) {
     static_assert(ORDER / 100 < 3 && ORDER / 10 % 10 < 3 && ORDER % 10 < 3, "three axes");

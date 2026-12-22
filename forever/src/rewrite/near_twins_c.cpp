@@ -207,11 +207,6 @@ template <uint32_t LAST, uint32_t BOTTOM, bool MARGIN> float *__thiscall size_wa
 
 // ---- the thing on the ground's triangle under a point, when the ground is no higher there than it reaches -----------------
 struct Ground { uint32_t word0; uint8_t width, height, pad[6]; float left, top, across, down, words[2]; const float (*heights)[6]; };   // (four of a square's six are its corners')
-Exact below(float v) {   // the whole number at or below
-    Exact r = v;
-    __asm__("frndint" : "+t"(r));
-    return (Exact)v >= r ? r : r - 1.0f;
-}
 void *thing_under(uint8_t *self, float x, float y, bool cut) {
     g_near_twins_c++;
     if (field<void *>(self, 0xb0) && cut) {

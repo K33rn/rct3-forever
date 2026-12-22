@@ -12,11 +12,6 @@ void *memory(uint32_t size) { return ((void *(__cdecl *)(uint32_t))0xbcdfc0)(siz
 void made_ready(void *object) {
     if (!(field<uint8_t>(object, 0x2c) & 1)) tell(0x800860, object);
 }
-Exact below(float v) {   // the whole number at or below
-    Exact r = v;
-    __asm__("frndint" : "+t"(r));
-    return (Exact)v >= r ? r : r - 1.0f;
-}
 
 // ---- a title and its picture ----------------------------------------------------------------------------------------------
 struct Named { uint32_t words[2]; const uint16_t *chars; };
