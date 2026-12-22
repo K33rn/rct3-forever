@@ -4117,7 +4117,7 @@ address,size,name,callers,status
 0x588e00,30,DeletingDestructor,3,rewritten
 0x588e20,105,Factory::Create,1,rewritten
 0x588f70,7,,3,documented
-0x588ff0,248,,1,documented
+0x588ff0,248,IconStrip::Lay,1,rewritten
 0x5890f0,133,,2,documented
 0x589180,651,,4,documented
 0x589420,18,,1,documented
@@ -6056,7 +6056,7 @@ address,size,name,callers,status
 0x659c50,30,DeletingDestructor,2,rewritten
 0x659c70,152,,8,documented
 0x659d10,200,,14,documented
-0x659de0,299,,8,documented
+0x659de0,299,FooterAndCorner::Lay,8,rewritten
 0x659fc0,500,Window::Construct,0,rewritten
 0x65a1d0,181,,1,documented
 0x65a2a0,30,DeletingDestructor,2,rewritten
@@ -6099,7 +6099,7 @@ address,size,name,callers,status
 0x65d0d0,143,Destructor::FiveTablesTwoMembers,1,rewritten
 0x65d170,22,,1,documented
 0x65d190,31,,1,documented
-0x65d1d0,331,,1,documented
+0x65d1d0,331,TwoPairsBySize::Lay,1,rewritten
 0x65d320,30,DeletingDestructor,2,rewritten
 0x65d340,244,,1,documented
 0x65d440,265,Destructor::Steps,1,rewritten
@@ -6256,7 +6256,7 @@ address,size,name,callers,status
 0x66a4c0,130,Array<4>::SetCapacity,2,rewritten
 0x66a580,123,,4,documented
 0x66a600,30,DeletingDestructor,2,rewritten
-0x66a620,326,,1,documented
+0x66a620,326,TopAndBelowPanel::Lay,1,rewritten
 0x66a770,98,,3,documented
 0x66a7e0,44,Block::Clear66A7E0,0,rewritten
 0x66a810,46,Items::Add66A810,0,rewritten
@@ -6468,7 +6468,7 @@ address,size,name,callers,status
 0x67e8f0,108,,1,documented
 0x67e960,206,,1,documented
 0x67eae0,38,Destructor::TablesThenBase,5,rewritten
-0x67eb20,360,,3,documented
+0x67eb20,360,BasedTwoPicturesPanel::Lay,3,rewritten
 0x67ec90,177,,3,documented
 0x67ed60,30,DeletingDestructor,2,rewritten
 0x67ed80,94,,3,documented
@@ -6866,12 +6866,12 @@ address,size,name,callers,status
 0x6a43e0,767,Window::Titled,30,rewritten
 0x6a4700,48,QueryInterface,0,rewritten
 0x6a4760,173,MEMBER_DTOR,1,rewritten
-0x6a4820,260,,6,documented
+0x6a4820,260,ScrollBar::PlaceThumb,6,rewritten
 0x6a49d0,221,,2,documented
 0x6a4ab0,36,,7,documented
 0x6a4af0,30,DeletingDestructor,2,rewritten
 0x6a4b10,38,Triple::Set6A4B10,8,rewritten
-0x6a4b40,358,,1,documented
+0x6a4b40,358,ScrollBar::Lay,1,rewritten
 0x6a4cb0,110,,1,documented
 0x6a4d20,1610,ScrollBar::Build,4,rewritten
 0x6a5370,659,SizedDragTool::Build,1,rewritten
@@ -6954,7 +6954,7 @@ address,size,name,callers,status
 0x6ab730,506,Window::Titled,2,rewritten
 0x6ab970,30,DeletingDestructor,2,rewritten
 0x6aba30,36,,23,documented
-0x6aba60,355,,5,documented
+0x6aba60,355,TwoPicturesPanel::Lay,5,rewritten
 0x6abbd0,177,,7,documented
 0x6abc90,208,,6,documented
 0x6abd60,48,,111,documented
@@ -7385,7 +7385,7 @@ address,size,name,callers,status
 0x6d0c60,99,Factory::CreateWith5,1,rewritten
 0x6d0cd0,102,Factory::CreateWith5,1,rewritten
 0x6d0d40,30,DeletingDestructor,2,rewritten
-0x6d0d60,513,,1,documented
+0x6d0d60,513,ChoicePanel::Lay,1,rewritten
 0x6d0f70,117,Text::Create,24,rewritten
 0x6d1060,109,Make::FromArgs6D1060,1,rewritten
 0x6d10d0,400,,2,documented
@@ -7424,7 +7424,7 @@ address,size,name,callers,status
 0x6d4600,30,DeletingDestructor,2,rewritten
 0x6d4620,73,,2,documented
 0x6d4670,30,DeletingDestructor,2,rewritten
-0x6d4690,448,,4,documented
+0x6d4690,448,TitledPanel::Lay,4,rewritten
 0x6d4850,30,DeletingDestructor,2,rewritten
 0x6d4870,171,,8,documented
 0x6d4920,738,ThingNameLabel::Build,3,rewritten
@@ -7550,7 +7550,7 @@ address,size,name,callers,status
 0x6dad70,275,MEMBER_DTOR,1,rewritten
 0x6daec0,666,,1,documented
 0x6db1c0,30,DeletingDestructor,2,rewritten
-0x6db1e0,277,,1,documented
+0x6db1e0,277,ListAndShown::Lay,1,rewritten
 0x6db300,147,GuiPart::Create,1,rewritten
 0x6db3a0,159,GuiPart::Make,1,rewritten
 0x6db440,30,DeletingDestructor,2,rewritten
@@ -7755,7 +7755,7 @@ address,size,name,callers,status
 0x6eab00,30,DeletingDestructor,2,rewritten
 0x6eab20,162,,1,documented
 0x6eabd0,30,DeletingDestructor,2,rewritten
-0x6eabf0,320,,1,documented
+0x6eabf0,320,ThreeAtTopRight::Lay,1,rewritten
 0x6ead30,30,DeletingDestructor,2,rewritten
 0x6eb470,407,,5,documented
 0x6eb610,16,Object::CallThenTail,1,rewritten
@@ -7916,7 +7916,7 @@ address,size,name,callers,status
 0x6ffd40,30,DeletingDestructor,2,rewritten
 0x6ffd60,506,Window::Titled,1,rewritten
 0x6fffc0,129,MEMBER_DTOR,1,rewritten
-0x700060,223,,1,documented
+0x700060,223,SquareThenRest::Lay,1,rewritten
 0x700180,201,,1,documented
 0x700290,96,,1,documented
 0x7002f0,79,,1,documented
@@ -8996,7 +8996,7 @@ address,size,name,callers,status
 0x76ffe0,385,,1,documented
 0x770260,215,MEMBER_DTOR,1,rewritten
 0x770340,6,,2,documented
-0x770370,582,,1,documented
+0x770370,582,ListUnderColumns::Lay,1,rewritten
 0x7705f0,91,Stored::Run4B76F0,5,rewritten
 0x770710,30,DeletingDestructor,2,rewritten
 0x770740,30,DeletingDestructor,2,rewritten
@@ -9008,7 +9008,7 @@ address,size,name,callers,status
 0x771530,52,,12,documented
 0x771570,230,Report::MissingResourceSymbol,18,rewritten
 0x771660,15,,0,documented
-0x771670,1199,,3,documented
+0x771670,1199,GuestMix::Construct,3,rewritten
 0x771b20,105,Factory::Create,1,rewritten
 0x771c40,40,,0,documented
 0x771dd0,126,ObjectRef::Assign,9,rewritten
@@ -13075,7 +13075,7 @@ address,size,name,callers,status
 0x92e070,205,,3,documented
 0x92e190,63,,2,documented
 0x92e1d0,105,,2,documented
-0x92e240,400,,1,documented
+0x92e240,400,WeatherLayers::Destruct,1,rewritten
 0x92e3f0,273,,2,documented
 0x92e510,187,,2,documented
 0x92e690,128,,1,documented
@@ -13755,7 +13755,7 @@ address,size,name,callers,status
 0x97c4c0,40,Text::Widen,0,rewritten
 0x97c630,284,Water::Alpha97C630,5,rewritten
 0x97c770,127,Five::Destroy6CC840,1,rewritten
-0x97c980,200,,1,documented
+0x97c980,200,IconAndBar::Lay,1,rewritten
 0x97ca50,139,,1,documented
 0x97cb00,127,,1,documented
 0x97cd00,102,,14,documented
@@ -14077,7 +14077,7 @@ address,size,name,callers,status
 0x995e40,314,,1,documented
 0x995f80,284,Destructor::Steps,1,rewritten
 0x9960a0,30,DeletingDestructor,3,rewritten
-0x996140,325,,1,documented
+0x996140,325,ColumnsFromRight::Lay,1,rewritten
 0x9962a0,115,Slots::Dtor666E70,1,rewritten
 0x996330,122,,1,documented
 0x9964a0,30,DeletingDestructor,2,rewritten
@@ -14857,7 +14857,7 @@ address,size,name,callers,status
 0x9e47a0,30,DeletingDestructor,0,rewritten
 0x9e48a0,107,,1,documented
 0x9e4920,30,DeletingDestructor,1,rewritten
-0x9e49f0,804,,1,documented
+0x9e49f0,804,SkyLayers::Destruct,1,rewritten
 0x9e4d50,258,,1,documented
 0x9e4e60,868,,1,documented
 0x9e51d0,3563,,7,documented
@@ -15524,7 +15524,7 @@ address,size,name,callers,status
 0xa25af0,672,Window::Titled,1,rewritten
 0xa25d90,117,Text::Create,1,rewritten
 0xa25e70,139,MEMBER_DTOR,1,rewritten
-0xa25f10,199,,1,documented
+0xa25f10,199,TwoCornersAndBody::Lay,1,rewritten
 0xa26060,30,DeletingDestructor,2,rewritten
 0xa26140,77,,1,documented
 0xa26190,26,Object::GetRef,1,rewritten
@@ -15614,10 +15614,10 @@ address,size,name,callers,status
 0xa2d270,30,DeletingDestructor,3,rewritten
 0xa2d290,99,Factory::Global,1,rewritten
 0xa2d300,30,DeletingDestructor,1,rewritten
-0xa2d3d0,344,,1,documented
+0xa2d3d0,344,ThreeRowsOfThree::Lay,1,rewritten
 0xa2d5e0,26,OwnedPointer::Reset,2,rewritten
 0xa2d600,61,Array<4>::Allocate,0,rewritten
-0xa2d640,549,,1,documented
+0xa2d640,549,RowsInScroller::Lay,1,rewritten
 0xa2d930,114,MEMBER_DTOR,2,rewritten
 0xa2d9b0,30,DeletingDestructor,0,rewritten
 0xa2d9e0,499,,2,documented
@@ -15831,7 +15831,7 @@ address,size,name,callers,status
 0xa45860,31,SET_TABLE_TAIL,1,rewritten
 0xa459e0,63,,2,documented
 0xa45a20,2427,,5,documented
-0xa463a0,393,,4,documented
+0xa463a0,393,ScaledTitles::Lay,4,rewritten
 0xa46590,78,List::Insert,1,rewritten
 0xa465e0,515,Window::Titled,2,rewritten
 0xa46840,30,DeletingDestructor,2,rewritten
@@ -70719,7 +70719,7 @@ address,size,name,callers,status
 0xf04490,42,Static::InitF04320,1,rewritten
 0xf044c0,42,Static::InitF04320,1,rewritten
 0xf044f0,35,Object::DbgWrap2,1,rewritten
-0xf04520,686,,1,documented
+0xf04520,686,Colours::Fill32,1,rewritten
 0xf047d0,5323,Colours::Fill256,1,rewritten
 0xf05ca0,56096,Colours::Fill,1,rewritten
 0xf137c0,35,Object::DbgWrap2,1,rewritten

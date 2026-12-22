@@ -1,4 +1,5 @@
-// The two colour tables' initialisers (0xF05CA0: 2,720 colours at 0x13F7188; 0xF047D0: 256 at 0x13F9C08). Each is one
+// The three colour tables' initialisers (0xF05CA0: 2,720 colours at 0x13F7188; 0xF047D0: 256 at 0x13F9C08; 0xF04520: 32 at
+// 0x13F7108). Each is one
 // call written out per colour: three values pushed, the entry's address, Colour::Set (0xCC4D60: stores them as blue,
 // green, red, 0), and a stack check (the debug runtime's) at the end, which always passes.
 //
@@ -45,3 +46,6 @@ REWRITE("Colours::Fill", 0xf05ca0, colours_fill_original, &colours_fill_main, &g
 static const uint8_t colours_fill256_original[] = {0x55, 0x8b, 0xec, 0x6a, 0x00, 0x68, 0xff, 0x00, 0x00, 0x00};
 static void *__cdecl colours_fill_256() { return colours_fill((const uint8_t *)0xf047d0, colours_fill256_original); }
 REWRITE("Colours::Fill256", 0xf047d0, colours_fill256_original, &colours_fill_256, &g_colour_fills);
+static const uint8_t colours_fill32_original[] = {0x55, 0x8b, 0xec, 0x6a, 0x43, 0x6a, 0x43, 0x6a, 0x2f, 0xb9};
+static void *__cdecl colours_fill_32() { return colours_fill((const uint8_t *)0xf04520, colours_fill32_original); }
+REWRITE("Colours::Fill32", 0xf04520, colours_fill32_original, &colours_fill_32, &g_colour_fills);
