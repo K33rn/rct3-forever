@@ -1192,7 +1192,7 @@ address,size,name,callers,status
 0x4614f0,77,,2,documented
 0x461540,268,,4,documented
 0x461650,1022,,1,documented
-0x461a50,2084,,2,documented
+0x461a50,2084,RepeatsO::BillboardsAdded,2,rewritten
 0x462280,493,Class::Construct,2,rewritten
 0x4624a0,755,RepeatsM::TwoListsGone,1,rewritten
 0x4627a0,913,,1,documented
@@ -2112,7 +2112,7 @@ address,size,name,callers,status
 0x4a4860,214,Notice::Post4A4860,1,rewritten
 0x4a4940,8,,1,documented
 0x4a4950,88,Queue::Drain4A4950,7,rewritten
-0x4a49b0,3117,,5,documented
+0x4a49b0,3117,RepeatsO::TracksLookedFor,5,rewritten
 0x4a5620,67,Reference::Reference(object),2,rewritten
 0x4a5680,293,StructArrayField<28>::Save,1,rewritten
 0x4a57b0,124,StructArrayField<28>::Size,1,rewritten
@@ -2825,7 +2825,7 @@ address,size,name,callers,status
 0x4e7e00,1713,NearTwinsG::MovedToEnd,1,rewritten
 0x4e84c0,624,AttractionPerson::FartherPoint,6,rewritten
 0x4e8730,2348,RepeatsF::StrokeFound,1,rewritten
-0x4e9060,3560,,4,documented
+0x4e9060,3560,RepeatsO::StrokeBegun,4,rewritten
 0x4e9e50,1228,,2,documented
 0x4ea320,90,,1,documented
 0x4ea380,64,,2,documented
@@ -5125,7 +5125,7 @@ address,size,name,callers,status
 0x5e77c0,1930,,4,documented
 0x5e7f50,777,,2,documented
 0x5e8260,542,,1,documented
-0x5e8480,3479,,10,documented
+0x5e8480,3479,RepeatsO::PiecesOffered,10,rewritten
 0x5e9220,119,,3,documented
 0x5e92a0,2726,,1,documented
 0x5e9d60,939,,2,documented
@@ -5336,7 +5336,7 @@ address,size,name,callers,status
 0x5fcce0,1377,,1,documented
 0x5fd440,112,Named::Send5FD440,1,rewritten
 0x5fd4b0,268,NearTwinsC::SizeWanted5FD4B0,2,rewritten
-0x5fd5c0,3138,,1,documented
+0x5fd5c0,3138,RepeatsO::OptionsTold,1,rewritten
 0x5fe210,112,Named::Send5FD440,1,rewritten
 0x5fe280,268,NearTwinsC::SizeWanted5FE280,1,rewritten
 0x5fe390,1290,RepeatsA::SettingsWorded,2,rewritten
@@ -5592,7 +5592,7 @@ address,size,name,callers,status
 0x62b910,161,GameText::Copy,1,rewritten
 0x62b9c0,30,DeletingDestructor,2,rewritten
 0x62b9e0,127,Destructor::Steps,1,rewritten
-0x62ba60,2731,,1,documented
+0x62ba60,2731,RepeatsO::SaveNamed,1,rewritten
 0x62c5b0,272,,1,documented
 0x62c6d0,125,,1,documented
 0x62c750,33,,1,documented
@@ -9120,7 +9120,7 @@ address,size,name,callers,status
 0x778c90,393,,1,documented
 0x778e20,414,,1,documented
 0x778fc0,300,,4,documented
-0x7790f0,1544,,2,documented
+0x7790f0,1544,RepeatsO::GroupPaired,2,rewritten
 0x7797d0,276,NearTwinsC::MembersSentTo7797D0,1,rewritten
 0x7798f0,290,NearTwinsC::MembersSentTo7798F0,1,rewritten
 0x779a20,305,NearTwinsC::MembersSentHow,1,rewritten
@@ -9904,7 +9904,7 @@ address,size,name,callers,status
 0x7c8b10,4226,Person::StatusText,11,rewritten
 0x7c9c60,511,,5,documented
 0x7c9e60,236,,19,documented
-0x7c9f50,1782,,12,documented
+0x7c9f50,1782,RepeatsO::KnownAndSaid,12,rewritten
 0x7ca650,213,,1,documented
 0x7ca730,113,ObjectRef::SetMember,9,rewritten
 0x7ca7b0,400,,2,documented
@@ -14860,7 +14860,7 @@ address,size,name,callers,status
 0x9e49f0,804,SkyLayers::Destruct,1,rewritten
 0x9e4d50,258,,1,documented
 0x9e4e60,868,,1,documented
-0x9e51d0,3563,,7,documented
+0x9e51d0,3563,RepeatsO::SkyMade,7,rewritten
 0x9e5fc0,30,DeletingDestructor,2,rewritten
 0x9e5fe0,675,,1,documented
 0x9e6290,304,Table::Make,1,rewritten
@@ -15204,7 +15204,7 @@ address,size,name,callers,status
 0xa06ea0,25,Object::GetRef,1,rewritten
 0xa06ec0,246,,1,documented
 0xa06fc0,898,Window::FillFiles,1,rewritten
-0xa07350,2722,,1,documented
+0xa07350,2722,RepeatsO::BuildingNamed,1,rewritten
 0xa07e00,250,,0,documented
 0xa08010,892,BuildingFileDialog::Build,2,rewritten
 0xa083d0,30,DeletingDestructor,2,rewritten
@@ -15810,7 +15810,7 @@ address,size,name,callers,status
 0xa423d0,3518,PauseMenu::Build,1,rewritten
 0xa43190,30,DeletingDestructor,2,rewritten
 0xa431b0,205,ConfirmBox::Answered,1,rewritten
-0xa432a0,3742,,2,documented
+0xa432a0,3742,RepeatsO::ScenarioShown,2,rewritten
 0xa44140,1046,,2,documented
 0xa44570,1376,RepeatsK::AskedFirst,6,rewritten
 0xa44b00,328,,1,documented
@@ -15903,7 +15903,7 @@ address,size,name,callers,status
 0xa52740,884,RepeatsL::CampaignFolder,7,rewritten
 0xa52ac0,113,Handle::Named453340,3,rewritten
 0xa52b40,360,,5,documented
-0xa52cb0,1515,,2,documented
+0xa52cb0,1515,RepeatsO::CampaignDeleted,2,rewritten
 0xa532a0,256,,3,documented
 0xa533a0,476,,3,documented
 0xa53580,141,,4,documented
@@ -17277,7 +17277,7 @@ address,size,name,callers,status
 0xae4f40,153,ObjectArray::Resize,2,rewritten
 0xae4fe0,258,ObjectArray::SetCapacity,7,rewritten
 0xae50f0,769,,2,documented
-0xae5400,2193,,3,documented
+0xae5400,2193,RepeatsO::ThingNamed,3,rewritten
 0xae5ca0,144,InterfaceWalks::RowDestroyed,2,rewritten
 0xae5d40,366,,1,documented
 0xae5ec0,586,Class::Construct,2,rewritten

@@ -6,6 +6,7 @@
 #include "growing_text.h"
 #include "in_place_call.h"
 #include "interfaces.h"
+#include "known_things.h"
 
 namespace {
 
@@ -470,34 +471,6 @@ Block *__thiscall called(uint8_t *self, Block *to) {
 }
 
 // ---- something known told to those it is about ---------------------------------------------------------------------------------
-struct Reference { uint32_t table; uint8_t *handle; uint32_t links[2], owner; };
-struct Known {   // what is given in place: what it is, who it is about, who says so
-    void *what;
-    uint8_t *handle;   // (whose it is, or else the object itself)
-    void *about, *by;
-};
-void reference_shared(uint32_t *to, uint8_t *handle) {
-    to[0] = 0xf26ae0;
-    to[4] = (uint32_t)(uintptr_t)to;
-    field(handle, 8)++;
-    to[1] = (uint32_t)(uintptr_t)handle;
-    Node *const link = (Node *)(to + 2), *const head = field<Node *>(handle, 0x20);
-    link->next = head->next;
-    head->next->prev = link;
-    link->prev = head;
-    head->next = link;
-}
-int32_t known_to(void *list, Known known) {
-    return call_in_place(0x49c4a0, list, 0x2c, [](uint8_t *area, void *context) {
-        const Known &k = *(const Known *)context;
-        uint32_t *const words = (uint32_t *)area;
-        if (k.by) in_place::reference_to(words + 6, k.by);
-        else in_place::reference_null(words + 6);
-        if (k.handle) reference_shared(words + 1, k.handle);
-        else in_place::reference_to(words + 1, k.about);
-        words[0] = (uint32_t)(uintptr_t)k.what;
-    }, &known);
-}
 void __thiscall news_told(uint8_t *self, void *what, Reference about, Reference also) {
     g_repeats_n++;
     enum : uint32_t { SECRET = 0x38, ENDED = 0x40f730 };
@@ -507,42 +480,15 @@ void __thiscall news_told(uint8_t *self, void *what, Reference about, Reference 
         of(ENDED, &also);
         return;
     }
-    const auto told = [&] {
-        uint8_t *const family = part_of(&about.handle, 0x13cdf10);
-        const auto one = [family](int32_t i) { return tell<uint8_t *>(0xa89450, family, i); };
-        void *chosen = nullptr;
-        if (family) {
-            for (int32_t i = 0; !chosen; i++) {
-                if (i >= field<int32_t>(family, 0xd0)) return;
-                chosen = one(i);
-            }
-        }
-        if (known_to(self + 0x278, {what, chosen ? nullptr : about.handle, chosen, nullptr}) < 0) return;
-        if (has_object(&about.handle) || has_object(&also.handle)) {
-            const auto either = [&](uint32_t id) {
-                uint8_t *const its = part_of(&also.handle, id);
-                return its ? its : part_of(&about.handle, id);
-            };
-            const Known by_us = {what, about.handle, nullptr, self};
-            if (uint8_t *const animal = either(0x12f4c64)) known_to(animal + 0x108, by_us);
-            else if (uint8_t *const theirs = family ? family : part_of(&also.handle, 0x13cdf10))
-                for (int32_t i = 0; i < field<int32_t>(theirs, 0xd0); i++)
-                    if (uint8_t *const its = tell<uint8_t *>(0xa89450, theirs, i)) known_to(its + 0x108, {what, nullptr, its, self});
-            if (uint8_t *const place = either(0x13d0680)) known_to(place + 0x108, by_us);
-            if (uint8_t *const party = either(0x13ce968)) known_to(party + 0x200, by_us);
-        }
-        if (!chosen) {
-            tell(0x7a8da0, self, &about, kind);
-            return;
-        }
+    const FirstTold first = told_around(self, what, about, also);
+    if (first.place >= 0) {
         uint32_t reference[5];
-        in_place::reference_to(reference, chosen);
-        tell(0x7a8da0, self, (uint32_t *)reference, kind);
-        of(ENDED, reference);
-    };
-    told();
-    reference_gone((uint8_t *)&about);
-    reference_gone((uint8_t *)&also);
+        if (first.chosen) in_place::reference_to(reference, first.chosen);
+        tell(0x7a8da0, self, first.chosen ? (const void *)reference : (const void *)&about, kind);
+        if (first.chosen) of(ENDED, reference);
+    }
+    told_no_more(about);
+    told_no_more(also);
 }
 
 // ---- a camera's views moved on by one ------------------------------------------------------------------------------------------
