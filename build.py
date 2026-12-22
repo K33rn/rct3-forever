@@ -15,6 +15,7 @@ import io
 import os
 import subprocess
 import sys
+import time
 import urllib.request
 import zipfile
 
@@ -192,15 +193,21 @@ def test(game):
 def run_shards(cmd):
     """Runs the tester as several processes side by side, each checking its share of the rewrites (EQUIV_SHARD), and adds
     their results up. A process that does not get to its summary, or a rewrite no process checked, fails the test."""
-    n = 1 if os.environ.get('EQUIV_VERBOSE') or os.environ.get('EQUIV_SHARD') else JOBS
+    n = 1 if os.environ.get('EQUIV_VERBOSE') or os.environ.get('EQUIV_SHARD') else JOBS * 12   # (many small shares, JOBS at a time: a slow test holds up few others)
     if n == 1:
         return subprocess.call(cmd)
 
+    took = []
+
     def one(k):
-        return subprocess.run(cmd, env=dict(os.environ, EQUIV_SHARD=f'{k}/{n}'), capture_output=True, text=True,
-                              encoding='utf-8', errors='replace')
-    with concurrent.futures.ThreadPoolExecutor(n) as pool:
+        began = time.time()
+        r = subprocess.run(cmd, env=dict(os.environ, EQUIV_SHARD=f'{k}/{n}'), capture_output=True, text=True,
+                           encoding='utf-8', errors='replace')
+        took.append((time.time() - began, k))
+        return r
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as pool:
         runs = list(pool.map(one, range(n)))
+    print('slowest shares: ' + ', '.join(f'{k}/{n} {s:.0f} s' for s, k in sorted(took, reverse=True)[:4]))
     totals, names, failed = [0, 0, 0], set(), False
     for k, r in enumerate(runs):
         lines = r.stdout.splitlines()

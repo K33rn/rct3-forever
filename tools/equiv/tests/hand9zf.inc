@@ -32,7 +32,7 @@ static U __thiscall h9zf_show_has(void *self, U k) { dev_note(0x988800, h6_at(se
 static void *__thiscall h9zf_open(void *self) { dev_note(0xa1f810, h6_at(self)); return dev_next() % 3 ? arena<void>(0x7300) : nullptr; }
 static void *__thiscall h9zf_open_window(void *self) { dev_note(0xa1a7d0, h6_at(self)); return dev_next() % 3 ? arena<void>(0x7340) : nullptr; }
 static void __thiscall h9zf_owner_told(void *self, void *w) { dev_note(0xec, h6_at(self)), dev_note(0xec, h6_at(w)); }
-static void *g_h9zf_owner_calls[64];
+static void *g_h9zf_owner_calls[65];
 // the options' first page (0x608B40): a window with a second table, its call 4 told the tabs' choice
 static void __thiscall h9zf_page_told(void *self, U choice) { dev_note(0x4, h6_at(self)), dev_note(0x4, choice); }
 static void *g_h9zf_second_calls[8];

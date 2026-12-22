@@ -11,8 +11,11 @@
 #include "../../forever/src/rewrite/rewrite.h"
 #include <stdarg.h>
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
+#include <map>
+#include <string>
 #include <vector>
 #include <functional>
 
@@ -11802,6 +11805,7 @@ static std::vector<Test> tests() {
                         for (int i = 0; i < 0x800; i++) arena<uint32_t>(0x2000)[i] = r.next();
                         of_designer_table[0xe4 / 4] = (void *)of_told;
                         arena<uint32_t>(0x8000)[0] = (uint32_t)(uintptr_t)of_designer_table;
+                        arena<uint32_t>(0x2c)[0] = 0;   // (memory from the start: what the last test left there could give the designer itself)
                         uint32_t *folder = (uint32_t *)dev_take(0x10);
                         folder[0] = r.range(1, 2), folder[1] = r.range(0, 1) ? 5381 : r.next(), folder[3] = 0x7300;   // (5381: the empty text's hash)
                         arena<uint32_t>(0x8000)[0xec / 4] = (uint32_t)(uintptr_t)folder;
@@ -11966,6 +11970,7 @@ static const char *g_only = getenv("EQUIV_ONLY");   // only the rewrites whose n
 // EQUIV_SHARD=k/n: only every n-th name from the k-th (0..n-1), so that n testers side by side cover every rewrite once. A
 // rewrite of many copies is shared out by its copies: each tester checks every n-th one, the name counted by the one it falls to.
 static int g_shard = 0, g_shards = 1;
+static const bool g_times = getenv("EQUIV_TIMES");   // EQUIV_TIMES=1: how long each rewrite took to check
 static bool only_matches(const char *name) {
     for (const char *p = g_only;;) {
         const char *end = strchr(p, '|');
@@ -12003,34 +12008,45 @@ int main(int argc, char **argv) {
         AddVectoredExceptionHandler(1, fault_seen);
     auto all = tests();
     // one line per rewrite; a rewrite of many copies is checked on each copy
-    std::vector<const char *> done;
+    // (looked up in tables made once: there are tens of thousands of copies)
+    std::map<std::string, std::vector<const rewrite::Entry *>> by_name;   // each name's copies, in the list's order
+    for (const rewrite::Entry *e = rewrite::list(); e; e = e->next) by_name[e->name].push_back(e);
+    std::map<std::string, const Test *> test_of;   // the last test at any of a name's addresses
+    {
+        std::multimap<uintptr_t, const std::string *> names_at;
+        for (auto &n : by_name) for (auto c : n.second) names_at.insert({c->at, &n.first});
+        for (auto &x : all) {
+            auto at = names_at.equal_range(x.at);
+            for (auto n = at.first; n != at.second; ++n) test_of[*n->second] = &x;
+        }
+    }
     for (const rewrite::Entry *e = rewrite::list(); e; e = e->next) {
-        bool seen = false;
-        for (auto n : done) if (!strcmp(n, e->name)) seen = true;
-        if (seen) continue;
-        done.push_back(e->name);
+        const auto &every = by_name[e->name];
+        if (every[0] != e) continue;
         if (g_only && !only_matches(e->name)) continue;
-        const bool ours = names++ % g_shards == g_shard;
-        const Test *t = nullptr;
-        for (auto &x : all)
-            for (const rewrite::Entry *c = rewrite::list(); c; c = c->next)
-                if (c->at == x.at && !strcmp(c->name, e->name)) t = &x;
-        int copies = 0;
-        for (const rewrite::Entry *c = e; c; c = c->next) if (!strcmp(c->name, e->name)) copies++;
-        const bool shared_out = g_shards > 1 && copies >= 3 * g_shards;
+        const int number = names++;
+        const bool ours = number % g_shards == g_shard;
+        const auto found = test_of.find(e->name);
+        const Test *t = found == test_of.end() ? nullptr : found->second;
+        const int copies = (int)every.size();
+        const bool shared_out = g_shards > 1 && copies >= 8;   // (its copies over the shares, from its own share on)
         if (!ours && !(shared_out && t)) continue;
         if (!t) { printf("  %-34s 0x%06x  NO TEST\n", e->name, (unsigned)e->at); untested++; continue; }
         int n = t->iterations ? t->iterations : iterations;
         bool same = true;
-        int copy = 0, checked = 0;
-        for (const rewrite::Entry *c = e; c && same; c = c->next)
-            if (!strcmp(c->name, e->name) && (!shared_out || copy++ % g_shards == g_shard)) checked++, same = check(c, *t, n, 0x9e3779b97f4a7c15ull ^ c->at);
+        int copy = number, checked = 0;
+        const clock_t began = clock();
+        for (const rewrite::Entry *c : every)
+            if (same && (!shared_out || copy++ % g_shards == g_shard)) checked++, same = check(c, *t, n, 0x9e3779b97f4a7c15ull ^ c->at);
         if (same && copies == 1)
             printf("  %-34s 0x%06x  same in %d cases x 3 FPU precisions\n", e->name, (unsigned)e->at, n);
+        else if (same && shared_out && !checked)
+            ;   // (more shares than copies)
         else if (same && shared_out)
             printf("  %-34s %3d of its %d copies  each the same in %d cases x 3 FPU precisions\n", e->name, checked, copies, n);
         else if (same)
             printf("  %-34s %3d copies  each the same in %d cases x 3 FPU precisions\n", e->name, copies, n);
+        if (g_times) printf("  took %.2f s %s\n", (double)(clock() - began) / CLOCKS_PER_SEC, e->name), fflush(stdout);
         if (!same) bad++;   // (whoever finds it)
         else if (ours) ok++;
     }
