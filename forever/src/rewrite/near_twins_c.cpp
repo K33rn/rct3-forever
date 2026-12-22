@@ -3,6 +3,7 @@
 #include "exact_math.h"
 #include "game_text.h"
 #include "in_place_call.h"
+#include "card_buffers.h"
 #include "interfaces.h"
 #include <initializer_list>
 
@@ -131,37 +132,28 @@ template <uint32_t FILE, uint32_t USERS, uint32_t SOURCE, uint32_t PATH> uint32_
 // ---- a mesh copied into the card's memory and shown -----------------------------------------------------------------------
 struct CardVertex { float x, y; uint32_t words[7]; };
 struct Mesh { uint32_t words[6]; int32_t vertices, indices; const uint8_t *vertex; const uint16_t *index; };
-void dropped(void *buffer) {
-    if (!--field<uint16_t>(buffer, 4)) ask(buffer, 0, 1u);
-}
 // (one kind has 8 bytes more in each vertex, before the last three words, and the other two in each index, after it)
 template <uint32_t EXTRA, uint32_t INDEX_STEP> void __thiscall mesh_shown(const Mesh *mesh) {
     g_near_twins_c++;
-    void *const vertices = ((void *(__fastcall *)(uint32_t, uint32_t, uint32_t))0xbec340)(mesh->vertices, 0x1205, 3);
-    CardVertex *const to = ask<CardVertex *>(vertices, 8, 0u, mesh->vertices, 0u);
+    void *const vertices = card_vertices(mesh->vertices);
+    CardVertex *const to = card_opened<CardVertex>(vertices, mesh->vertices);
     if (to) {
         for (int32_t i = 0; i < mesh->vertices; i++) {
             const uint32_t *const from = (const uint32_t *)(mesh->vertex + i * (sizeof(CardVertex) + EXTRA));
             to[i].x = kept((Exact) * (const float *)&from[0]), to[i].y = kept((Exact) * (const float *)&from[1]);
             for (uint32_t k = 0; k < 7; k++) to[i].words[k] = from[2 + k + (k < 4 ? 0 : EXTRA / 4)];
         }
-        ask(vertices, 0xc);
+        card_closed(vertices);
     }
-    void *const indices = ((void *(__fastcall *)(uint32_t, uint32_t))0xbffb60)(mesh->indices, 3);
-    uint16_t *const numbers = ask<uint16_t *>(indices, 8, 0u, mesh->indices, 0u);
+    void *const indices = card_numbers(mesh->indices);
+    uint16_t *const numbers = card_opened<uint16_t>(indices, mesh->indices);
     if (numbers) {
         for (int32_t i = 0; i < mesh->indices; i++) numbers[i] = mesh->index[i * INDEX_STEP];
-        ask(indices, 0xc);
+        card_closed(indices);
     }
-    if (to && numbers) {
-        void *const shown = ((void *(__fastcall *)(uint32_t, void *, void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))0xbe8fe0)(
-            3, vertices, indices, mesh->indices, 0, 0, 0, 0, 0, 0);
-        ask(*(void **)0x13d0db8, 0x44, shown);
-        tell(0xcd63a0, (void *)0x1400318, shown, 1u);
-        if (!--field<uint16_t>(shown, 4)) ask(shown, 4);
-    }
-    dropped(vertices);
-    dropped(indices);
+    if (to && numbers) card_shown(vertices, indices, mesh->indices, 0x1400318);
+    card_dropped(vertices);
+    card_dropped(indices);
 }
 
 // ---- a picture placed from its left or its right end ----------------------------------------------------------------------

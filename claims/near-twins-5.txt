@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-22
-renewed: 2026-12-22
-covers: 0x9749c0 0x979880 0x8595a0 0x858e50 0xce0670 0xce0d10 0xc17890 0xc17bb0 0xc17580 0x587d00 0x597760 forever/src/rewrite/interfaces.h forever/src/rewrite/card_buffers.h forever/src/rewrite/near_twins_c.cpp forever/src/rewrite/near_twins_e.cpp forever/src/rewrite/near_twins_f.cpp tools/equiv/tests/near_twins_c.inc tools/equiv/tests/near_twins_f.inc
-note: 

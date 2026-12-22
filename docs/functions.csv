@@ -4105,7 +4105,7 @@ address,size,name,callers,status
 0x586fa0,917,Class::Construct,2,rewritten
 0x587380,95,Factory::CreateWith,1,rewritten
 0x5874c0,2101,,1,documented
-0x587d00,983,,1,documented
+0x587d00,983,NearTwinsF::AboutGuest587D00,1,rewritten
 0x5880e0,377,,1,documented
 0x588260,1619,,2,documented
 0x588990,105,Factory::Create,1,rewritten
@@ -4294,7 +4294,7 @@ address,size,name,callers,status
 0x5964f0,2323,,1,documented
 0x596e10,541,,2,documented
 0x597030,1822,,3,documented
-0x597760,975,,1,documented
+0x597760,975,NearTwinsF::AboutGuest597760,1,rewritten
 0x597b30,210,,0,documented
 0x597c10,16,Object::CallThenTail,1,rewritten
 0x597c30,79,,1,documented
@@ -11583,8 +11583,8 @@ address,size,name,callers,status
 0x8588d0,153,,1,documented
 0x858970,567,,1,documented
 0x858bb0,663,,1,documented
-0x858e50,1857,,1,documented
-0x8595a0,1966,,1,documented
+0x858e50,1857,NearTwinsF::WaitingShown858E50,1,rewritten
+0x8595a0,1966,NearTwinsF::WaitingShown8595A0,1,rewritten
 0x859d60,759,,1,documented
 0x85a060,766,,1,documented
 0x85a410,110,Destructor::Steps,1,rewritten
@@ -13667,7 +13667,7 @@ address,size,name,callers,status
 0x974140,368,,1,documented
 0x9742b0,1616,,2,documented
 0x974900,192,Items::DrawAll974900,2,rewritten
-0x9749c0,891,,2,documented
+0x9749c0,891,NearTwinsF::PiecesShown9749C0,2,rewritten
 0x974d60,30,DeletingDestructor,2,rewritten
 0x974d80,211,NearTwinsD::PartB,0,rewritten
 0x974e60,815,,1,documented
@@ -13719,7 +13719,7 @@ address,size,name,callers,status
 0x979220,1266,,1,documented
 0x979730,79,Destructor::Tables,1,rewritten
 0x9797c0,192,Items::DrawAll974900,2,rewritten
-0x979880,881,,2,documented
+0x979880,881,NearTwinsF::PiecesShown979880,2,rewritten
 0x979c10,30,DeletingDestructor,2,rewritten
 0x979c30,195,,0,documented
 0x979d00,758,,1,documented
@@ -20902,9 +20902,9 @@ address,size,name,callers,status
 0xc16e90,186,,2,documented
 0xc16f60,259,,11,documented
 0xc17070,1285,,9,documented
-0xc17580,778,,3,documented
-0xc17890,795,,4,documented
-0xc17bb0,780,,4,documented
+0xc17580,778,NearTwinsF::FileDoneC17580,3,rewritten
+0xc17890,795,NearTwinsF::FileDoneC17890,4,rewritten
+0xc17bb0,780,NearTwinsF::FileDoneC17BB0,4,rewritten
 0xc17ec0,764,,2,documented
 0xc181c0,559,,0,documented
 0xc183f0,155,,1,documented
@@ -22939,8 +22939,8 @@ address,size,name,callers,status
 0xcdf840,1667,,0,documented
 0xcdfed0,1641,Mesh::SortThreeWays,2,rewritten
 0xce0540,301,,0,documented
-0xce0670,1684,,0,documented
-0xce0d10,1652,,0,documented
+0xce0670,1684,NearTwinsF::TrianglesInOrderCE0670,0,rewritten
+0xce0d10,1652,NearTwinsF::TrianglesInOrderCE0D10,0,rewritten
 0xce1390,650,ShapeShaders::Load,7,rewritten
 0xce1640,34,,1,documented
 0xce1670,64,Camera::SharedCE1670,1,rewritten

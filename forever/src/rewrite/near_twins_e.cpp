@@ -258,18 +258,7 @@ template <const Line &LINE> uint8_t *__thiscall place_changed(uint8_t *self) {
 void look_kept(uint8_t *slot, uint32_t size, uint32_t make, uint32_t table, uint32_t assign) {
     void *const room = memory(size);
     void *const made = room ? tell<void *>(make, room, 0u, 0u, 0u) : nullptr;
-    struct { uint32_t table; void *handle; Node *next, *prev; void *owner, *object; uint8_t is_kept; } reference;
-    reference.table = 0xf26ae0, reference.owner = &reference;
-    reference.handle = tell<void *>(0x805700, made);
-    Node *const head = field<Node *>(reference.handle, 0x20);
-    Node *const link = (Node *)&reference.next;
-    link->next = head->next;
-    head->next->prev = link;
-    link->prev = head;
-    head->next = link;
-    reference.table = table, reference.object = made, reference.is_kept = 1;
-    tell(assign, slot, &reference);
-    tell(0x40f730, &reference);
+    kept_anew(slot, table, made, assign);
 }
 struct Look { uint32_t slot; float value; uint32_t colour; };   // (a colour when it has one)
 template <uint32_t WIDTH> void looks_given(uint8_t *self, const Look (&looks)[4]) {
