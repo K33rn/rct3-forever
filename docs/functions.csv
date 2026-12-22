@@ -426,7 +426,7 @@ address,size,name,callers,status
 0x41d030,30,DeletingDestructor,2,rewritten
 0x41d050,18,Destructor::TablesThenBase,1,rewritten
 0x41d080,1073,,1,documented
-0x41d4c0,551,,1,documented
+0x41d4c0,551,ListEntryView::Build,1,rewritten
 0x41d700,30,DeletingDestructor,2,rewritten
 0x41d720,18,Destructor::TablesThenBase,1,rewritten
 0x41d750,451,,1,documented
@@ -617,7 +617,7 @@ address,size,name,callers,status
 0x42df90,85,Single::Get42DF90,18,rewritten
 0x42e000,39,,1,documented
 0x42e030,44,ObjectRef::Construct,198,rewritten
-0x42e060,555,,1,documented
+0x42e060,555,EmptyReferenceButton::Build,1,rewritten
 0x42e2b0,213,,2,documented
 0x42e390,30,DeletingDestructor,2,rewritten
 0x42e3b0,79,Destructor::MemberThenBase,1,rewritten
@@ -1777,7 +1777,7 @@ address,size,name,callers,status
 0x48fc00,212,ReferenceField::Load,1,rewritten
 0x48fce0,61,Reference::Reference,1,rewritten
 0x48fd20,105,Factory::Create,1,rewritten
-0x48fd90,606,,1,documented
+0x48fd90,606,LabelledWindow::Build,1,rewritten
 0x490000,67,Window::RectFromSize,1,rewritten
 0x490050,30,DeletingDestructor,2,rewritten
 0x490070,97,Destructor::DeleteMember,1,rewritten
@@ -6595,7 +6595,7 @@ address,size,name,callers,status
 0x687ab0,680,,1,documented
 0x687d60,139,,1,documented
 0x687df0,316,,4,documented
-0x687f30,511,,1,documented
+0x687f30,511,PlainEditBox::Build,1,rewritten
 0x688160,30,DeletingDestructor,2,rewritten
 0x688180,38,Destructor::TablesThenBase,1,rewritten
 0x6881d0,30,DeletingDestructor,2,rewritten
@@ -6609,7 +6609,7 @@ address,size,name,callers,status
 0x688e50,5433,FileDialog::Build,3,rewritten
 0x68a3d0,609,,18,documented
 0x68a640,2897,,13,documented
-0x68b1a0,591,,1,documented
+0x68b1a0,591,ChoiceRow::Build,1,rewritten
 0x68b400,85,,1,documented
 0x68b470,241,,1,documented
 0x68b570,270,,1,documented
@@ -6803,7 +6803,7 @@ address,size,name,callers,status
 0x6a0730,16,Object::CallThenTail,1,rewritten
 0x6a0740,32,COND_VCALL_H,3,rewritten
 0x6a0760,72,QueryInterface::OrReport,1,rewritten
-0x6a07e0,783,,11,documented
+0x6a07e0,783,LookedEntry::Build,11,rewritten
 0x6a0b20,65,ListWindow::SetCount,85,rewritten
 0x6a0b70,30,DeletingDestructor,2,rewritten
 0x6a0bb0,125,,2,documented
@@ -7017,7 +7017,7 @@ address,size,name,callers,status
 0x6af6c0,56,Record::Fields,55,rewritten
 0x6af710,67,Window::Init6AF710,116,rewritten
 0x6af760,113,,284,documented
-0x6af7e0,764,,277,documented
+0x6af7e0,764,NamedWindow::Build,277,rewritten
 0x6afaf0,299,,1330,documented
 0x6afc20,277,,261,documented
 0x6afd40,24,Window::SetRectAndRefresh,55,rewritten
@@ -7908,7 +7908,7 @@ address,size,name,callers,status
 0x6ff2a0,124,Destructor::Steps,1,rewritten
 0x6ff360,529,Window::Titled,0,rewritten
 0x6ff580,161,GameText::Copy,1,rewritten
-0x6ff630,557,,1,documented
+0x6ff630,557,TextKeepingLabel::Build,1,rewritten
 0x6ff860,30,DeletingDestructor,2,rewritten
 0x6ff880,836,RideNameDialog::Build,1,rewritten
 0x6ffbf0,18,Destructor::TablesThenBase,1,rewritten
@@ -9334,7 +9334,7 @@ address,size,name,callers,status
 0x78f9d0,30,DeletingDestructor,3,rewritten
 0x78f9f0,1196,MechanicPages::Build,1,rewritten
 0x78fea0,30,DeletingDestructor,3,rewritten
-0x78fec0,566,,1,documented
+0x78fec0,566,BlankDetailsWindow::Build,1,rewritten
 0x790100,3279,EmployeeDialog::Build,1,rewritten
 0x791420,165,,5,documented
 0x791520,30,DeletingDestructor,2,rewritten
@@ -9622,7 +9622,7 @@ address,size,name,callers,status
 0x7b0ad0,30,DeletingDestructor,1,rewritten
 0x7b0af0,3140,,2,documented
 0x7b1750,432,,2,documented
-0x7b1930,589,,1,documented
+0x7b1930,589,EmptyReferencePanel::Build,1,rewritten
 0x7b1ba0,1988,,4,documented
 0x7b2380,19,,1,documented
 0x7b23a0,39,,1,documented
@@ -14155,7 +14155,7 @@ address,size,name,callers,status
 0x99cc30,563,Window::Titled,1,rewritten
 0x99ceb0,30,DeletingDestructor,2,rewritten
 0x99ced0,98,Destructor::TablesAndMember,1,rewritten
-0x99cf40,603,,1,documented
+0x99cf40,603,TimeChart::Build,1,rewritten
 0x99d1d0,304,,1,documented
 0x99d300,79,Graph::PointFor,4,rewritten
 0x99d350,30,DeletingDestructor,2,rewritten
@@ -15710,7 +15710,7 @@ address,size,name,callers,status
 0xa35d20,381,Destructor::Steps,1,rewritten
 0xa35ee0,159,Text::Refresh64A320,1,rewritten
 0xa35f80,753,,2,documented
-0xa36280,530,,0,documented
+0xa36280,530,SixPairsPanel::Build,0,rewritten
 0xa364a0,811,,2,documented
 0xa367e0,837,,1,documented
 0xa36b40,135,,2,documented
@@ -15857,7 +15857,7 @@ address,size,name,callers,status
 0xa48c20,118,,1,documented
 0xa48ca0,1367,,1,documented
 0xa49200,50,,2,documented
-0xa49240,610,,1,documented
+0xa49240,610,HeldTextDialog::Build,1,rewritten
 0xa494f0,179,Destructor::Steps,7,rewritten
 0xa495e0,1154,,1,documented
 0xa49ab0,3213,FrontScreen::HoverText,1,rewritten
@@ -18233,7 +18233,7 @@ address,size,name,callers,status
 0xb4d410,30,DeletingDestructor,2,rewritten
 0xb4d430,30,DeletingDestructor,2,rewritten
 0xb4d450,30,DeletingDestructor,2,rewritten
-0xb4d470,577,,1,documented
+0xb4d470,577,RideDetailsWindow::Build,1,rewritten
 0xb4d6c0,398,,1,documented
 0xb4d870,6815,AnimalInfo::Build,1,rewritten
 0xb4f310,589,Window::Titled,1,rewritten
