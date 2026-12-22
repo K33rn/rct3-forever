@@ -4,6 +4,7 @@
 #include "growing_text.h"
 #include "known_things.h"
 #include "repeats.h"
+#include "track_folders.h"
 
 namespace {
 
@@ -200,45 +201,13 @@ void __fastcall scenario_shown(uint8_t *self) {
 }
 
 // ---- folders of track looked through -------------------------------------------------------------------------------------------
-bool same_as(const Block &name, const char *other) {   // (both in bytes)
-    const Text its(made_by(0xbcfb10, other));
-    return !tell(0xbcf040, (void *)&name, &its.block);
-}
 void __thiscall tracks_looked_for(uint8_t *self, Block *folder, uint8_t styles) {
     g_repeats_o++;
-    const auto is = [](const Block &a, const Block &b) {
-        const uint8_t compared_by = 0;
-        return !tell(0xcd5640, (void *)&compared_by, &a, &b);
-    };
-    // (its path from the game's own folder on)
-    const auto kept_from = [self](const Block &path, uint32_t start, const Block &own) {
-        Block &kept = field<Block>(self, 0x18);
-        {
-            Text rest;
-            text_shared(kept, *part_of_text(path, &rest.block, start + own->length, -1));
-        }
-        {
-            const Bytes name(kept);
-            of(0xbdae70, self, &name.block);
-        }
-        let_go(kept);
-        kept = wide_text("");
-    };
-    const auto own_folder = [] {
-        const char *const its = singleton<const char *>(0xc03a80);
-        return its ? wide_text(its) : no_wide_text();
-    };
     Files files(*folder, "*.*");
     if (!styles && of<uint8_t>(0xc21100, "*\\Tracks\\*\\track*", letters_of(*folder))) return;
     for (; files.more(); files.next()) {
         if (files.is_folder()) {
-            const bool wanted = [&] {
-                const FileName one(files);
-                if (same_as(one.block, ".")) return false;
-                const FileName again(files);
-                return !same_as(again.block, "..");
-            }();
-            if (!wanted) continue;
+            if (!is_folder_inside(files)) continue;
             const FileName its_name(files);
             Text start, whole;
             tracks_looked_for(self, joined_bytes(*joined(*folder, &start.block, "\\"), &whole.block, its_name.block), styles);
@@ -249,36 +218,23 @@ void __thiscall tracks_looked_for(uint8_t *self, Block *folder, uint8_t styles) 
             const FileName in_bytes(files);
             tell(0xbcfef0, &its_name.block, &in_bytes.block);
         }
-        if (styles) {
-            Text wanted;
-            {
-                const Text style(wide_text("Style"));
-                joined(style.block, &wanted.block, ".common.ovl");
-            }
-            if (!is(its_name.block, wanted.block)) continue;
-            Text path;
-            {
-                Text start;
-                joined(*joined(*folder, &start.block, "\\"), &path.block, "Style");
-            }
-            const Text own(own_folder());
-            kept_from(path.block, tell(0xbcee60, &path.block, &own.block, 0u), own.block);
+        if (!styles) {
+            unique_track_kept(self, *folder, its_name.block);
             continue;
         }
-        const Text ending(wide_text(".unique.ovl"));
-        const uint32_t length = its_name.block->length, its_end = ending.block->length;
-        if (length < its_end + 1) continue;
-        Text end;
-        part_of_text(its_name.block, &end.block, length - its_end, its_end);
-        if (!is(end.block, ending.block)) continue;
-        Text stem, path;
-        part_of_text(its_name.block, &stem.block, 0, its_name.block->length - ending.block->length);
+        Text wanted;
+        {
+            const Text style(wide_text("Style"));
+            joined(style.block, &wanted.block, ".common.ovl");
+        }
+        if (!same_but_for_case(its_name.block, wanted.block)) continue;
+        Text path;
         {
             Text start;
-            joined(*joined(*folder, &start.block, "\\"), &path.block, stem.block);
+            joined(*joined(*folder, &start.block, "\\"), &path.block, "Style");
         }
-        Text own(own_folder());
-        kept_from(path.block, tell(0xbd0960, &path.block, letters_of(own.block), 0u), own.block);
+        const Text own(own_folder());
+        kept_from(self, path.block, tell(0xbcee60, &path.block, &own.block, 0u), own.block);
     }
 }
 

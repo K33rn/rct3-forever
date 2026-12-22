@@ -2935,7 +2935,7 @@ address,size,name,callers,status
 0x4f1c50,408,,6,documented
 0x4f1df0,92,,2,documented
 0x4f1e60,2104,RepeatsE::OptionsOffered,1,rewritten
-0x4f26a0,1541,,1,documented
+0x4f26a0,1541,RepeatsP::IsPassedThrough,1,rewritten
 0x4f2cb0,1147,,0,documented
 0x4f3150,1009,,1,documented
 0x4f3980,332,,1,documented
@@ -4025,7 +4025,7 @@ address,size,name,callers,status
 0x57ba90,117,Text::Create,1,rewritten
 0x57bb10,213,,1,documented
 0x57bbf0,80,,1,documented
-0x57bc40,1539,,2,documented
+0x57bc40,1539,RepeatsP::CarEffectsListed,2,rewritten
 0x57c7a0,563,RepeatsK::RidePageGone,1,rewritten
 0x57ca10,1040,,3,documented
 0x57ce30,807,,2,documented
@@ -5119,7 +5119,7 @@ address,size,name,callers,status
 0x5e6910,214,,2,documented
 0x5e69f0,78,,0,documented
 0x5e6a40,488,,2,documented
-0x5e6c30,1539,,2,documented
+0x5e6c30,1539,RepeatsP::PiecePut,2,rewritten
 0x5e7240,721,,1,documented
 0x5e7520,642,RepeatsL::TrackTold,1,rewritten
 0x5e77c0,1930,,4,documented
@@ -6767,7 +6767,7 @@ address,size,name,callers,status
 0x69d5a0,1034,,1,documented
 0x69d9b0,30,DeletingDestructor,1,rewritten
 0x69d9d0,547,,1,documented
-0x69dc10,2386,,1,documented
+0x69dc10,2386,RepeatsP::TypingTold,1,rewritten
 0x69e5a0,720,,1,documented
 0x69e8a0,133,Holder::Dtor669E60,1,rewritten
 0x69e940,13,,3,documented
@@ -8623,7 +8623,7 @@ address,size,name,callers,status
 0x7425e0,186,,1,documented
 0x7426a0,110,ObjectRef::SetMemberNear,1,rewritten
 0x742710,103,Reference::ResetAt742710,1,rewritten
-0x742780,1594,,2,documented
+0x742780,1594,RepeatsP::NameForAFile,2,rewritten
 0x742dc0,135,,4,documented
 0x742e50,1706,RepeatsA::MemberNoted,1,rewritten
 0x743500,1378,RepeatsN::MemberRead,1,rewritten
@@ -9995,7 +9995,7 @@ address,size,name,callers,status
 0x7dc680,265,,1,documented
 0x7dc790,153,ObjectArray::Resize,10,rewritten
 0x7dc830,258,ObjectArray::SetCapacity,3,rewritten
-0x7dc940,2259,,7,documented
+0x7dc940,2259,RepeatsP::VisitorGone,7,rewritten
 0x7dd270,4284,,1,documented
 0x7de330,413,,11,documented
 0x7de4d0,1264,,1,documented
@@ -14244,7 +14244,7 @@ address,size,name,callers,status
 0x9a7020,61,Reference::Reference,0,rewritten
 0x9a7060,30,DeletingDestructor,2,rewritten
 0x9a7080,127,Destructor::Steps,1,rewritten
-0x9a7100,1818,,1,documented
+0x9a7100,1818,RepeatsP::DisplayNamed,1,rewritten
 0x9a7820,30,DeletingDestructor,2,rewritten
 0x9a7840,722,,1,documented
 0x9a7d90,321,,4,documented
@@ -15750,7 +15750,7 @@ address,size,name,callers,status
 0xa3c970,30,DeletingDestructor,3,rewritten
 0xa3c990,117,Dtor::FourTables41B1A0,1,rewritten
 0xa3ca30,30,DeletingDestructor,2,rewritten
-0xa3cb60,2169,,1,documented
+0xa3cb60,2169,RepeatsP::TrackPutIn,1,rewritten
 0xa3d420,26,OwnedPointer::Reset,1,rewritten
 0xa3d440,120,Array<1>::SetCapacity,2,rewritten
 0xa3d4c0,353,,1,documented
@@ -17291,7 +17291,7 @@ address,size,name,callers,status
 0xae6cc0,97,Destructor::DeleteMember,1,rewritten
 0xae6d40,179,,1,documented
 0xae6e00,54,,1,documented
-0xae6e40,2066,,1,documented
+0xae6e40,2066,RepeatsP::WritingChooserMade,1,rewritten
 0xae7690,246,Destructor::Steps,1,rewritten
 0xae77c0,230,StructArrayLoad,1,rewritten
 0xae78b0,102,Factory::Create,1,rewritten
@@ -18084,7 +18084,7 @@ address,size,name,callers,status
 0xb3b230,531,,1,documented
 0xb3b450,41,,1,documented
 0xb3b480,628,,1,documented
-0xb3b700,2248,,1,documented
+0xb3b700,2248,RepeatsP::AnimalNamed,1,rewritten
 0xb3c110,78,,1,documented
 0xb3c160,696,RepeatsL::AnimalCalled,1,rewritten
 0xb3c420,1366,,1,documented
@@ -18978,7 +18978,7 @@ address,size,name,callers,status
 0xb93590,8,,1,documented
 0xb935a0,88,Queue::Drain4A4950,2,rewritten
 0xb93690,61,,1,documented
-0xb936d0,1963,,2,documented
+0xb936d0,1963,RepeatsP::UniqueTracksLookedFor,2,rewritten
 0xb93ec0,105,Factory::Create,1,rewritten
 0xb93f50,192,,1,documented
 0xb94010,102,,1,documented
@@ -19273,7 +19273,7 @@ address,size,name,callers,status
 0xbadcc0,233,,1,documented
 0xbaddd0,133,Text::NumberedName,3,rewritten
 0xbade60,133,Text::NumberedName,3,rewritten
-0xbadef0,2117,,2,documented
+0xbadef0,2117,RepeatsP::PicturesCounted,2,rewritten
 0xbae740,408,RepeatsB::UseLeft,3,rewritten
 0xbae8e0,235,,8,documented
 0xbae9d0,347,,1,documented
@@ -20007,7 +20007,7 @@ address,size,name,callers,status
 0xbdadc0,174,,131,documented
 0xbdae70,1817,,5,documented
 0xbdb590,138,,17,documented
-0xbdb620,1903,,5,documented
+0xbdb620,1903,RepeatsP::LineChanged,5,rewritten
 0xbdbd90,115,,72,documented
 0xbdbe10,43,Twin::CopyBDBE10,2,rewritten
 0xbdbe60,8,,305,documented

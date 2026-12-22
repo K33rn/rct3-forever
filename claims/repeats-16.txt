@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-22
-renewed: 2026-12-22
-covers: 0xbadef0 0x742780 0x5e6c30 0xb936d0 0xbdb620 0xb3b700 0xae6e40 0xa3cb60 0x69dc10 0x7dc940 0x4f26a0 0x57bc40 0x9a7100 forever/src/rewrite/repeats_p.cpp forever/src/rewrite/repeats_o.cpp forever/src/rewrite/track_folders.h tools/equiv/tests/repeats_p.inc
-note: 
