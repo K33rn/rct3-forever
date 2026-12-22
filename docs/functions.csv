@@ -2818,11 +2818,11 @@ address,size,name,callers,status
 0x4e6550,30,DeletingDestructor,0,rewritten
 0x4e6570,140,,1,documented
 0x4e6600,22,,4,documented
-0x4e6670,1584,,1,documented
-0x4e6ca0,1760,,1,documented
+0x4e6670,1584,NearTwinsG::MovedToStart4E6670,1,rewritten
+0x4e6ca0,1760,NearTwinsG::MovedToStart4E6CA0,1,rewritten
 0x4e7380,507,,1,documented
 0x4e7590,2154,,3,documented
-0x4e7e00,1713,,1,documented
+0x4e7e00,1713,NearTwinsG::MovedToEnd,1,rewritten
 0x4e84c0,624,AttractionPerson::FartherPoint,6,rewritten
 0x4e8730,2348,,1,documented
 0x4e9060,3560,,4,documented
@@ -4104,7 +4104,7 @@ address,size,name,callers,status
 0x586b40,1028,,2,documented
 0x586fa0,917,Class::Construct,2,rewritten
 0x587380,95,Factory::CreateWith,1,rewritten
-0x5874c0,2101,,1,documented
+0x5874c0,2101,NearTwinsG::OneGuestFilled,1,rewritten
 0x587d00,983,NearTwinsF::AboutGuest587D00,1,rewritten
 0x5880e0,377,,1,documented
 0x588260,1619,,2,documented
@@ -4154,8 +4154,8 @@ address,size,name,callers,status
 0x58bda0,179,,1,documented
 0x58be60,354,,1,documented
 0x58bfd0,363,,1,documented
-0x58c140,473,,1,documented
-0x58c320,480,,1,documented
+0x58c140,473,NearTwinsG::WayOut58C140,1,rewritten
+0x58c320,480,NearTwinsG::WayOut58C320,1,rewritten
 0x58c500,140,,1,documented
 0x58c590,30,DeletingDestructor,1,rewritten
 0x58c5b0,7,SetTable,1,rewritten
@@ -4291,7 +4291,7 @@ address,size,name,callers,status
 0x595f70,114,,1,documented
 0x595ff0,1100,,4,documented
 0x596450,148,,2,documented
-0x5964f0,2323,,1,documented
+0x5964f0,2323,NearTwinsG::TwoGuestsFilled,1,rewritten
 0x596e10,541,,2,documented
 0x597030,1822,,3,documented
 0x597760,975,NearTwinsF::AboutGuest597760,1,rewritten
@@ -5182,7 +5182,7 @@ address,size,name,callers,status
 0x5ede30,224,,5,documented
 0x5edf70,105,Factory::Create,1,rewritten
 0x5edfe0,30,DeletingDestructor,3,rewritten
-0x5ee150,2128,,1,documented
+0x5ee150,2128,NearTwinsG::MovedRound,1,rewritten
 0x5ee9a0,566,,1,documented
 0x5eebe0,202,,1,documented
 0x5eecb0,129,,3,documented
@@ -8028,7 +8028,7 @@ address,size,name,callers,status
 0x70bad0,1992,Window::Layout70BAD0,2,rewritten
 0x70c2a0,144,Text::Set57AC20,1,rewritten
 0x70c330,7779,Window::Titled,2,rewritten
-0x70e1e0,735,,1,documented
+0x70e1e0,735,NearTwinsG::PageEnded,1,rewritten
 0x70e4c0,239,,1,documented
 0x70e5b0,281,,1,documented
 0x70e6d0,196,,1,documented
@@ -8843,7 +8843,7 @@ address,size,name,callers,status
 0x7578e0,438,NamedTextRef::NamedTextRef,2,rewritten
 0x757aa0,99,Text::SetBuilt757AA0,1,rewritten
 0x757b10,39,Global::Delete,1,rewritten
-0x757b40,459,,1,documented
+0x757b40,459,NearTwinsH::ListRead757B40,1,rewritten
 0x757d10,96,Factory::Global,1,rewritten
 0x757de0,40,Text::Widen,0,rewritten
 0x757eb0,140,Blink::Due,0,rewritten
@@ -10284,7 +10284,7 @@ address,size,name,callers,status
 0x7fa730,25,Items::ValueAt7578C0,14,rewritten
 0x7fa750,99,Text::SetBuilt757AA0,1,rewritten
 0x7fa7c0,39,Global::Delete,1,rewritten
-0x7fa7f0,457,,1,documented
+0x7fa7f0,457,NearTwinsH::ListRead7FA7F0,1,rewritten
 0x7fa9c0,96,Factory::Global,1,rewritten
 0x7faa20,86,,7,documented
 0x7faa80,140,,2,documented
@@ -14170,7 +14170,7 @@ address,size,name,callers,status
 0x99e810,200,,2,documented
 0x99e8e0,1100,,1,documented
 0x99efe0,1003,,1,documented
-0x99f3e0,653,,1,documented
+0x99f3e0,653,NearTwinsG::ListPageEnded,1,rewritten
 0x99f6b0,469,,3,documented
 0x99f890,656,Folder::LoadOnce,2,rewritten
 0x99fb20,656,Folder::LoadOnce,2,rewritten
@@ -20421,7 +20421,7 @@ address,size,name,callers,status
 0xbf9f50,31,,0,documented
 0xbf9f70,96,,2,documented
 0xbf9fd0,51,,2,documented
-0xbfa010,454,,1,documented
+0xbfa010,454,NearTwinsG::FlatOpened,1,rewritten
 0xbfa1e0,257,,1,documented
 0xbfa2f0,132,,1,documented
 0xbfa380,416,,1,documented
@@ -21080,7 +21080,7 @@ address,size,name,callers,status
 0xc2e9f0,117,Text::Create,2,rewritten
 0xc2ea70,93,,3,documented
 0xc2ead0,7,SetTable,2,rewritten
-0xc2eb20,478,,1,documented
+0xc2eb20,478,NearTwinsG::CubeOpened,1,rewritten
 0xc2ed00,275,,1,documented
 0xc2ee20,34,,1,documented
 0xc2ee50,132,,1,documented
