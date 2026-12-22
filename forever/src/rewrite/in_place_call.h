@@ -8,6 +8,9 @@
 #include "rewrite.h"
 
 extern "C" uint32_t __cdecl call_in_place(uintptr_t fn, void *self, uint32_t bytes, void(__cdecl *fill)(uint8_t *area, void *context), void *context);
+// The same for a fastcall: its first two arguments in ecx and edx, the rest made in place.
+extern "C" uint32_t __cdecl call_in_place_fast(uintptr_t fn, uint32_t first, uint32_t second, uint32_t bytes, void(__cdecl *fill)(uint8_t *area, void *context),
+                                               void *context);
 
 namespace in_place {
 // A reference (the reference base class 0xF26AE0) made at `at` to an object: its handle from Handle::For, joined
