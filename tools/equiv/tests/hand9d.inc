@@ -144,6 +144,7 @@ static bool __thiscall h9d_is_folder(void *) { dev_note(0xe4, g_h9d_files); retu
 static void *g_h9d_file_calls[5] = {nullptr, (void *)h9d_there_is, (void *)h9d_next, nullptr, (void *)h9d_is_folder};
 static void *g_h9d_file[1] = {g_h9d_file_calls};
 static void h9d_note_bytes(uint32_t tag, H9cText **t) { dev_note(tag, (*t)->holders), h9c_note(tag, (const char *)(*t)->chars); }
+static U __thiscall h9d_opened(void *) { dev_note(0xbe40d0, 0); return dev_next() & ((dev_next() & 1) ? ~0xffu : ~0u); }   // (a flag in its low byte)
 static U *__thiscall h9d_find(U *self, H9cText **in, H9cText **pattern) {
     h9d_note_bytes(0xbe5570, in), h9d_note_bytes(0xbe5570, pattern);
     g_h9d_files = dev_next() % 4, self[1] = (U)(uintptr_t)g_h9d_file;
@@ -431,7 +432,7 @@ static const std::vector<uint32_t> h9d_front_globals = {0x1342920, 0x10f20b0, 0x
                  {0xcd2b30, (void *)&h6t<0xcd2b30, U>}, {0xcded30, (void *)&h6t<0xcded30, U, U>}, {0x53c6e0, (void *)h9d_room}, {0x53cad0, (void *)h9d_style},
                  {0xc03a80, (void *)h9d_documents}, {0x403be0, (void *)h9d_with_mark}, {0x403bb0, (void *)h9d_joined}, {0x458150, (void *)&h9d_some_text<0x458150>},
                  {0x458820, (void *)&h9d_some_text<0x458820>}, {0xbd01c0, (void *)h9c_narrowed}, {0xbe45e0, (void *)h9d_file_there}, {0xbe5fd0, (void *)h9d_open},
-                 {0xbe40d0, (void *)&h6tself<0xbe40d0>}, {0x540610, (void *)&h6t<0x540610, U>}, {0xbe4f30, (void *)&h6t<0xbe4f30>}, {0xbcfb10, (void *)h9d_bytes},
+                 {0xbe40d0, (void *)h9d_opened}, {0x540610, (void *)&h6t<0x540610, U>}, {0xbe4f30, (void *)&h6t<0xbe4f30>}, {0xbcfb10, (void *)h9d_bytes},
                  {0xbe5570, (void *)h9d_find}, {0x4042d0, (void *)h9d_file_name}, {0xbcfef0, (void *)h9d_wide}, {0x53eb40, (void *)h9d_add_music},
                  {0xbe47b0, (void *)&h6t<0xbe47b0>}, {0x53eea0, (void *)h9d_sort_music}},
                 h9d_music_globals());

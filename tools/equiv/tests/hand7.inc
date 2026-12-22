@@ -150,6 +150,9 @@ template <class Step> static Result h7_run(Step step) {
         if (got != 0 && got != -5 && got != 2) break;
         if (got == -5 && left == 0 && z[4] != 0) break;
     }
+    // (the tables it built, whose entries have 2 bytes from the stack: the blocks state is the inflate state's, its tables at +0x24)
+    const uint32_t *const blocks = (const uint32_t *)(uintptr_t)arena<uint32_t>(0x9000)[5];
+    if (blocks && blocks[9]) h7_zero_pads(blocks[9] - (uint32_t)(uintptr_t)arena<void>(0), 0x5a0);
     return Result{sum};
 }
 #else

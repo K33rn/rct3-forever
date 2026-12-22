@@ -8,6 +8,8 @@ so is NSIS (the installer maker; zlib licence, only used to build, checked again
 `test` builds tools/equiv and checks every rewritten function against the game's own (see tools/equiv/equiv.cpp);
 the game folder defaults to the one in out/RCT3Forever.ini.
 """
+import concurrent.futures
+import re
 import glob
 import io
 import os
@@ -24,6 +26,7 @@ NSIS_VER = '3.10'
 NSIS_URL = f'https://downloads.sourceforge.net/project/nsis/NSIS%203/{NSIS_VER}/nsis-{NSIS_VER}.zip'
 NSIS_SHA256 = 'fcdce3229717a2a148e7cda0ab5bdb667f39d8fb33ede1da8dabc336bd5ad110'
 NSIS = os.path.join(HERE, 'third_party', 'nsis')
+JOBS = max(1, min(10, (os.cpu_count() or 2) * 5 // 8))   # testers and compilers side by side; leaves the computer usable
 OUT = os.path.join(HERE, 'out')
 DIST = os.path.join(HERE, 'dist')
 # -march=i686 (no SSE): float maths on the x87 FPU like the game (Visual C++ 2003), so rewrites round as it does
@@ -152,7 +155,23 @@ def test(game):
         open(inc, 'w').write(listing)
     # its own fixed base far from 0x400000, where the game is loaded, and no ASLR to move it there
     # and a 1 MB stack (Zig's default 16 MB lands right on 0x400000)
-    subprocess.check_call(ZIG + ['-I', OUT, '-o', exe, *src, '-Wl,--image-base,0x30000000', '-Wl,--stack,0x100000'])
+    objs = os.path.join(OUT, 'equiv_objs')
+    os.makedirs(objs, exist_ok=True)
+
+    def compile_one(path):
+        obj = os.path.join(objs, os.path.basename(path)[:-4] + '.o')
+        # (the tester itself unoptimised, which takes a minute instead of ten; the rewrites as they are in forever.dll)
+        flags = [f for f in ZIG if f != '-O2'] + ['-O0', '-fno-sanitize=all'] if path == src[0] else ZIG
+        r = subprocess.run(flags + ['-I', OUT, '-c', '-o', obj, path], capture_output=True, text=True, errors='replace')
+        return obj, r.returncode, r.stderr
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as pool:   # (equiv.cpp, by far the longest, is first in the list)
+        done = list(pool.map(compile_one, src))
+    for obj, code, err in done:
+        if err:
+            print(err)
+    if any(code for obj, code, err in done):
+        sys.exit('the tester did not compile')
+    subprocess.check_call(ZIG + ['-o', exe, *[obj for obj, code, err in done], '-Wl,--image-base,0x30000000', '-Wl,--stack,0x100000'])
     import pefile
     pe = pefile.PE(exe)
     pe.OPTIONAL_HEADER.DllCharacteristics &= ~0x40   # IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE
@@ -167,7 +186,44 @@ def test(game):
     if not game:
         sys.exit('give the game folder: build.py test "<game folder>"')
     print('checking the rewrites against', game)
-    sys.exit(subprocess.call([exe, os.path.join(game, 'RCT3plus.exe')] + sys.argv[3:]))
+    sys.exit(run_shards([exe, os.path.join(game, 'RCT3plus.exe')] + sys.argv[3:]))
+
+
+def run_shards(cmd):
+    """Runs the tester as several processes side by side, each checking its share of the rewrites (EQUIV_SHARD), and adds
+    their results up. A process that does not get to its summary, or a rewrite no process checked, fails the test."""
+    n = 1 if os.environ.get('EQUIV_VERBOSE') or os.environ.get('EQUIV_SHARD') else JOBS
+    if n == 1:
+        return subprocess.call(cmd)
+
+    def one(k):
+        return subprocess.run(cmd, env=dict(os.environ, EQUIV_SHARD=f'{k}/{n}'), capture_output=True, text=True,
+                              encoding='utf-8', errors='replace')
+    with concurrent.futures.ThreadPoolExecutor(n) as pool:
+        runs = list(pool.map(one, range(n)))
+    totals, names, failed = [0, 0, 0], set(), False
+    for k, r in enumerate(runs):
+        lines = r.stdout.splitlines()
+        m = re.fullmatch(rf'shard {k}/{n} of (\d+) names: (\d+) the same, (\d+) different, (\d+) without a test', lines[-1]) if lines else None
+        print('\n'.join(lines[:-1] if m else lines))
+        if r.stderr:
+            print(r.stderr)
+        if not m:
+            print(f'shard {k}/{n} did not finish (exit code {r.returncode & 0xffffffff:#x})')
+            failed = True
+            continue
+        names.add(int(m[1]))
+        totals = [a + int(b) for a, b in zip(totals, m.groups()[1:])]
+        failed |= r.returncode != 0
+    if failed and not (totals[1] or totals[2]):
+        return 1   # (no summary line: something did not finish)
+    if not failed and (len(names) != 1 or sum(totals) != names.pop()):
+        print('the shards did not cover every rewrite')
+        return 1
+    if any(not re.search(r'the same, \d+ different', r.stdout) for r in runs):
+        return 1
+    print('%d the same, %d different, %d without a test' % tuple(totals))
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':

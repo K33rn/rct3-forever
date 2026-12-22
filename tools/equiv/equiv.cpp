@@ -11963,6 +11963,9 @@ static std::vector<Test> tests() {
 }
 
 static const char *g_only = getenv("EQUIV_ONLY");   // only the rewrites whose name has one of these (a|b) in it
+// EQUIV_SHARD=k/n: only every n-th name from the k-th (0..n-1), so that n testers side by side cover every rewrite once. A
+// rewrite of many copies is shared out by its copies: each tester checks every n-th one, the name counted by the one it falls to.
+static int g_shard = 0, g_shards = 1;
 static bool only_matches(const char *name) {
     for (const char *p = g_only;;) {
         const char *end = strchr(p, '|');
@@ -11982,10 +11985,15 @@ int main(int argc, char **argv) {
     int iterations = argc > 2 ? atoi(argv[2]) : 300;
     g_data0.resize(DATA_SIZE); g_data1.resize(DATA_SIZE);
     g_arena0.resize(sizeof g_arena); g_arena1.resize(sizeof g_arena);
+    if (const char *shard = getenv("EQUIV_SHARD"))
+        if (sscanf(shard, "%d/%d", &g_shard, &g_shards) != 2 || g_shards < 1 || g_shard < 0 || g_shard >= g_shards) {
+            printf("EQUIV_SHARD: k/n, with k from 0 to n-1\n");
+            return 2;
+        }
     // check the code before the stubs change any of it
-    int bad = 0, ok = 0, untested = 0;
+    int bad = 0, ok = 0, untested = 0, names = 0;
     for (const rewrite::Entry *e = rewrite::list(); e; e = e->next)
-        if (e->original_len < 5 || memcmp((void *)e->at, e->original, e->original_len)) {   // as replace_function
+        if (g_shard == 0 && (e->original_len < 5 || memcmp((void *)e->at, e->original, e->original_len))) {   // as replace_function
             printf("  %-34s 0x%06x  the exe's code there isn't the known version\n", e->name, (unsigned)e->at);
             bad++;
         }
@@ -12002,23 +12010,31 @@ int main(int argc, char **argv) {
         if (seen) continue;
         done.push_back(e->name);
         if (g_only && !only_matches(e->name)) continue;
+        const bool ours = names++ % g_shards == g_shard;
         const Test *t = nullptr;
         for (auto &x : all)
             for (const rewrite::Entry *c = rewrite::list(); c; c = c->next)
                 if (c->at == x.at && !strcmp(c->name, e->name)) t = &x;
         int copies = 0;
         for (const rewrite::Entry *c = e; c; c = c->next) if (!strcmp(c->name, e->name)) copies++;
+        const bool shared_out = g_shards > 1 && copies >= 3 * g_shards;
+        if (!ours && !(shared_out && t)) continue;
         if (!t) { printf("  %-34s 0x%06x  NO TEST\n", e->name, (unsigned)e->at); untested++; continue; }
         int n = t->iterations ? t->iterations : iterations;
         bool same = true;
+        int copy = 0, checked = 0;
         for (const rewrite::Entry *c = e; c && same; c = c->next)
-            if (!strcmp(c->name, e->name)) same = check(c, *t, n, 0x9e3779b97f4a7c15ull ^ c->at);
+            if (!strcmp(c->name, e->name) && (!shared_out || copy++ % g_shards == g_shard)) checked++, same = check(c, *t, n, 0x9e3779b97f4a7c15ull ^ c->at);
         if (same && copies == 1)
             printf("  %-34s 0x%06x  same in %d cases x 3 FPU precisions\n", e->name, (unsigned)e->at, n);
+        else if (same && shared_out)
+            printf("  %-34s %3d of its %d copies  each the same in %d cases x 3 FPU precisions\n", e->name, checked, copies, n);
         else if (same)
             printf("  %-34s %3d copies  each the same in %d cases x 3 FPU precisions\n", e->name, copies, n);
-        same ? ok++ : bad++;
+        if (!same) bad++;   // (whoever finds it)
+        else if (ours) ok++;
     }
+    if (g_shards > 1) printf("shard %d/%d of %d names: ", g_shard, g_shards, names);
     printf("%d the same, %d different, %d without a test\n", ok, bad, untested);
     return bad || untested ? 1 : 0;
 }
