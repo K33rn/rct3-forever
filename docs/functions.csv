@@ -2789,7 +2789,7 @@ address,size,name,callers,status
 0x4e4190,30,DeletingDestructor,1,rewritten
 0x4e41b0,499,Window::Titled,0,rewritten
 0x4e43e0,30,DeletingDestructor,2,rewritten
-0x4e4410,415,,2,documented
+0x4e4410,415,PanelHolder::Construct,2,rewritten
 0x4e4670,6,,17,documented
 0x4e4680,253,,1,documented
 0x4e4780,6,,2,documented
@@ -5276,7 +5276,7 @@ address,size,name,callers,status
 0x5f79d0,405,,5,documented
 0x5f7b70,157,,96,documented
 0x5f7c30,30,DeletingDestructor,2,rewritten
-0x5f7c50,666,,34,documented
+0x5f7c50,666,KeyedWindow::Build,34,rewritten
 0x5f7f10,279,MEMBER_DTOR,1,rewritten
 0x5f8030,6,,2,documented
 0x5f80c0,6,,1,documented
@@ -5775,7 +5775,7 @@ address,size,name,callers,status
 0x63b4e0,54,Child::Drop63B4E0,114,rewritten
 0x63b520,523,Window::Titled,0,rewritten
 0x63b750,30,DeletingDestructor,2,rewritten
-0x63b780,641,,63,documented
+0x63b780,641,OwnedStrip::Build,63,rewritten
 0x63ba10,3626,CircularView::Build,2,rewritten
 0x63c840,239,,83,documented
 0x63c960,97,Destructor::DeleteMember,1,rewritten
@@ -6261,7 +6261,7 @@ address,size,name,callers,status
 0x66a7e0,44,Block::Clear66A7E0,0,rewritten
 0x66a810,46,Items::Add66A810,0,rewritten
 0x66a840,30,DeletingDestructor,2,rewritten
-0x66a860,791,,1,documented
+0x66a860,791,HeaderedPanel::Lay,1,rewritten
 0x66ac40,1346,,2,documented
 0x66b190,233,Destructor::Steps,1,rewritten
 0x66b330,38,SharedBlock::Release,1,rewritten
@@ -6832,7 +6832,7 @@ address,size,name,callers,status
 0x6a2360,121,,3,documented
 0x6a23e0,533,Window::Titled,1,rewritten
 0x6a2600,30,DeletingDestructor,2,rewritten
-0x6a2620,609,,181,documented
+0x6a2620,609,StyledButton::Build,181,rewritten
 0x6a28b0,115,Destructor::Steps,46,rewritten
 0x6a2930,192,,2,documented
 0x6a29f0,95,,18,documented
@@ -6925,7 +6925,7 @@ address,size,name,callers,status
 0x6a8d00,526,Window::Titled,133,rewritten
 0x6a8f40,30,DeletingDestructor,2,rewritten
 0x6a8f90,705,,7,documented
-0x6a9260,601,,6,documented
+0x6a9260,601,PlainFileDialog::Build,6,rewritten
 0x6a9500,30,DeletingDestructor,2,rewritten
 0x6a9550,32,,1,documented
 0x6a9570,38,,1,documented
@@ -6958,7 +6958,7 @@ address,size,name,callers,status
 0x6abbd0,177,,7,documented
 0x6abc90,208,,6,documented
 0x6abd60,48,,111,documented
-0x6abd90,615,,113,documented
+0x6abd90,615,LookedButton::Build,113,rewritten
 0x6ac010,30,DeletingDestructor,2,rewritten
 0x6ac050,18,Destructor::TablesThenBase,18,rewritten
 0x6ac080,1658,,14,documented
@@ -7274,7 +7274,7 @@ address,size,name,callers,status
 0x6c6860,6,,2,documented
 0x6c6880,22,,1,documented
 0x6c68e0,30,DeletingDestructor,2,rewritten
-0x6c6900,745,,1,documented
+0x6c6900,745,PairedRowsPanel::Lay,1,rewritten
 0x6c6bf0,30,DeletingDestructor,2,rewritten
 0x6c6c10,269,,4,documented
 0x6c6d20,16,Object::CallThenTail,1,rewritten
@@ -7540,7 +7540,7 @@ address,size,name,callers,status
 0x6da560,157,,1,documented
 0x6da600,30,DeletingDestructor,2,rewritten
 0x6da630,251,MEMBER_DTOR,1,rewritten
-0x6da760,410,,1,documented
+0x6da760,410,BesidePanel::Lay,1,rewritten
 0x6da930,371,Class::Construct,2,rewritten
 0x6daae0,30,DeletingDestructor,2,rewritten
 0x6dab10,30,DeletingDestructor,2,rewritten
@@ -7812,7 +7812,7 @@ address,size,name,callers,status
 0x6f1280,265,,1,documented
 0x6f13c0,242,Window::Value6F13C0,2,rewritten
 0x6f14c0,30,DeletingDestructor,2,rewritten
-0x6f14e0,454,,1,documented
+0x6f14e0,454,IconedPanel::Lay,1,rewritten
 0x6f1990,30,DeletingDestructor,1,rewritten
 0x6f19b0,7,BaseClass::SetClass,1,rewritten
 0x6f19c0,151,WideText::CopyOf(this),2,rewritten
@@ -7926,7 +7926,7 @@ address,size,name,callers,status
 0x700680,30,DeletingDestructor,2,rewritten
 0x7006a0,185,,1,documented
 0x700780,30,DeletingDestructor,2,rewritten
-0x7007a0,559,,1,documented
+0x7007a0,559,StackedPanel::Lay,1,rewritten
 0x700a60,148,,1,documented
 0x700b00,746,Window::Titled,1,rewritten
 0x700e10,108,,2,documented
@@ -9266,7 +9266,7 @@ address,size,name,callers,status
 0x78a530,99,,1,documented
 0x78a5c0,289,MEMBER_DTOR,1,rewritten
 0x78a730,30,DeletingDestructor,2,rewritten
-0x78a750,527,,1,documented
+0x78a750,527,RightAlignedParts::Lay,1,rewritten
 0x78a960,2526,ParkDialog::BuildGuestWants,1,rewritten
 0x78b340,270,,1,documented
 0x78b4c0,89,,8,documented
@@ -11964,7 +11964,7 @@ address,size,name,callers,status
 0x8860b0,30,DeletingDestructor,2,rewritten
 0x8860d0,30,DeletingDestructor,2,rewritten
 0x8860f0,634,,11,documented
-0x8863a0,450,,1,documented
+0x8863a0,450,ButtonRow::Lay,1,rewritten
 0x886570,30,DeletingDestructor,2,rewritten
 0x886620,520,,1,documented
 0x8868b0,604,Window::Titled,2,rewritten
@@ -14348,7 +14348,7 @@ address,size,name,callers,status
 0x9b4190,182,,1,documented
 0x9b43e0,30,DeletingDestructor,2,rewritten
 0x9b4400,30,DeletingDestructor,2,rewritten
-0x9b4420,731,,1,documented
+0x9b4420,731,EightRowsPanel::Lay,1,rewritten
 0x9b4700,30,DeletingDestructor,2,rewritten
 0x9b4720,1142,Window::Layout9B4720,1,rewritten
 0x9b4ba0,30,DeletingDestructor,2,rewritten
@@ -14357,14 +14357,14 @@ address,size,name,callers,status
 0x9b5140,1015,Window::Layout9B5140,1,rewritten
 0x9b5540,30,DeletingDestructor,2,rewritten
 0x9b5560,315,,1,documented
-0x9b56a0,855,,1,documented
+0x9b56a0,855,ThreeColumnsPanel::Lay,1,rewritten
 0x9b5a00,1159,Dial::Build9B5A00,1,rewritten
 0x9b5e90,30,DeletingDestructor,2,rewritten
 0x9b5eb0,1098,Dial::Layout9B5EB0,1,rewritten
 0x9b6300,30,DeletingDestructor,2,rewritten
-0x9b6320,798,,1,documented
+0x9b6320,798,FourColumnsPanel::Lay,1,rewritten
 0x9b6640,30,DeletingDestructor,2,rewritten
-0x9b6660,670,,1,documented
+0x9b6660,670,ToolbarPanel::Lay,1,rewritten
 0x9b6900,114,WideText::CopyOf,1,rewritten
 0x9b6980,1841,,2,documented
 0x9b70c0,2170,Window::Titled,1,rewritten
@@ -15945,7 +15945,7 @@ address,size,name,callers,status
 0xa558b0,38,,0,documented
 0xa55900,67,,1,documented
 0xa559b0,143,Destructor::FiveTablesTwoMembers,1,rewritten
-0xa55b30,605,,1,documented
+0xa55b30,605,SquareGridPanel::Lay,1,rewritten
 0xa55db0,67,,1,documented
 0xa55e00,62,,2,documented
 0xa55e40,738,,1,documented
@@ -16320,7 +16320,7 @@ address,size,name,callers,status
 0xa81be0,289,MEMBER_DTOR,1,rewritten
 0xa81d50,161,,1,documented
 0xa81eb0,30,DeletingDestructor,2,rewritten
-0xa81ed0,393,,1,documented
+0xa81ed0,393,HeaderedPair::Lay,1,rewritten
 0xa82060,30,DeletingDestructor,2,rewritten
 0xa820e0,153,,2,documented
 0xa82180,153,,1,documented
@@ -16666,7 +16666,7 @@ address,size,name,callers,status
 0xaa1ea0,30,DeletingDestructor,1,rewritten
 0xaa1ec0,524,,5,documented
 0xaa2310,219,MEMBER_DTOR,1,rewritten
-0xaa2400,400,,1,documented
+0xaa2400,400,FourPairsPanel::Lay,1,rewritten
 0xaa2590,144,,1,documented
 0xaa2630,30,DeletingDestructor,2,rewritten
 0xaa2650,2521,PoolWaves::Build,1,rewritten
