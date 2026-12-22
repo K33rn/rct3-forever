@@ -45,16 +45,16 @@ void __fastcall state_told(uint8_t *self) {
         line(whole);
     };
     quoted("RawName: \"", 0x104), quoted("FMName: \"", 0x10c);
-    const auto copied = [](const Block *from) {
-        Block copy;
-        tell(0xbd01c0, &copy, from);
-        return copy;
+    const auto narrowed = [](const Block *from) {   // in bytes
+        Block made;
+        tell(0xbd01c0, &made, from);
+        return made;
     };
     for (uint32_t i = 0; i < 6; i++) {
         GrowingWide whole(no_wide_text());
         {
             Text its_name;
-            const Text name(copied(tell<const Block *>(0xbbeca0, animal + 0xd8, &its_name.block, i))), between(wide_text(": "));
+            const Text name(narrowed(tell<const Block *>(0xbbeca0, animal + 0xd8, &its_name.block, i))), between(wide_text(": "));
             const GameTextRef shown(name);
             Text start;
             made_same(whole.block, *joined(shown.chars, &start.block, between.block));
@@ -71,7 +71,7 @@ void __fastcall state_told(uint8_t *self) {
         GrowingWide whole(no_wide_text());
         Text its_name;
         tell(0xbbefa0, nature, &its_name.block, i);
-        Text name(copied(&its_name.block));
+        Text name(narrowed(&its_name.block));
         const GameTextRef shown(name);
         let_go(name.handed_over());
         let_go(whole.handed_over());

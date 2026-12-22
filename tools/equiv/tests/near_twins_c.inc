@@ -8,6 +8,7 @@ static Result nc_call(const NcCase &n, void *fn) {   // (the globals it may set:
     const U *const a = arena<U>(0x60);
     Result got{};
     if (n.how == 'f') got.i = ((U(__fastcall *)(U, U))fn)(a[0], a[1]);
+    else if (n.how == '3') got.i = ((U(__fastcall *)(U, U, U))fn)(a[0], a[1], a[2]);
     else if (n.how == 's') ((void(__stdcall *)(U, U))fn)(a[0], a[1]);
     else if (n.how == 'o') ((void(__stdcall *)(U))fn)(a[0]);
     else if (n.how == 'O') got.i = ((U(__stdcall *)(U))fn)(a[0]);   // (giving a word)

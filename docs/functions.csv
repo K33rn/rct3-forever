@@ -2934,7 +2934,7 @@ address,size,name,callers,status
 0x4f1a70,469,,3,documented
 0x4f1c50,408,,6,documented
 0x4f1df0,92,,2,documented
-0x4f1e60,2104,,1,documented
+0x4f1e60,2104,RepeatsE::OptionsOffered,1,rewritten
 0x4f26a0,1541,,1,documented
 0x4f2cb0,1147,,0,documented
 0x4f3150,1009,,1,documented
@@ -3544,7 +3544,7 @@ address,size,name,callers,status
 0x53e280,2227,,2,documented
 0x53eb40,362,,4,documented
 0x53ecb0,440,,1,documented
-0x53eea0,3359,,3,documented
+0x53eea0,3359,RepeatsE::MusicFound,3,rewritten
 0x53fbd0,2435,,1,documented
 0x540570,71,,1,documented
 0x5405c0,40,,3,documented
@@ -5111,7 +5111,7 @@ address,size,name,callers,status
 0x5e5910,230,StructArrayLoad,0,rewritten
 0x5e5a00,105,Factory::Create,1,rewritten
 0x5e5a70,30,DeletingDestructor,3,rewritten
-0x5e5a90,2385,,3,documented
+0x5e5a90,2385,RepeatsE::PieceOut,3,rewritten
 0x5e63f0,245,,4,documented
 0x5e64f0,83,,1,documented
 0x5e6550,631,,1,documented
@@ -9896,7 +9896,7 @@ address,size,name,callers,status
 0x7c7d00,7,BaseClass::SetClass,1,rewritten
 0x7c7d10,30,DeletingDestructor,1,rewritten
 0x7c7d60,113,ObjectRef::SetMember,2,rewritten
-0x7c7de0,2190,,1,documented
+0x7c7de0,2190,RepeatsE::SomeoneNamed,1,rewritten
 0x7c86a0,34,Object::FreeField,2,rewritten
 0x7c8700,355,Info::NameText,18,rewritten
 0x7c8870,282,,1,documented
@@ -11908,7 +11908,7 @@ address,size,name,callers,status
 0x87f7b0,267,,1,documented
 0x87f8c0,132,Shared::Destroy87F8C0,1,rewritten
 0x87f950,965,Class::Construct,2,rewritten
-0x87fd50,4612,,1,documented
+0x87fd50,4612,RepeatsE::PiecePathMended,1,rewritten
 0x880f60,76,Scenery::Count880F60,37,rewritten
 0x880fb0,2370,,2,documented
 0x881900,630,,2,documented
@@ -15885,7 +15885,7 @@ address,size,name,callers,status
 0xa50570,93,,0,documented
 0xa505d0,68,,1,documented
 0xa50620,32,,0,documented
-0xa50640,3884,,1,documented
+0xa50640,3884,RepeatsE::MenuChosen,1,rewritten
 0xa51580,74,,1,documented
 0xa51600,40,Text::Widen,0,rewritten
 0xa51690,48,QueryInterface,0,rewritten
