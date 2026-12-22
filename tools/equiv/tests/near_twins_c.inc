@@ -3,7 +3,7 @@
 #if EQUIV_PART == 1
 struct NcCase { IcCase c; char how; std::vector<U> globals; };   // how it is called: 't' thiscall, 'f' fastcall of two, '5' of five, '7' of seven, 'o' stdcall of one, 's' stdcall of two, 'r' giving a float
 static Result nc_call(const NcCase &n, void *fn) {   // (the globals it may set: noted, and as they were again)
-    U was[8];
+    U was[16];
     for (size_t i = 0; i < n.globals.size(); i++) was[i] = *(volatile U *)(uintptr_t)n.globals[i];
     const U *const a = arena<U>(0x60);
     Result got{};

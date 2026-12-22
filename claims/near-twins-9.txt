@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-22
-renewed: 2026-12-22
-covers: 0x8d6fc0 0x8d7ac0 0x8d7580 0x8d8080 0x730210 0x72fe30 0x730020 0x730400 0xce9b30 0xce9830 0xc75310 0xc6fdb0 0xace200 0xaeaf80 0x732310 0xac3f80 0xba5f90 forever/src/rewrite/near_twins_k.cpp tools/equiv/tests/near_twins_k.inc tools/equiv/tests/near_twins_c.inc
-note: 

@@ -8415,10 +8415,10 @@ address,size,name,callers,status
 0x72f820,504,,1,documented
 0x72fa20,517,,1,documented
 0x72fc30,499,,1,documented
-0x72fe30,485,,1,documented
-0x730020,482,,1,documented
-0x730210,489,,1,documented
-0x730400,466,,1,documented
+0x72fe30,485,NearTwinsK::GridLarger72FE30,1,rewritten
+0x730020,482,NearTwinsK::GridLarger730020,1,rewritten
+0x730210,489,NearTwinsK::GridLarger730210,1,rewritten
+0x730400,466,NearTwinsK::GridLarger730400,1,rewritten
 0x7305e0,5,,3,documented
 0x730620,40,Text::Widen,0,rewritten
 0x730700,19,,1,documented
@@ -8446,7 +8446,7 @@ address,size,name,callers,status
 0x7321c0,13,,8,documented
 0x7321d0,147,Entries::Dtor7321D0,2,rewritten
 0x732270,145,RefArray::Push,1,rewritten
-0x732310,596,,1,documented
+0x732310,596,NearTwinsK::KeptWithFileGone732310,1,rewritten
 0x733270,54,Tasks::FinishAll733270,1,rewritten
 0x7332b0,30,DeletingDestructor,3,rewritten
 0x733320,308,,2,documented
@@ -12396,10 +12396,10 @@ address,size,name,callers,status
 0x8d67a0,320,Terrain::Loop8D67A0,8,rewritten
 0x8d68e0,1440,,0,documented
 0x8d6e90,303,,10,documented
-0x8d6fc0,1469,,1,documented
-0x8d7580,1337,,2,documented
-0x8d7ac0,1469,,1,documented
-0x8d8080,1331,,2,documented
+0x8d6fc0,1469,NearTwinsK::LandCut8D6FC0,1,rewritten
+0x8d7580,1337,NearTwinsK::LandCut8D7580,2,rewritten
+0x8d7ac0,1469,NearTwinsK::LandCut8D7AC0,1,rewritten
+0x8d8080,1331,NearTwinsK::LandCut8D8080,2,rewritten
 0x8d85c0,1394,,1,documented
 0x8d8b40,1297,,2,documented
 0x8d9060,1425,,1,documented
@@ -16982,7 +16982,7 @@ address,size,name,callers,status
 0xac3e30,13,,6,documented
 0xac3e40,147,Entries::Dtor7321D0,2,rewritten
 0xac3ee0,145,RefArray::Push,1,rewritten
-0xac3f80,513,,1,documented
+0xac3f80,513,NearTwinsK::KeptWithFileGoneAC3F80,1,rewritten
 0xac4980,54,Tasks::FinishAll733270,1,rewritten
 0xac49c0,30,DeletingDestructor,3,rewritten
 0xac4a60,716,EntryPairs::Build,1,rewritten
@@ -17136,7 +17136,7 @@ address,size,name,callers,status
 0xacd980,18,Destructor::TablesThenBase,1,rewritten
 0xacd9b0,1516,Designer::BuildTool,0,rewritten
 0xace100,171,Animal::Point,1,rewritten
-0xace200,781,,1,documented
+0xace200,781,NearTwinsK::DialDrawnACE200,1,rewritten
 0xace520,440,NearTwinsD::MouseMovedACE520,1,rewritten
 0xace6e0,30,DeletingDestructor,3,rewritten
 0xace700,215,Designer::Destructor,1,rewritten
@@ -17325,7 +17325,7 @@ address,size,name,callers,status
 0xaea650,215,Designer::Destructor,1,rewritten
 0xaea730,1519,Designer::BuildTool,0,rewritten
 0xaeae80,171,Animal::Point,1,rewritten
-0xaeaf80,761,,1,documented
+0xaeaf80,761,NearTwinsK::DialDrawnAEAF80,1,rewritten
 0xaeb280,366,NearTwinsD::MouseMovedAEB280,1,rewritten
 0xaeb3f0,30,DeletingDestructor,3,rewritten
 0xaeb410,215,Designer::Destructor,1,rewritten
@@ -19181,7 +19181,7 @@ address,size,name,callers,status
 0xba5e40,13,,5,documented
 0xba5e50,147,Entries::Dtor7321D0,2,rewritten
 0xba5ef0,145,RefArray::Push,1,rewritten
-0xba5f90,444,,1,documented
+0xba5f90,444,NearTwinsK::KeptWithFileGoneBA5F90,1,rewritten
 0xba68d0,54,Tasks::FinishAll733270,1,rewritten
 0xba6910,30,DeletingDestructor,2,rewritten
 0xba69d0,30,DeletingDestructor,2,rewritten
@@ -21940,7 +21940,7 @@ address,size,name,callers,status
 0xc6fb70,197,,1,documented
 0xc6fc70,212,,0,documented
 0xc6fd50,94,,2,documented
-0xc6fdb0,1041,,1,documented
+0xc6fdb0,1041,NearTwinsK::StageSetC6FDB0,1,rewritten
 0xc70230,872,,1,documented
 0xc70620,211,,1,documented
 0xc70770,391,Record::CopyFields,2,rewritten
@@ -21977,7 +21977,7 @@ address,size,name,callers,status
 0xc75090,233,,1,documented
 0xc751b0,214,,0,documented
 0xc75290,122,,2,documented
-0xc75310,1156,,1,documented
+0xc75310,1156,NearTwinsK::StageSetC75310,1,rewritten
 0xc75800,1896,Renderer::SetState,1,rewritten
 0xc75fe0,155,,1,documented
 0xc760f0,119,Record::CopyFields,1,rewritten
@@ -23091,8 +23091,8 @@ address,size,name,callers,status
 0xce9630,147,,1,documented
 0xce96f0,30,DeletingDestructor,0,rewritten
 0xce9710,170,,4,documented
-0xce9830,768,,1,documented
-0xce9b30,848,,1,documented
+0xce9830,768,NearTwinsK::VerticesGiven,1,rewritten
+0xce9b30,848,NearTwinsK::VerticesGivenClear,1,rewritten
 0xce9ed0,43,IdMap::Free,1,rewritten
 0xce9f00,628,IdMap::FindOrAdd,1,rewritten
 0xcea180,137,BSEARCH_MAP,2,rewritten
