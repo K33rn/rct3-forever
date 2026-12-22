@@ -2836,7 +2836,7 @@ address,size,name,callers,status
 0x4ea580,917,Class::Construct,2,rewritten
 0x4ea920,30,DeletingDestructor,3,rewritten
 0x4ea940,125,,1,documented
-0x4ea9c0,1725,,1,documented
+0x4ea9c0,1725,NearTwinsI::StartedFromFirst,1,rewritten
 0x4eb0a0,331,,1,documented
 0x4eb1f0,465,,1,documented
 0x4eb3d0,519,,1,documented
@@ -5078,9 +5078,9 @@ address,size,name,callers,status
 0x5dc5b0,9000,,1,documented
 0x5de900,224,,1,documented
 0x5dea80,68,,1,documented
-0x5deb00,898,,2,documented
+0x5deb00,898,NearTwinsI::StationsShown5DEB00,2,rewritten
 0x5dee90,313,Batch::Flush5DEE90,3,rewritten
-0x5defd0,904,,2,documented
+0x5defd0,904,NearTwinsI::StationsShown5DEFD0,2,rewritten
 0x5df360,313,Batch::Flush5DEE90,3,rewritten
 0x5df4a0,1715,,2,documented
 0x5dfb60,63,Items::Clear5DFB60,2,rewritten
@@ -5172,7 +5172,7 @@ address,size,name,callers,status
 0x5ecfe0,162,ObjectRef::CallWith,1,rewritten
 0x5ed090,162,ObjectRef::CallWith,2,rewritten
 0x5ed140,162,ObjectRef::CallWith,3,rewritten
-0x5ed1f0,1538,,1,documented
+0x5ed1f0,1538,NearTwinsI::Started,1,rewritten
 0x5ed820,217,,1,documented
 0x5ed900,734,,1,documented
 0x5edbe0,472,,1,documented
@@ -5794,7 +5794,7 @@ address,size,name,callers,status
 0x63d4e0,1314,SwatchGrid::Build,1,rewritten
 0x63da80,54,Record::Fields,2,rewritten
 0x63dad0,30,DeletingDestructor,1,rewritten
-0x63db00,957,,3,documented
+0x63db00,957,NearTwinsI::SignShown63DB00,3,rewritten
 0x63def0,40,Text::Widen,0,rewritten
 0x63df90,48,QueryInterface,0,rewritten
 0x63e010,145,Destructor::Steps,1,rewritten
@@ -6095,7 +6095,7 @@ address,size,name,callers,status
 0x65c1a0,2207,ColourSwatch::Build,1,rewritten
 0x65cb80,137,,1,documented
 0x65cc20,30,DeletingDestructor,1,rewritten
-0x65cc40,949,,2,documented
+0x65cc40,949,NearTwinsI::SignShown65CC40,2,rewritten
 0x65d0d0,143,Destructor::FiveTablesTwoMembers,1,rewritten
 0x65d170,22,,1,documented
 0x65d190,31,,1,documented
@@ -7320,7 +7320,7 @@ address,size,name,callers,status
 0x6cc950,192,,1,documented
 0x6cca10,80,,1,documented
 0x6cca60,30,DeletingDestructor,2,rewritten
-0x6cca80,1256,,2,documented
+0x6cca80,1256,NearTwinsI::LinesFilledOf,2,rewritten
 0x6ccf70,1157,ChallengeWindow::MakeRows,2,rewritten
 0x6cd410,828,,1,documented
 0x6cd750,391,,2,documented
@@ -7776,7 +7776,7 @@ address,size,name,callers,status
 0x6ed4f0,668,Window::Titled,1,rewritten
 0x6ed820,151,MEMBER_DTOR,1,rewritten
 0x6ed970,30,DeletingDestructor,2,rewritten
-0x6ed990,1298,,2,documented
+0x6ed990,1298,NearTwinsI::AllLinesFilled,2,rewritten
 0x6edeb0,1256,ObjectivesWindow::MakeRows,4,rewritten
 0x6ee3b0,2462,,1,documented
 0x6eed60,69,,1,documented
@@ -15918,7 +15918,7 @@ address,size,name,callers,status
 0xa53c20,335,ItemArray::SetCount,2,rewritten
 0xa53d70,107,,2,documented
 0xa53de0,283,,1,documented
-0xa53f00,794,,1,documented
+0xa53f00,794,NearTwinsI::FilesListed,1,rewritten
 0xa54220,629,,2,documented
 0xa544a0,240,,2,documented
 0xa54590,147,Destructor::Steps,9,rewritten
@@ -15968,7 +15968,7 @@ address,size,name,callers,status
 0xa576d0,2617,Window::Titled,1,rewritten
 0xa58110,30,DeletingDestructor,2,rewritten
 0xa58130,474,,1,documented
-0xa58310,944,,1,documented
+0xa58310,944,NearTwinsI::FileRowsMade,1,rewritten
 0xa586c0,693,Window::Titled,1,rewritten
 0xa589f0,40,Text::Widen,0,rewritten
 0xa58af0,96,,1,documented
@@ -17656,7 +17656,7 @@ address,size,name,callers,status
 0xb12d00,54,,1,documented
 0xb12d40,199,Animal::PartB12D40,1,rewritten
 0xb12e10,524,Class::Construct,5,rewritten
-0xb130b0,1478,,0,documented
+0xb130b0,1478,NearTwinsI::MaybeMetB130B0,0,rewritten
 0xb13680,113,ObjectRef::SetMember,1,rewritten
 0xb13700,1153,,13,documented
 0xb13bc0,131,,1,documented
@@ -17665,7 +17665,7 @@ address,size,name,callers,status
 0xb13e30,30,DeletingDestructor,2,rewritten
 0xb13e50,79,Destructor::MemberThenBase,1,rewritten
 0xb13ea0,187,,2,documented
-0xb13f60,1539,,0,documented
+0xb13f60,1539,NearTwinsI::MaybeMetB13F60,0,rewritten
 0xb14570,1097,,1,documented
 0xb14a70,53,,2,documented
 0xb14ae0,48,QueryInterface,0,rewritten

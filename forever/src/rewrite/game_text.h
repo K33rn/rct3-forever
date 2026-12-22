@@ -18,6 +18,13 @@ inline void let_go(TextBlock *t) {
     ((void(__cdecl *)(void *))0xbce010)(t->bytes);
     ((void(__cdecl *)(void *))0xbce000)(t);
 }
+// the text kept made another one, what it was let go
+inline void text_shared(TextBlock *&text, TextBlock *const &with) {
+    if (with == text) return;
+    let_go(text);
+    text = with;
+    text->holders++;
+}
 // a new header filled in by one of the game's makers (none when there is no memory for it)
 inline TextBlock *made_by(uint32_t maker, const void *from) {
     TextBlock *const t = (TextBlock *)((void *(__cdecl *)(uint32_t))0xbcdfc0)(0x10);

@@ -37,7 +37,8 @@ inline void refer(uint8_t *reference, uint8_t *handle) {
 }
 
 // `object` kept at `slot`, what was there let go: a reference made (its class's `table`), assigned by the slot's own function, let go
-inline void kept_anew(uint8_t *slot, uint32_t table, void *object, uint32_t assign) {
+// (by the class's own function, or in PLACE)
+template <bool PLACE = false> inline void kept_anew(uint8_t *slot, uint32_t table, void *object, uint32_t assign) {
     struct { uint32_t table; void *handle; Node *next, *prev; void *owner, *object; uint8_t is_kept; } reference;
     reference.table = 0xf26ae0, reference.owner = &reference;
     reference.handle = tell<void *>(0x805700, object);
@@ -49,7 +50,8 @@ inline void kept_anew(uint8_t *slot, uint32_t table, void *object, uint32_t assi
     head->next = link;
     reference.table = table, reference.object = object, reference.is_kept = 1;
     tell(assign, slot, &reference);
-    tell(0x40f730, &reference);
+    if (PLACE) forget((uint8_t *)&reference);
+    else tell(0x40f730, &reference);
 }
 
 // an object's maker told what kind it makes, once; its class's own (kept at `global`) when none was given

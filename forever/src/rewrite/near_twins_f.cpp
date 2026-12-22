@@ -255,12 +255,6 @@ template <uint32_t ITSELF, uint32_t OWN, bool EITHER_SLASH, bool ONLY_READY, cla
 }
 
 // ---- a window about a guest ----------------------------------------------------------------------------------------------------
-void text_shared(TextBlock *&text, TextBlock *const &with) {
-    if (with == text) return;
-    let_go(text);
-    text = with;
-    text->holders++;
-}
 // SHOWN: where it keeps what shows the guest; WHAT: what it is told of, its texts 8 and 4 before; ONE: told in one way, or two
 template <uint32_t WHAT, uint32_t SHOWN, uint32_t WORDS, bool ONE> void __thiscall about_guest(uint8_t *self, void *guest) {
     g_near_twins_f++;
