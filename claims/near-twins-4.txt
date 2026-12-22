@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-22
+renewed: 2026-12-22
+covers: 0xc26020 0xc26ef0 0xbf2880 0xbf2290 0xa123b0 0xa158d0 0xada110 0xaf6d60 0xab3220 0xab35b0 0xab2ec0 forever/src/rewrite/exact_math.h forever/src/rewrite/near_twins_c.cpp forever/src/rewrite/near_twins_d.cpp forever/src/rewrite/near_twins_e.cpp tools/equiv/tests/near_twins_c.inc tools/equiv/tests/near_twins_e.inc
+note: 
