@@ -1,7 +1,7 @@
 // Functions in several nearly equal versions, the third lot (forever/src/rewrite/near_twins_c.cpp), on the arena of
 // interface_calls.inc and the texts of near_twins_b.inc.
 #if EQUIV_PART == 1
-struct NcCase { IcCase c; char how; std::vector<U> globals; };   // how it is called: 't' thiscall, 'f' fastcall of two, 's' stdcall of two, 'r' giving a float
+struct NcCase { IcCase c; char how; std::vector<U> globals; };   // how it is called: 't' thiscall, 'f' fastcall of two, '5' of five, 's' stdcall of two, 'r' giving a float
 static Result nc_call(const NcCase &n, void *fn) {   // (the globals it may set: noted, and as they were again)
     U was[8];
     for (size_t i = 0; i < n.globals.size(); i++) was[i] = *(volatile U *)(uintptr_t)n.globals[i];
@@ -9,6 +9,10 @@ static Result nc_call(const NcCase &n, void *fn) {   // (the globals it may set:
     Result got{};
     if (n.how == 'f') got.i = ((U(__fastcall *)(U, U))fn)(a[0], a[1]);
     else if (n.how == 's') ((void(__stdcall *)(U, U))fn)(a[0], a[1]);
+    else if (n.how == '5') ((void(__fastcall *)(U, U, U, U, U))fn)(a[0], a[1], a[2], a[3], a[4]);
+    else if (n.c.args == 5) got.i = ((U(__thiscall *)(void *, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4]);
+    else if (n.c.args == 6) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5]);
+    else if (n.c.args == 9) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]);
     else if (n.c.args == 8) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]);
     else got = ic_call(n.c, fn);
     for (size_t i = 0; i < n.globals.size(); i++) {

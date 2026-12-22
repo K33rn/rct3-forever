@@ -90,6 +90,8 @@ static U __fastcall nb_empty(U which) { dev_note(0xbd0490, which & 0xff), *arena
             {0x6e3b40, NONE, true, 1, {}, texts({{0x6e3160, (void *)&nb_start<0x6e3160>}, {0x6be770, (void *)&nb_named_as<0x6be770>}, {0x6e3380, (void *)&nb_in_words<0x6e3380>}}), {}, [=](Rng &r) { line(r, 0x84); }, 'w'},
             {0x6e68c0, NONE, true, 1, {}, texts({{0x6e5e00, (void *)&nb_start<0x6e5e00>}, {0xcd23d0, (void *)&nb_named<0xcd23d0>}, {0x6e5eb0, (void *)&nb_in_words<0x6e5eb0>}}), {}, [=](Rng &r) { line(r, 0x90); }, 'w'},
             {0x6e2560, NONE, true, 1, {}, texts({{0x6e1da0, (void *)&nb_start<0x6e1da0>}, {0xcd23d0, (void *)&nb_named<0xcd23d0>}, {0x6e1e40, (void *)&nb_in_words<0x6e1e40>}}), {}, [=](Rng &r) { line(r, 0x88); }, 'w'},
+            {0x6deda0, NONE, true, 1, {}, texts({{0x6de3d0, (void *)&nb_start<0x6de3d0>}, {0x8839b0, (void *)&ic_single<0x8839b0>}, {0x6722d0, (void *)&nb_in_words<0x6722d0>}}), {}, [=](Rng &r) { line(r, 0x84); }, 'w'},
+            {0x6e53d0, NONE, true, 1, {}, texts({{0x6e4f40, (void *)&nb_start<0x6e4f40>}, {0xcd23d0, (void *)&nb_named<0xcd23d0>}}), {}, [=](Rng &r) { line(r, 0x84); }, 'w'},
             {0x6aa6c0, NONE, true, 3, {}, texts(labels), {}, label, 'w'},
             {0x6aa8b0, NONE, true, 3, {}, texts(labels), {}, label, 'w'},
             {0x6aa4d0, NONE, true, 2, {}, texts(labels), {}, label, 'w'},

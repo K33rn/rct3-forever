@@ -5383,13 +5383,13 @@ address,size,name,callers,status
 0x6157f0,113,Destructor::DeleteTwoMembers,1,rewritten
 0x615870,254,,1,documented
 0x615980,30,DeletingDestructor,2,rewritten
-0x6159a0,448,,3,documented
+0x6159a0,448,NearTwinsD::TitleMadeWith,3,rewritten
 0x615b60,344,,1,documented
 0x615cc0,113,Destructor::DeleteTwoMembers,1,rewritten
 0x615d50,30,DeletingDestructor,2,rewritten
 0x615d70,74,Shared::AssignAt615D70,39,rewritten
 0x615dc0,286,,1,documented
-0x615ee0,495,,3,documented
+0x615ee0,495,NearTwinsD::TitleMade,3,rewritten
 0x6160d0,391,,7,documented
 0x616260,11,Thunk616260,40,rewritten
 0x616270,85,,4,documented
@@ -6991,8 +6991,8 @@ address,size,name,callers,status
 0x6adf50,133,,3,documented
 0x6ae040,36,SharedBuffer::Release,2,rewritten
 0x6ae070,192,,235,documented
-0x6ae130,429,,5,documented
-0x6ae2f0,412,,6,documented
+0x6ae130,429,NearTwinsD::AllShown6AE130,5,rewritten
+0x6ae2f0,412,NearTwinsD::AllShown6AE2F0,6,rewritten
 0x6ae4a0,380,,2,documented
 0x6ae630,391,,1,documented
 0x6ae7c0,196,Window::ForEachChild,14,rewritten
@@ -7605,7 +7605,7 @@ address,size,name,callers,status
 0x6debb0,30,DeletingDestructor,2,rewritten
 0x6debd0,95,Factory::CreateWith,1,rewritten
 0x6dec30,368,ObjectiveCondition::Name,1,rewritten
-0x6deda0,402,,1,documented
+0x6deda0,402,NearTwinsB::LineOfName6DEDA0,1,rewritten
 0x6def40,106,Factory::IntoField,1,rewritten
 0x6defb0,37,,1,documented
 0x6defd5,668,,0,documented
@@ -7663,7 +7663,7 @@ address,size,name,callers,status
 0x6e4f40,151,WideText::CopyOf(this),2,rewritten
 0x6e4fe0,638,Window::Titled,1,rewritten
 0x6e5260,368,ObjectiveCondition::Name,1,rewritten
-0x6e53d0,388,,1,documented
+0x6e53d0,388,NearTwinsB::LineOfName6E53D0,1,rewritten
 0x6e5560,106,Factory::IntoField,1,rewritten
 0x6e55d0,527,Condition::CurrentText,1,rewritten
 0x6e5860,163,Text::FromName6E5860,2,rewritten
@@ -9605,7 +9605,7 @@ address,size,name,callers,status
 0x7aef30,37,,1,documented
 0x7aefd0,153,Quad::Destroy4DEF00,1,rewritten
 0x7af0a0,1742,,1,documented
-0x7af770,299,,1,documented
+0x7af770,299,NearTwinsD::PartsText7AF770,1,rewritten
 0x7af8a0,324,NearTwins::StateText7AF8A0,1,rewritten
 0x7afa50,117,Text::Create,1,rewritten
 0x7afad0,410,,1,documented
@@ -12017,8 +12017,8 @@ address,size,name,callers,status
 0x88e0b0,333,,1,documented
 0x88e200,1430,,2,documented
 0x88e7b0,2058,,2,documented
-0x88efe0,499,,7,documented
-0x88f1e0,516,,7,documented
+0x88efe0,499,NearTwinsD::SquaresToldOnly,7,rewritten
+0x88f1e0,516,NearTwinsD::SquaresToldWith,7,rewritten
 0x88f3f0,241,Scenery::Cell88F3F0,2,rewritten
 0x88f4f0,555,,2,documented
 0x88f750,127,Stamp::Compare88F750,1,rewritten
@@ -12204,7 +12204,7 @@ address,size,name,callers,status
 0x8b7370,599,,1,documented
 0x8b7640,153,Quad::Destroy4DEF00,1,rewritten
 0x8b7700,126,ObjectRef::Assign,2,rewritten
-0x8b7780,308,,1,documented
+0x8b7780,308,NearTwinsD::PartsText8B7780,1,rewritten
 0x8b78c0,117,Text::Create,1,rewritten
 0x8b7940,117,Text::Create,1,rewritten
 0x8b79c0,1227,,1,documented
@@ -12742,8 +12742,8 @@ address,size,name,callers,status
 0x9008b0,651,,5,documented
 0x900b40,599,,2,documented
 0x900da0,2114,,1,documented
-0x901600,512,,7,documented
-0x901810,473,,2,documented
+0x901600,512,NearTwinsD::NearTold,7,rewritten
+0x901810,473,NearTwinsD::NearLineTold,2,rewritten
 0x901a00,465,,2,documented
 0x901be0,50,,0,documented
 0x901c20,311,,2,documented
@@ -13669,7 +13669,7 @@ address,size,name,callers,status
 0x974900,192,Items::DrawAll974900,2,rewritten
 0x9749c0,891,,2,documented
 0x974d60,30,DeletingDestructor,2,rewritten
-0x974d80,211,,0,documented
+0x974d80,211,NearTwinsD::PartB,0,rewritten
 0x974e60,815,,1,documented
 0x975190,1074,,1,documented
 0x9755e0,79,Destructor::Tables,1,rewritten
@@ -13677,7 +13677,7 @@ address,size,name,callers,status
 0x9757d0,2467,,2,documented
 0x976190,30,DeletingDestructor,2,rewritten
 0x9761b0,221,,1,documented
-0x976290,204,,0,documented
+0x976290,204,NearTwinsD::PartC,0,rewritten
 0x976360,726,,1,documented
 0x976640,79,Destructor::Tables,1,rewritten
 0x9766c0,390,,1,documented
@@ -13696,7 +13696,7 @@ address,size,name,callers,status
 0x9772e0,79,Destructor::Tables,1,rewritten
 0x977370,749,,2,documented
 0x977680,30,DeletingDestructor,2,rewritten
-0x9776a0,196,,0,documented
+0x9776a0,196,NearTwinsD::PartD,0,rewritten
 0x977770,700,,1,documented
 0x977a30,844,,1,documented
 0x977d80,79,Destructor::Tables,1,rewritten
@@ -13714,7 +13714,7 @@ address,size,name,callers,status
 0x9788a0,197,,2,documented
 0x978970,1005,,2,documented
 0x978d80,30,DeletingDestructor,2,rewritten
-0x978da0,215,,0,documented
+0x978da0,215,NearTwinsD::PartA,0,rewritten
 0x978e80,926,,1,documented
 0x979220,1266,,1,documented
 0x979730,79,Destructor::Tables,1,rewritten
@@ -14008,7 +14008,7 @@ address,size,name,callers,status
 0x98e9a0,389,,5,documented
 0x98eb30,498,,2,documented
 0x98ed30,1799,,1,documented
-0x98f7c0,302,,1,documented
+0x98f7c0,302,NearTwinsD::PartsText98F7C0,1,rewritten
 0x98f8f0,114,,1,documented
 0x98f970,201,,2,documented
 0x98fa40,22,,1,documented
@@ -16826,8 +16826,8 @@ address,size,name,callers,status
 0xab0380,376,,1,documented
 0xab0520,498,,9,documented
 0xab0740,50,,1,documented
-0xab0780,398,,1,documented
-0xab0930,384,,5,documented
+0xab0780,398,NearTwinsD::PlaceByNumber,1,rewritten
+0xab0930,384,NearTwinsD::PlaceByBit,5,rewritten
 0xab0ad0,90,CachedInterface,4,rewritten
 0xab0b30,274,,1,documented
 0xab0c50,947,NearTwins::RunningCostAB0C50,4,rewritten
@@ -16911,8 +16911,8 @@ address,size,name,callers,status
 0xabc790,82,GridArea::ValueAt2,1,rewritten
 0xabc910,114,,1,documented
 0xabc990,137,,3,documented
-0xabca20,398,,2,documented
-0xabcbb0,384,,2,documented
+0xabca20,398,NearTwinsD::MeanChangedABCA20,2,rewritten
+0xabcbb0,384,NearTwinsD::MeanChangedABCBB0,2,rewritten
 0xabce10,30,DeletingDestructor,1,rewritten
 0xabce40,499,,1,documented
 0xabd040,372,,1,documented
@@ -17137,7 +17137,7 @@ address,size,name,callers,status
 0xacd9b0,1516,Designer::BuildTool,0,rewritten
 0xace100,171,Animal::Point,1,rewritten
 0xace200,781,,1,documented
-0xace520,440,,1,documented
+0xace520,440,NearTwinsD::MouseMovedACE520,1,rewritten
 0xace6e0,30,DeletingDestructor,3,rewritten
 0xace700,215,Designer::Destructor,1,rewritten
 0xace7e0,1432,Window::Titled,0,rewritten
@@ -17326,7 +17326,7 @@ address,size,name,callers,status
 0xaea730,1519,Designer::BuildTool,0,rewritten
 0xaeae80,171,Animal::Point,1,rewritten
 0xaeaf80,761,,1,documented
-0xaeb280,366,,1,documented
+0xaeb280,366,NearTwinsD::MouseMovedAEB280,1,rewritten
 0xaeb3f0,30,DeletingDestructor,3,rewritten
 0xaeb410,215,Designer::Destructor,1,rewritten
 0xaeb4f0,1516,Designer::BuildTool,0,rewritten
@@ -20390,14 +20390,14 @@ address,size,name,callers,status
 0xbf7200,411,,0,documented
 0xbf73a0,396,,1,documented
 0xbf7530,131,,1,documented
-0xbf75c0,424,,0,documented
+0xbf75c0,424,NearTwinsD::ThreeDrawnBF75C0,0,rewritten
 0xbf7770,372,Device::DrawPoints,0,rewritten
 0xbf78f0,953,,0,documented
 0xbf7cb0,705,,0,documented
 0xbf7f80,372,Device::DrawPoints,0,rewritten
 0xbf8100,1082,,0,documented
 0xbf8540,372,Device::DrawPoints,0,rewritten
-0xbf86c0,398,,0,documented
+0xbf86c0,398,NearTwinsD::ThreeDrawnBF86C0,0,rewritten
 0xbf8850,304,,1,documented
 0xbf8980,205,Place::AtBF7130,0,rewritten
 0xbf8a50,242,,1,documented

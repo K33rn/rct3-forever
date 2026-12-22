@@ -25,7 +25,8 @@ void add_given(GrowingWide &to, Text &made, TextBlock *const *given) {   // (a t
 }
 TextBlock **own_name(TextBlock **to, uint32_t of) { return ((TextBlock * *(__fastcall *)(TextBlock **, uint32_t, uint32_t)) 0x6be770)(to, of, 0); }
 TextBlock **plain_name(TextBlock **to, uint32_t of) { return ((TextBlock * *(__fastcall *)(TextBlock **, uint32_t)) 0xcd23d0)(to, of); }
-enum Bracket { WITH_STATE, ALWAYS, ALWAYS_WITH_STATE };   // the brackets only when it has a state; always, empty without one; always (it has one)
+TextBlock **thing_name(TextBlock **to, uint32_t of) { return tell<TextBlock **>(0x6722d0, singleton(0x8839b0), to, of); }
+enum Bracket { WITH_STATE, ALWAYS, ALWAYS_WITH_STATE, NEVER };   // the brackets only when it has a state; always, empty without one; always (it has one)
 template <uint32_t START, auto NAME, uint32_t IN_WORDS, uint32_t STATE, Bracket HOW> TextBlock **__thiscall line_of(uint8_t *self, TextBlock **to) {
     g_near_twins_b++;
     GrowingWide line;
@@ -33,7 +34,7 @@ template <uint32_t START, auto NAME, uint32_t IN_WORDS, uint32_t STATE, Bracket 
     add_bytes(line, ": ");
     Text part;
     add_given(line, part, NAME(&part.block, field(self, 0x70)));
-    if (HOW != WITH_STATE || field<int32_t>(self, STATE) >= 0) {
+    if (HOW != NEVER && (HOW != WITH_STATE || field<int32_t>(self, STATE) >= 0)) {
         add_bytes(line, " (");
         if (HOW != ALWAYS || field<int32_t>(self, STATE) >= 0) add_given(line, part, tell<TextBlock **>(IN_WORDS, self, &part.block, field(self, STATE)));
         add_bytes(line, ")");
@@ -135,3 +136,7 @@ static const uint8_t first_0x4ec760[] = {0x6a, 0xff, 0x68, 0x14, 0x6d, 0xe1, 0x0
 REWRITE("NearTwinsB::NameChanged4EC760", 0x4ec760, first_0x4ec760, (&name_changed<0x30, 0x2c, 0x4c0850, 0x4c2100>), &g_near_twins_b);
 static const uint8_t first_0xb91980[] = {0x6a, 0xff, 0x68, 0x04, 0x98, 0xe9, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00, 0x50};
 REWRITE("NearTwinsB::NameChangedB91980", 0xb91980, first_0xb91980, (&name_changed<0x24, 0x28, 0xb87790, 0xb8ba60>), &g_near_twins_b);
+static const uint8_t first_0x6deda0[] = {0x6a, 0xff, 0x68, 0x19, 0x46, 0xe4, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00, 0x50};
+REWRITE("NearTwinsB::LineOfName6DEDA0", 0x6deda0, first_0x6deda0, (&line_of<0x6de3d0, thing_name, 0, 0, NEVER>), &g_near_twins_b);
+static const uint8_t first_0x6e53d0[] = {0x6a, 0xff, 0x68, 0xd9, 0x56, 0xe4, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00, 0x50};
+REWRITE("NearTwinsB::LineOfName6E53D0", 0x6e53d0, first_0x6e53d0, (&line_of<0x6e4f40, plain_name, 0, 0, NEVER>), &g_near_twins_b);

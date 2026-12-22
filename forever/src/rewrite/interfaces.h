@@ -36,6 +36,18 @@ inline void refer(uint8_t *reference, uint8_t *handle) {
     ask(reference, 0);
 }
 
+// an object's maker told what kind it makes, once; its class's own (kept at `global`) when none was given
+inline void made_known(uint8_t *maker, uint32_t global, uint32_t kind_of, uint32_t part_at) {
+    const bool own = !maker;
+    if (own) maker = *(uint8_t **)global;
+    if (!maker[4]) {
+        uint32_t kind[5];
+        tell(0xbecc10, maker, tell(0xbeca40, kind, kind_of, part_at));
+        tell(0xbec5e0, kind);
+    }
+    if (own) (*(uint8_t **)global)[4] = 1;
+}
+
 // the array of holders whose items are `stride` apart, each holder `at` into its item
 struct Holders {
     uint8_t *self;

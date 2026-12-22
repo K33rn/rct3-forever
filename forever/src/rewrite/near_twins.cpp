@@ -71,16 +71,7 @@ void *model_made(uint8_t *self, uint8_t *maker, const ModelTables &tables) {
     field(self, 0) = tables.whole, field(self, 4) = tables.list, field(self, 0x20) = tables.part;
     return maker;
 }
-void model_kept(uint8_t *maker, const ModelTables &tables) {
-    const bool own = !maker;
-    if (own) maker = *(uint8_t **)tables.maker;
-    if (!maker[4]) {
-        uint32_t kind[5];
-        tell(0xbecc10, maker, tell(0xbeca40, kind, 0x1305d04u, 0x20u));
-        tell(0xbec5e0, kind);
-    }
-    if (own) (*(uint8_t **)tables.maker)[4] = 1;
-}
+void model_kept(uint8_t *maker, const ModelTables &tables) { made_known(maker, tables.maker, 0x1305d04, 0x20); }
 template <uint32_t WHOLE, uint32_t LIST, uint32_t PART, uint32_t MAKER, uint32_t GIVEN> void *__thiscall model_of(uint8_t *self, uint8_t *maker, uint32_t what) {
     g_near_twins++;
     const ModelTables tables = {WHOLE, LIST, PART, MAKER};
