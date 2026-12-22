@@ -106,4 +106,30 @@ void box_says(void *box, const char *title, const char *message, void *over) {
     box_asks(box, words_of(found), its_title, over, ONE_BUTTON, start);
 }
 
+char &own_byte(Text &&text, uint32_t at) {   // (as own_letter, of a text in bytes)
+    Block &its = text.block;
+    if (its->holders > 1) {
+        --its->holders;
+        void *const room = memory(0x10);
+        its = room ? tell<Block>(0xbcfa40, room, its->bytes, its->length) : nullptr;
+    }
+    if (at >= its->length) {
+        tell(0xbd02b0, &its, at + 1);
+        its->length = at + 1;
+    }
+    return its->bytes[at];
+}
+// The first number after those that the files of a folder have, four digits from `from` on in names of a length.
+int32_t next_number(Files &files, uint32_t length, uint32_t from) {
+    int32_t last = -1;
+    for (; files.more(); files.next()) {
+        const auto is_digit = [from](Text &&its, uint32_t i) { return ((int(__cdecl *)(int))0xdde81c)(own_byte((Text &&)its, from + i)) != 0; };
+        if (!(!files.is_folder() && FileName(files).block->length == length && is_digit(FileName(files), 0) && is_digit(FileName(files), 1) && is_digit(FileName(files), 2) && is_digit(FileName(files), 3))) continue;
+        FileName names[] = {FileName(files), FileName(files), FileName(files), FileName(files)};
+        int32_t number = 0;
+        for (uint32_t i = 0; i < 4; i++) number = number * 10 + (own_byte((Text &&)names[i], from + i) - '0');
+        if (number > last) last = number;
+    }
+    return last + 1;
+}
 }   // namespace

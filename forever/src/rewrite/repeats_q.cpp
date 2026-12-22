@@ -115,19 +115,6 @@ uint8_t __fastcall files_window_told(uint8_t *self, void *, uint32_t what, uint8
 }
 
 // ---- a picture of the screen kept ---------------------------------------------------------------------------------------------
-char &own_byte(Text &&text, uint32_t at) {   // (as own_letter, of a text in bytes)
-    Block &its = text.block;
-    if (its->holders > 1) {
-        --its->holders;
-        void *const room = memory(0x10);
-        its = room ? tell<Block>(0xbcfa40, room, its->bytes, its->length) : nullptr;
-    }
-    if (at >= its->length) {
-        tell(0xbd02b0, &its, at + 1);
-        its->length = at + 1;
-    }
-    return its->bytes[at];
-}
 int c_letter(uint32_t function, char letter) { return ((int(__cdecl *)(int))function)(letter); }
 void __fastcall picture_kept(void *, void *, const char *name) {   // under the first number after those there are
     g_repeats_q++;
@@ -148,21 +135,9 @@ void __fastcall picture_kept(void *, void *, const char *name) {   // under the 
         const Block &its = *of<Block *>(0x458150, &game.block);
         joined(*joined(*joined(*of<Block *>(0x4583a0, &documents.block), &start.block, "\\"), &both.block, its), &folder.block, "\\");
     }
-    int32_t last = -1;
     Files files(folder.block, every);
-    for (; files.more(); files.next()) {
-        if (files.is_folder()) continue;
-        const auto is_digit = [&](Text &&its, int32_t i) { return c_letter(0xdde81c, own_byte((Text &&)its, length + i)) != 0; };
-        if (!(FileName(files).block->length == (uint32_t)length + 8 && is_digit(FileName(files), 0) && is_digit(FileName(files), 1) && is_digit(FileName(files), 2) && is_digit(FileName(files), 3))) continue;
-        FileName first(files), second(files), third(files), fourth(files);
-        const auto digit = [&](Text &its, int32_t i) { return own_byte((Text &&)its, length + i) - '0'; };
-        int32_t number = digit(first, 0);
-        number = number * 10 + digit(second, 1);
-        number = number * 10 + digit(third, 2);
-        number = number * 10 + digit(fourth, 3);
-        if (number > last) last = number;
-    }
-    print(path, "%s%s%04d.bmp", letters_of(folder.block), called, last + 1);
+    const int32_t number = next_number(files, (uint32_t)length + 8, (uint32_t)length);
+    print(path, "%s%s%04d.bmp", letters_of(folder.block), called, number);
     ask(ask<void *>(screen, 0xcc), 0x1c, path);
 }
 
