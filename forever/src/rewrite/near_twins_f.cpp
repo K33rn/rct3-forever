@@ -1,54 +1,14 @@
 // More functions the game has in nearly equal versions, each written once here (see near_twins.cpp): pieces of a model put into the
 // card's memory together, triangles put in order from three sides, files' places looked for by their folders, a guest followed.
-#include "card_buffers.h"
 #include "exact_math.h"
 #include "game_text.h"
+#include "model_vertices.h"
 
 namespace {
 
 volatile long g_near_twins_f;
 
 // ---- pieces moved to where they are and shown as one mesh --------------------------------------------------------------------
-struct ModelVertex { float at[3], normal[3]; uint32_t colour; float u, v; };
-struct Model { uint32_t words[4]; uint32_t how; uint32_t word14; int32_t vertex_count, number_count; const ModelVertex *vertices; const uint32_t *numbers; };
-static_assert(sizeof(ModelVertex) == 0x24, "as the card has it");
-using Matrix = const float (*)[4];
-
-// NORMAL: the orders in which its three sums are added (exact_math.h)
-template <int X, int Y, int Z> struct Order {
-    static void turn(const ModelVertex &from, Matrix m, ModelVertex &to) {
-        const auto axis = [&](int i, int c) { return (Exact)from.normal[i] * m[i][c]; };
-        const Exact none = 0.0f;
-        const float x = kept(summed<X>(axis(0, 0), axis(1, 0), axis(2, 0)) + m[3][0] * none), y = kept(summed<Y>(axis(0, 1), axis(1, 1), axis(2, 1)) + m[3][1] * none),
-                    z = kept(summed<Z>(axis(0, 2), axis(1, 2), axis(2, 2)) + m[3][2] * none);
-        to.normal[0] = x, to.normal[1] = y, to.normal[2] = z;
-    }
-};
-// where the vertex comes to; how far along the third axis is given before it is rounded
-Exact vertex_moved(const ModelVertex &from, Matrix m, ModelVertex &to) {
-    const auto along = [&](int c) { return (((Exact)from.at[2] * m[2][c] + (Exact)from.at[1] * m[1][c]) + (Exact)from.at[0] * m[0][c]) + m[3][c]; };
-    const Exact z = along(2);
-    to.at[0] = kept(along(0)), to.at[1] = kept(along(1)), to.at[2] = kept(z);
-    return z;
-}
-uint32_t opaque_bits(float opaque) {   // (never quite all)
-    const uint32_t level = opaque <= 0.0f ? 0 : opaque >= 1.0f ? 0xfe : (uint32_t)whole((Exact)opaque * 254.0f);
-    return level << 24;
-}
-// the numbers of each model's triangles, after those of the models before
-template <class MODEL_OF> bool numbers_copied(void *numbers, uint32_t count, const int32_t &pieces, MODEL_OF model_of) {
-    uint16_t *to = card_opened<uint16_t>(numbers, count);
-    if (!to) return false;
-    uint16_t before = 0;
-    for (int32_t i = 0; i < pieces; i++) {
-        const Model *const model = model_of(i);
-        for (int32_t k = 0; k < model->number_count; k++) *to++ = (uint16_t)(model->numbers[k] + before);
-        before = (uint16_t)(before + model->vertex_count);
-    }
-    card_closed(numbers);
-    return true;
-}
-
 struct Piece { uint8_t before[0x20]; float where[4][4]; uint8_t between[0xc]; const Model *model; uint8_t more[0x1c]; float opaque; };
 void drawn_from_both_sides(bool on) {   // (when the player's settings say so)
     if (field<uint8_t>(field<void *>(*(void **)0x12f018c, 0x24), 2)) ask(*(void **)0x13d0db8, 0xa4, 5u, on ? 2u : 3u);
@@ -83,14 +43,6 @@ template <uint32_t COUNTS> void __thiscall pieces_shown(uint8_t *self, Piece *co
 
 // ---- the same for what is waiting to be shown, with its picture's part ------------------------------------------------------
 struct Waiting { const Model *model; uint32_t words[3]; float where[4][4]; uint32_t in_picture, picture; const float (*moved)[4][4]; float opaque; };
-struct Placed { uint32_t word0; float x, z, times_u, times_v; };   // where a picture lies on the ground
-enum How : uint32_t { ANIMATED = 0xa, FIRST = 0x10, SECOND = 0x20, THIRD = 0x40, ON_GROUND = 0x1000, UP_WALLS = 0x4000 };
-template <class NORMAL, bool CLEAR> Exact vertex_put(const ModelVertex &from, const Waiting &piece, uint32_t opaque, ModelVertex &to) {
-    const Exact z = vertex_moved(from, piece.where, to);
-    NORMAL::turn(from, piece.where, to);
-    to.colour = CLEAR ? (from.colour & 0xffffff) | opaque : from.colour;
-    return z;
-}
 // a wall's picture is laid along it, by the way it looks most
 void laid_on_ground(ModelVertex &to, Exact z, const Placed &p, bool up_walls) {
     if (!up_walls || to.normal[1] > 0.7070000171661377f || to.normal[1] < -0.7070000171661377f) {
@@ -116,27 +68,15 @@ template <uint32_t PIECES, bool CLEAR, class PLAIN, class MOVING> void __stdcall
             const Waiting &piece = piece_of(i);
             const Model &model = *piece.model;
             const uint32_t opaque = CLEAR ? opaque_bits(piece.opaque) : 0;
-            const ModelVertex *from = model.vertices;
             if (model.how & ANIMATED) {
-                float times[2], plus[2];
-                tell(0x498840, *(void **)0x12f46a4, piece.in_picture, (float *)times, (float *)plus);
-                for (int32_t k = 0; k < model.vertex_count; k++, from++, to++) {
-                    vertex_put<MOVING, CLEAR>(*from, piece, opaque, *to);
-                    to->u = kept((Exact)times[0] * from->u + plus[0]), to->v = kept((Exact)times[1] * from->v + plus[1]);
-                }
+                to = moving_written<MOVING, CLEAR>(model, piece.where, piece.in_picture, opaque, to);
             } else if (model.how & ON_GROUND) {
                 Placed placed;
-                tell(0x42d200, &placed);
-                tell(0x42dea0, *(void **)0x1103be0, &placed, piece.picture, model.how);
-                for (int32_t k = 0; k < model.vertex_count; k++, from++, to++) laid_on_ground(*to, vertex_put<Order<21, 210, 21>, CLEAR>(*from, piece, opaque, *to), placed, model.how & UP_WALLS);
+                place_on_ground(placed, piece.picture, model.how);
+                const ModelVertex *from = model.vertices;
+                for (int32_t k = 0; k < model.vertex_count; k++, from++, to++) laid_on_ground(*to, vertex_put<Order<21, 210, 21>, CLEAR>(*from, piece.where, opaque, *to), placed, model.how & UP_WALLS);
             } else {
-                Matrix m = (Matrix)0x10f2fa0;
-                if (piece.moved && model.how & (FIRST | SECOND | THIRD)) m = piece.moved[model.how & FIRST ? 0 : model.how & SECOND ? 1 : 2];
-                for (int32_t k = 0; k < model.vertex_count; k++, from++, to++) {
-                    vertex_put<PLAIN, CLEAR>(*from, piece, opaque, *to);
-                    const Exact u = from->u, v = from->v;
-                    to->u = kept((u * m[0][0] + v * m[1][0]) + m[2][0]), to->v = kept((v * m[1][1] + u * m[0][1]) + m[2][1]);
-                }
+                to = still_written<PLAIN, CLEAR>(model, piece.where, piece.moved, opaque, to);
             }
         }
         card_closed(vertices);

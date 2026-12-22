@@ -32,13 +32,13 @@ static void ne_skeleton(Rng &r, bool may_have_none) {
     for (int i = 20; i < 40; i += 2) arena<float>(0x1c100 + (vertices ? vertices - 1 : 0) * 0x50)[i] = nt_real(r), arena<U>(0x1c100 + (vertices ? vertices - 1 : 0) * 0x50)[i + 1] = (U)r.range(0, 4);
     for (int p = 0; p < 3; p++) { for (int i = 0; i < 12; i++) arena<float>(0x1c400 + p * 0x30)[i] = nt_real(r); *arena<U>(0x1c410 + p * 0x30) = (U)r.range(0, 4); }
 }
-static void ne_card(Rng &r, int size, U shares) {   // eight bones; up to four runs
+static void ne_card(Rng &r, int size, U shares, U bones = 0x18) {   // eight bones; up to four runs
     U *const a = arena<U>(0x60);
     a[0] = ic_p(0x1c000), a[1] = ic_p(0x1c200), ((float *)a)[2] = r.range(0, 3) ? (float)r.range(0, 100) * 0.0101f : nt_real(r), a[3] = ic_p(0x1c210), a[4] = ic_p(0x1c220), a[5] = ic_p(0x1c400), a[6] = ic_p(0x1d000);
     for (int i = 0; i < 128; i++) arena<float>(0x1c000)[i] = nt_real(r);
     for (int i = 0; i < 8; i++) arena<float>(0x1c200)[i] = nt_real(r);
     uint16_t *w = arena<uint16_t>(0x1c220);
-    *w++ = (uint16_t)size, *w++ = (uint16_t)(0x24 + r.range(0, 1) * 4), *w++ = (uint16_t)r.next();
+    *w++ = (uint16_t)size, *w++ = (uint16_t)((bones > 0x18 ? 0x30 : 0x24) + r.range(0, 1) * 4), *w++ = (uint16_t)r.next();
     int in = 0;
     for (int n = r.range(0, 4); n--;) {
         if (r.range(0, 3) == 0) *w++ = 0, *w++ = (uint16_t)r.range(1, 2);
@@ -48,9 +48,9 @@ static void ne_card(Rng &r, int size, U shares) {   // eight bones; up to four r
     for (; in < 24; in++) {
         uint8_t *const v = arena<uint8_t>(0x1c400 + in * size);
         for (int i = 0; i < size; i += 4) *(float *)(v + i) = nt_real(r);
-        for (U i = 0x18; i < shares + 8; i++) v[i] = (uint8_t)(i < 0x1c ? r.range(0, 7) : r.next());
-        if (shares == 0x1a) v[0x1a] = (uint8_t)r.range(0, 7), v[0x1b] = (uint8_t)r.range(0, 7);
-        for (int i = 0; i < 2; i++) *(float *)(v + shares + (shares == 0x1a ? 6 : 8) + i * 4) = nt_real(r);
+        for (U i = bones; i < shares + 8; i++) v[i] = (uint8_t)(i < bones + 4 ? r.range(0, 7) : r.next());
+        if (shares == bones + 2) v[shares] = (uint8_t)r.range(0, 7), v[shares + 1] = (uint8_t)r.range(0, 7);
+        for (int i = 0; i < 2; i++) *(float *)(v + shares + (shares == bones + 2 ? 6 : 8) + i * 4) = nt_real(r);
     }
 }
 static float __cdecl ne_random() { dev_note(0x475180, 1); return (float)(dev_next() % 9) * 0.125f; }
@@ -104,6 +104,8 @@ static void __thiscall ne_middle(void *self, float *to) { h6_note<0xaae430>((U)(
             {{0xc26ef0, NONE, true, 0, {}, bones, {}, [=](Rng &r) { ne_skeleton(r, false); }, 'v'}, 't', {}},
             {{0xbf2880, NONE, true, 0, {}, {}, {}, [](Rng &r) { ne_card(r, 0x2c, 0x1c); }, 'v'}, '7', {}},
             {{0xbf2290, NONE, true, 0, {}, {}, {}, [](Rng &r) { ne_card(r, 0x28, 0x1a); }, 'v'}, '7', {}},
+            {{0xbf2e70, NONE, true, 0, {}, {}, {}, [](Rng &r) { ne_card(r, 0x38, 0x2a, 0x28); }, 'v'}, '7', {}},
+            {{0xbf3500, NONE, true, 0, {}, {}, {}, [](Rng &r) { ne_card(r, 0x3c, 0x2c, 0x28); }, 'v'}, '7', {}},
             {{0xa123b0, 0x1342680, true, 0, {}, line(0xa11350, 0xa11af0), {}, [](Rng &r) { ne_line(r, 0x120, 0x13c); }, 'w'}, 't', {}},
             {{0xa158d0, 0x134269c, true, 0, {}, line(0xa14b70, 0xa15390), {}, [](Rng &r) { ne_line(r, 0x110, 0x12c); }, 'w'}, 't', {}},
             {{0xada110, 0x13ce450, true, 0, {}, looks, {}, [=](Rng &r) { *(U *)0x13ce55c = *(U *)0x13ce450; slots(r, {0x5c, 0x94, 0xb0, 0x78, 0xd0}, 0x44); }, 'v'}, 't', {0x13ce55c}},

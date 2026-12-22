@@ -14,6 +14,7 @@ static Result nc_call(const NcCase &n, void *fn) {   // (the globals it may set:
     else if (n.how == '7') ((void(__fastcall *)(U, U, U, U, U, U, U))fn)(a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
     else if (n.c.args == 5) got.i = ((U(__thiscall *)(void *, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4]);
     else if (n.c.args == 6) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5]);
+    else if (n.c.args == 7) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
     else if (n.c.args == 9) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]);
     else if (n.c.args == 8) got.i = ((U(__thiscall *)(void *, U, U, U, U, U, U, U, U))fn)(arena<void>(IC_SELF), a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]);
     else got = ic_call(n.c, fn);

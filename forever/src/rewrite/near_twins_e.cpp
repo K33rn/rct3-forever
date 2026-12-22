@@ -164,9 +164,10 @@ void __thiscall skeleton_moved_as_needed(Skeleton *self) {
 
 // ---- vertices moved by up to four bones, for the card -----------------------------------------------------------------------
 // runs of vertices: the sizes of a vertex before and after, then for each run its vertices times four and how many bones each has, less
-// one; 0 and a number for so many to pass over, 0 and 0 at the end. SHARES and COLOUR: where a vertex has them
-struct CardVertex { float at[3], normal[3]; uint32_t colour; float u, v; };
-template <uint32_t SHARES, uint32_t COLOUR, bool X_FIRST_LAST>
+// one; 0 and a number for so many to pass over, 0 and 0 at the end. BONES, SHARES and COLOUR: where a vertex has them, after its one or
+// two directions; then the orders of sums (exact_math.h): the place's first and other two by the first bone, the other two by more, a
+// direction's first
+template <uint32_t BONES, uint32_t SHARES, uint32_t COLOUR, int FIRST_X, int FIRST_YZ, int MORE_YZ, int TURNED_X>
 void __fastcall vertices_for_card(const float (*bones)[4][4], const float *times, float strength, const float *plus, const uint16_t *runs, const uint8_t *from, uint8_t *to) {
     g_near_twins_e++;
     const uint32_t size = runs[0], size_after = runs[1];
@@ -183,34 +184,38 @@ void __fastcall vertices_for_card(const float (*bones)[4][4], const float *times
         }
         const uint32_t more = *runs & 3;
         for (const uint8_t *const end = from + (*runs++ >> 2) * size; from < end; from += size, to += size_after) {
-            const float *const p = (const float *)from, *const n = p + 3, *const uv = (const float *)(from + COLOUR + 4);
-            const float(*const first)[4] = bones[from[0x18]];
-            CardVertex &out = *(CardVertex *)to;
+            const float *const p = (const float *)from, *const uv = (const float *)(from + COLOUR + 4);
+            const float(*const first)[4] = bones[from[BONES]];
+            float *const out = (float *)to;
             const Exact x = p[0], y = p[1], z = p[2];
-            Exact ax = ((x * first[0][0] + y * first[1][0]) + z * first[2][0]) + first[3][0];
-            Exact ay = ((y * first[1][1] + x * first[0][1]) + z * first[2][1]) + first[3][1];
-            Exact az = ((y * first[1][2] + x * first[0][2]) + z * first[2][2]) + first[3][2];
+            Exact ax = summed<FIRST_X>(x * first[0][0], y * first[1][0], z * first[2][0]) + first[3][0];
+            Exact ay = summed<FIRST_YZ>(x * first[0][1], y * first[1][1], z * first[2][1]) + first[3][1];
+            Exact az = summed<FIRST_YZ>(x * first[0][2], y * first[1][2], z * first[2][2]) + first[3][2];
             if (more) {
                 const auto share = [&](uint32_t i) { return (Exact)from[SHARES + i] * 0.003921568859368563f; };
                 const float own = kept(share(0));
                 ax *= own, ay *= own, az = kept(az * own);
                 for (uint32_t k = 2; k <= more + 1; k++) {   // (the second bone last)
                     const uint32_t i = k <= more ? k : 1;
-                    const float(*const m)[4] = bones[from[0x18 + i]];
+                    const float(*const m)[4] = bones[from[BONES + i]];
                     const Exact s = i == 1 ? kept(share(1)) : share(i);
                     ax += (((z * m[2][0] + y * m[1][0]) + x * m[0][0]) + m[3][0]) * s;
-                    ay += (((z * m[2][1] + x * m[0][1]) + y * m[1][1]) + m[3][1]) * s;
-                    az += (((z * m[2][2] + x * m[0][2]) + y * m[1][2]) + m[3][2]) * s;
+                    ay += (summed<MORE_YZ>(x * m[0][1], y * m[1][1], z * m[2][1]) + m[3][1]) * s;
+                    az += (summed<MORE_YZ>(x * m[0][2], y * m[1][2], z * m[2][2]) + m[3][2]) * s;
                     az = kept(az);
                 }
             }
-            out.at[0] = kept(ax), out.at[1] = kept(ay), out.at[2] = kept(az);
-            // (by the first bone alone)
-            const auto turned = [&](int axis, int c) { return (Exact)n[axis] * first[axis][c]; };
-            out.normal[0] = kept(X_FIRST_LAST ? (turned(1, 0) + turned(2, 0)) + turned(0, 0) : (turned(2, 0) + turned(0, 0)) + turned(1, 0));
-            for (int c = 1; c < 3; c++) out.normal[c] = kept((turned(2, c) + turned(1, c)) + turned(0, c));
-            out.colour = (*(const uint32_t *)(from + COLOUR) & 0xffffff) | (((from[COLOUR + 3] + 1) * (uint32_t)opaque) << 16 & 0xff000000);
-            out.u = kept(times_u * uv[0] + plus_u), out.v = kept(times_v * uv[1] + plus_v);
+            out[0] = kept(ax), out[1] = kept(ay), out[2] = kept(az);
+            // the directions by the first bone alone; the second's last part is lost to the number after it, as in the game
+            const uint32_t AFTER = BONES / 4 - (BONES > 0x18);
+            for (uint32_t n = 3; n < AFTER; n += 3) {
+                const auto turned = [&](int axis, int c) { return (Exact)p[n + axis] * first[axis][c]; };
+                out[n] = kept(summed<TURNED_X>(turned(0, 0), turned(1, 0), turned(2, 0)));
+                for (int c = 1; c < 3; c++) out[n + c] = kept((turned(2, c) + turned(1, c)) + turned(0, c));
+            }
+            if (BONES > 0x18) ((uint32_t *)out)[8] = ((const uint32_t *)from)[9];
+            ((uint32_t *)out)[AFTER] = (*(const uint32_t *)(from + COLOUR) & 0xffffff) | (((from[COLOUR + 3] + 1) * (uint32_t)opaque) << 16 & 0xff000000);
+            out[AFTER + 1] = kept(times_u * uv[0] + plus_u), out[AFTER + 2] = kept(times_v * uv[1] + plus_v);
         }
     }
 }
@@ -327,9 +332,9 @@ REWRITE("NearTwinsE::SkeletonMoved", 0xc26020, first_0xc26020, (&skeleton_moved)
 static const uint8_t first_0xc26ef0[] = {0x55, 0x8b, 0xec, 0x83, 0xe4, 0xf0, 0x81, 0xec, 0x44, 0x01, 0x00, 0x00, 0x53, 0x56};
 REWRITE("NearTwinsE::SkeletonMovedAsNeeded", 0xc26ef0, first_0xc26ef0, (&skeleton_moved_as_needed), &g_near_twins_e);
 static const uint8_t first_0xbf2880[] = {0x83, 0xec, 0x24, 0xd9, 0x44, 0x24, 0x28, 0x53, 0xd8, 0x0d, 0xc0, 0x64, 0xf2, 0x00};
-REWRITE("NearTwinsE::VerticesForCardBF2880", 0xbf2880, first_0xbf2880, (&vertices_for_card<0x1c, 0x20, false>), &g_near_twins_e);
+REWRITE("NearTwinsE::VerticesForCardBF2880", 0xbf2880, first_0xbf2880, (&vertices_for_card<0x18, 0x1c, 0x20, 12, 102, 201, 201>), &g_near_twins_e);
 static const uint8_t first_0xbf2290[] = {0x83, 0xec, 0x24, 0xd9, 0x44, 0x24, 0x28, 0x53, 0xd8, 0x0d, 0xc0, 0x64, 0xf2, 0x00};
-REWRITE("NearTwinsE::VerticesForCardBF2290", 0xbf2290, first_0xbf2290, (&vertices_for_card<0x1a, 0x1c, true>), &g_near_twins_e);
+REWRITE("NearTwinsE::VerticesForCardBF2290", 0xbf2290, first_0xbf2290, (&vertices_for_card<0x18, 0x1a, 0x1c, 12, 102, 201, 120>), &g_near_twins_e);
 static const uint8_t first_0xa123b0[] = {0x6a, 0xff, 0x68, 0x50, 0x9d, 0xe7, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00, 0x50};
 REWRITE("NearTwinsE::PlaceChangedA123B0", 0xa123b0, first_0xa123b0, (&place_changed<LINE_A>), &g_near_twins_e);
 static const uint8_t first_0xa158d0[] = {0x6a, 0xff, 0x68, 0x70, 0x9f, 0xe7, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00, 0x50};
@@ -344,3 +349,7 @@ static const uint8_t first_0xab35b0[] = {0x55, 0x8b, 0xec, 0x83, 0xe4, 0xf0, 0x8
 REWRITE("NearTwinsE::PlacedAtHeightAB35B0", 0xab35b0, first_0xab35b0, (&placed_at_height<5, 0>), &g_near_twins_e);
 static const uint8_t first_0xab2ec0[] = {0x55, 0x8b, 0xec, 0x83, 0xe4, 0xf0, 0x81, 0xec, 0x84, 0x00, 0x00, 0x00, 0x53, 0x56};
 REWRITE("NearTwinsE::PlacedBeside", 0xab2ec0, first_0xab2ec0, (&placed_beside), &g_near_twins_e);
+static const uint8_t first_0xbf2e70[] = {0x83, 0xec, 0x28, 0xd9, 0x44, 0x24, 0x2c, 0x53, 0xd8, 0x0d, 0xc0, 0x64, 0xf2, 0x00};
+REWRITE("NearTwinsE::VerticesForCardBF2E70", 0xbf2e70, first_0xbf2e70, (&vertices_for_card<0x28, 0x2a, 0x2c, 12, 210, 201, 102>), &g_near_twins_e);
+static const uint8_t first_0xbf3500[] = {0x83, 0xec, 0x28, 0xd9, 0x44, 0x24, 0x2c, 0x53, 0xd8, 0x0d, 0xc0, 0x64, 0xf2, 0x00};
+REWRITE("NearTwinsE::VerticesForCardBF3500", 0xbf3500, first_0xbf3500, (&vertices_for_card<0x28, 0x2c, 0x30, 201, 201, 210, 102>), &g_near_twins_e);
