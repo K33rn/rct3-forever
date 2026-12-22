@@ -4568,7 +4568,7 @@ address,size,name,callers,status
 0x5ab100,212,ReferenceField::Load,1,rewritten
 0x5ab230,201,,6,documented
 0x5ab300,132,,3,documented
-0x5ab390,992,,2,documented
+0x5ab390,992,RepeatsJ::RideAsOther,2,rewritten
 0x5ab770,868,,4,documented
 0x5abae0,285,,1,documented
 0x5abc20,784,,1,documented
@@ -5099,8 +5099,8 @@ address,size,name,callers,status
 0x5e15a0,258,ObjectArray::SetCapacity,2,rewritten
 0x5e1750,1937,Class::Construct,2,rewritten
 0x5e1f20,519,,1,documented
-0x5e2130,1052,,1,documented
-0x5e2550,1151,,1,documented
+0x5e2130,1052,RepeatsJ::TrackGone,1,rewritten
+0x5e2550,1151,RepeatsJ::TrackCopied,1,rewritten
 0x5e29d0,334,,1,documented
 0x5e2b20,5068,,1,documented
 0x5e3f00,459,,2,documented
@@ -5130,7 +5130,7 @@ address,size,name,callers,status
 0x5e92a0,2726,,1,documented
 0x5e9d60,939,,2,documented
 0x5ea110,1098,,5,documented
-0x5ea560,635,,3,documented
+0x5ea560,635,RepeatsJ::TrainFaced,3,rewritten
 0x5ea7e0,31,,2,documented
 0x5ea870,18,Destructor::TablesThenBase,1,rewritten
 0x5ea8a0,29,,1,documented
@@ -5819,7 +5819,7 @@ address,size,name,callers,status
 0x63ee50,30,DeletingDestructor,1,rewritten
 0x63ee70,7,BaseClass::SetClass,1,rewritten
 0x63ee80,73,IntArray::Assign,2,rewritten
-0x63eed0,1059,,1,documented
+0x63eed0,1059,RepeatsJ::PrizeText,1,rewritten
 0x63f310,573,,1,documented
 0x63f550,314,Class::Construct,2,rewritten
 0x63f6b0,92,Managed::Destroy46D230,1,rewritten
@@ -8903,7 +8903,7 @@ address,size,name,callers,status
 0x75a550,120,,4,documented
 0x75a5d0,201,Named::TextOf75A5D0,2,rewritten
 0x75a6a0,201,Named::TextOf75A5D0,2,rewritten
-0x75a800,878,,2,documented
+0x75a800,878,RepeatsJ::GuestNamed,2,rewritten
 0x75ab70,126,ObjectRef::Assign,2,rewritten
 0x75abf0,532,,3,documented
 0x75ae10,126,ObjectRef::Assign,8,rewritten
@@ -9163,7 +9163,7 @@ address,size,name,callers,status
 0x781d80,30,DeletingDestructor,2,rewritten
 0x781da0,1616,,4,documented
 0x782430,137,InterfaceWalks::MembersFollow,2,rewritten
-0x7824c0,2103,,2,documented
+0x7824c0,2103,RepeatsJ::GroupDoing,2,rewritten
 0x782d10,1851,,2,documented
 0x783450,341,,1,documented
 0x7836e0,48,QueryInterface,0,rewritten
@@ -9848,7 +9848,7 @@ address,size,name,callers,status
 0x7c3470,11,,9,documented
 0x7c3480,102,,3,documented
 0x7c34f0,278,Ranking::Order7C34F0,3,rewritten
-0x7c3610,541,,11,documented
+0x7c3610,541,RepeatsJ::LooksChosen,11,rewritten
 0x7c3850,33,Record::SetFields,3,rewritten
 0x7c38d0,844,,3,documented
 0x7c3c60,58,,2,documented
@@ -14313,7 +14313,7 @@ address,size,name,callers,status
 0x9af320,451,,1,documented
 0x9af4f0,4872,,1,documented
 0x9b0800,141,,2,documented
-0x9b0890,1026,,5,documented
+0x9b0890,1026,RepeatsJ::FireworksFound,5,rewritten
 0x9b0ca0,4249,FireworkMixer::Build,1,rewritten
 0x9b1d50,654,,1,documented
 0x9b1fe0,436,,1,documented
@@ -15861,7 +15861,7 @@ address,size,name,callers,status
 0xa494f0,179,Destructor::Steps,7,rewritten
 0xa495e0,1154,,1,documented
 0xa49ab0,3213,FrontScreen::HoverText,1,rewritten
-0xa4a750,1514,,1,documented
+0xa4a750,1514,RepeatsJ::KindName,1,rewritten
 0xa4ad40,379,,2,documented
 0xa4aec0,558,,1,documented
 0xa4b120,30,DeletingDestructor,3,rewritten
@@ -16275,7 +16275,7 @@ address,size,name,callers,status
 0xa7d3a0,934,Class::Construct,3,rewritten
 0xa7d8a0,614,,2,documented
 0xa7db10,512,,1,documented
-0xa7de70,1968,,3,documented
+0xa7de70,1968,RepeatsJ::DoorPlaced,3,rewritten
 0xa7e700,162,ObjectRef::CallWith,1,rewritten
 0xa7e7f0,14,,1,documented
 0xa7e800,105,Factory::Create,1,rewritten
@@ -17938,7 +17938,7 @@ address,size,name,callers,status
 0xb2fb80,30,DeletingDestructor,1,rewritten
 0xb2fba0,7,BaseClass::SetClass,1,rewritten
 0xb2fbc0,126,ObjectRef::Assign,2,rewritten
-0xb2fc40,690,,1,documented
+0xb2fc40,690,RepeatsJ::ToolMade,1,rewritten
 0xb30030,90,CachedInterface,2,rewritten
 0xb30090,494,,1,documented
 0xb30280,714,RepeatsB::ShelterNamed,1,rewritten
@@ -21941,7 +21941,7 @@ address,size,name,callers,status
 0xc6fc70,212,,0,documented
 0xc6fd50,94,,2,documented
 0xc6fdb0,1041,NearTwinsK::StageSetC6FDB0,1,rewritten
-0xc70230,872,,1,documented
+0xc70230,872,RepeatsJ::SettingGiven,1,rewritten
 0xc70620,211,,1,documented
 0xc70770,391,Record::CopyFields,2,rewritten
 0xc70da0,673,Lights::SetDirectional,1,rewritten
