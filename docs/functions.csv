@@ -7,7 +7,7 @@ address,size,name,callers,status
 0x401200,38,Field::Delete,0,rewritten
 0x4012e0,36,SharedBuffer::Release,9633,rewritten
 0x401310,408,,11,documented
-0x4014b0,1911,,3,documented
+0x4014b0,1911,RepeatsG::FileName,3,rewritten
 0x401c30,2315,RepeatsA::DesignName,2,rewritten
 0x402550,501,,5,documented
 0x402750,33,,2,documented
@@ -283,7 +283,7 @@ address,size,name,callers,status
 0x410ed0,8107,Cheats::Init,1,rewritten
 0x412e80,30,DeletingDestructor,1,rewritten
 0x412ea0,76,Effect::Pass412EA0,1,rewritten
-0x412ef0,1747,,2,documented
+0x412ef0,1747,RepeatsG::NameNoticed,2,rewritten
 0x413650,46,,27,documented
 0x413680,59,Listener::~Listener(quiet),57,rewritten
 0x4136c0,211,,1,documented
@@ -791,7 +791,7 @@ address,size,name,callers,status
 0x43eb90,860,,1,documented
 0x43ef00,50,Array::Delete421120,1,rewritten
 0x43ef40,107,,1,documented
-0x43f410,1923,,1,documented
+0x43f410,1923,RepeatsG::GameOpened,1,rewritten
 0x43fba0,30,DeletingDestructor,0,rewritten
 0x43fbc0,804,,1,documented
 0x43fef0,30,DeletingDestructor,1,rewritten
@@ -2696,7 +2696,7 @@ address,size,name,callers,status
 0x4d7c50,535,,1,documented
 0x4d7e70,299,,69,documented
 0x4d7fc0,792,,1,documented
-0x4d8310,5675,,1,documented
+0x4d8310,5675,RepeatsG::RideWindowTold,1,rewritten
 0x4d9940,456,NearTwinsB::NameChangedAndShown,1,rewritten
 0x4d9b10,983,,2,documented
 0x4d9ef0,12573,AttractionDialog::BuildIcons,1,rewritten
@@ -11782,7 +11782,7 @@ address,size,name,callers,status
 0x8720c0,60,Listener::~Listener,2,rewritten
 0x872120,86,Linked::Delete,1,rewritten
 0x872180,135,Shared::Assign591190,1,rewritten
-0x872210,1056,,1,documented
+0x872210,1056,RepeatsG::EffectSorted,1,rewritten
 0x8726a0,199,,2,documented
 0x872770,457,,0,documented
 0x872940,43,Listener::Construct872940,0,rewritten
@@ -15342,7 +15342,7 @@ address,size,name,callers,status
 0xa13340,1290,,1,documented
 0xa13850,857,,1,documented
 0xa13c90,105,Factory::Create,1,rewritten
-0xa13d00,831,,1,documented
+0xa13d00,831,RepeatsG::PieceGone,1,rewritten
 0xa14040,725,,1,documented
 0xa14320,30,DeletingDestructor,3,rewritten
 0xa14350,48,QueryInterface,0,rewritten
@@ -16418,7 +16418,7 @@ address,size,name,callers,status
 0xa89f30,263,,3,documented
 0xa8a040,272,,3,documented
 0xa8a150,235,Animal::CheckA8A150,2,rewritten
-0xa8a240,1024,,1,documented
+0xa8a240,1024,RepeatsG::PeopleInPool,1,rewritten
 0xa8a6c0,971,,1,documented
 0xa8aa90,189,,1,documented
 0xa8ab50,161,Scenery::Has,3,rewritten
@@ -16871,7 +16871,7 @@ address,size,name,callers,status
 0xab5f10,236,,4,documented
 0xab6000,79,,5,documented
 0xab6050,8407,PoolComplex::ColoursAB6050,14,rewritten
-0xab8210,3040,,1,documented
+0xab8210,3040,RepeatsG::TilesAround,1,rewritten
 0xab8df0,26,,0,documented
 0xab8e10,48,ObjectArray::Free,2,rewritten
 0xab8e40,265,ObjectArray::SetCapacity,6,rewritten
