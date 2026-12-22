@@ -2824,7 +2824,7 @@ address,size,name,callers,status
 0x4e7590,2154,,3,documented
 0x4e7e00,1713,NearTwinsG::MovedToEnd,1,rewritten
 0x4e84c0,624,AttractionPerson::FartherPoint,6,rewritten
-0x4e8730,2348,,1,documented
+0x4e8730,2348,RepeatsF::StrokeFound,1,rewritten
 0x4e9060,3560,,4,documented
 0x4e9e50,1228,,2,documented
 0x4ea320,90,,1,documented
@@ -4796,7 +4796,7 @@ address,size,name,callers,status
 0x5c3dc0,1258,,1,documented
 0x5c42b0,802,,1,documented
 0x5c45e0,352,,6,documented
-0x5c4740,1894,,1,documented
+0x5c4740,1894,RepeatsF::PieceLooks,1,rewritten
 0x5c4eb0,1895,,6,documented
 0x5c5620,652,,1,documented
 0x5c58b0,1572,,3,documented
@@ -13062,7 +13062,7 @@ address,size,name,callers,status
 0x92c520,147,,1,documented
 0x92c5c0,322,,1,documented
 0x92c710,630,,1,documented
-0x92c990,2124,,1,documented
+0x92c990,2124,RepeatsF::AllLayersDrawn,1,rewritten
 0x92d1e0,35,,1,documented
 0x92d210,87,,1,documented
 0x92d2d0,651,,1,documented
@@ -13105,7 +13105,7 @@ address,size,name,callers,status
 0x930f30,4649,,1,documented
 0x932160,1874,,1,documented
 0x9328c0,452,,1,documented
-0x932ac0,2358,,7,documented
+0x932ac0,2358,RepeatsF::LayerSetUp,7,rewritten
 0x933450,258,ObjectArray::SetCapacity,1,rewritten
 0x933570,1149,Record::Make933570,1,rewritten
 0x9339f0,48,ObjectArray::Free,1,rewritten
@@ -15423,7 +15423,7 @@ address,size,name,callers,status
 0xa1bfe0,582,,5,documented
 0xa1c230,81,,1,documented
 0xa1c290,1042,,0,documented
-0xa1c6b0,1770,,2,documented
+0xa1c6b0,1770,RepeatsF::TutorialTexts,2,rewritten
 0xa1cda0,73,Bird::ClearA1CDA0,5,rewritten
 0xa1cdf0,57,,1,documented
 0xa1ce30,86,List::LoopA1CE30,2,rewritten
@@ -17197,7 +17197,7 @@ address,size,name,callers,status
 0xad94a0,30,DeletingDestructor,2,rewritten
 0xad94c0,105,Factory::Create,1,rewritten
 0xad9530,105,Factory::Create,1,rewritten
-0xad95a0,1106,,3,documented
+0xad95a0,1106,RepeatsF::Copied,3,rewritten
 0xad9a00,1794,NearTwinsJ::MadeLikeWithMore,1,rewritten
 0xada110,1843,NearTwinsE::LooksAndMore,2,rewritten
 0xada8b0,24,Tree::InitADA8B0,1,rewritten
@@ -20873,7 +20873,7 @@ address,size,name,callers,status
 0xc10f90,114,List::CopyFromC106B0,1,rewritten
 0xc11010,202,,1,documented
 0xc110e0,122,Pool::MakeC0E1B0,4,rewritten
-0xc11160,3663,,1,documented
+0xc11160,3663,RepeatsF::EffectWord,1,rewritten
 0xc12400,156,Named::AttachC0F850,4,rewritten
 0xc124f0,112,Cloned::Copy,1,rewritten
 0xc12560,154,,1,documented
@@ -21449,7 +21449,7 @@ address,size,name,callers,status
 0xc48e30,386,,1,documented
 0xc48fc0,448,,1,documented
 0xc49180,373,,1,documented
-0xc49300,3689,,4,documented
+0xc49300,3689,RepeatsF::VertexSource,4,rewritten
 0xc4a180,510,,1,documented
 0xc4a380,798,,1,documented
 0xc4a6a0,102,,2,documented
