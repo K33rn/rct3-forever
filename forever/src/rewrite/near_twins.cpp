@@ -161,18 +161,10 @@ void light_kept(uint8_t *member, uint32_t name, uint32_t on) {
     tell(0x9d4e40, light, on);
     uint32_t reference[5];
     in_place::reference_to(reference, light);
-    Node *const link = (Node *)(member + 8);
-    unlink(link);
-    tell(0x8055c0, field<void *>(member, 4), 0u);
+    forget(member);
     uint8_t *const handle = (uint8_t *)(uintptr_t)reference[1];
     ++field(handle, 8);
-    field<void *>(member, 4) = handle;
-    Node *const head = field<Node *>(handle, 0x20);
-    link->next = head->next;
-    head->next->prev = link;
-    link->prev = head;
-    head->next = link;
-    ask(member, 0);
+    refer(member, handle);
     tell(0x40f730, reference);
 }
 template <uint32_t FIRST, uint32_t SECOND, uint32_t SECOND_ON, uint32_t DONE> void __thiscall lights_made(uint8_t *self) {

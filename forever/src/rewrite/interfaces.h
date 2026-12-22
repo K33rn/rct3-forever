@@ -21,6 +21,21 @@ template <uint32_t ID> uint8_t *kept_part(void *holder) { return (uint8_t *)ref_
 // a place in a part that may be missing (as a number: from an address the compiler would take it to be there)
 inline void *inside(uint8_t *part, uint32_t at) { return (void *)((uint32_t)(uintptr_t)part + at); }
 
+// a reference {its class, handle, link in the handle's list} made to refer to something else: what it had let go, then the new handle kept
+inline void forget(uint8_t *reference) {
+    unlink((Node *)(reference + 8));
+    tell(0x8055c0, field<void *>(reference, 4), 0u);
+}
+inline void refer(uint8_t *reference, uint8_t *handle) {
+    field<void *>(reference, 4) = handle;
+    Node *const link = (Node *)(reference + 8), *const head = field<Node *>(handle, 0x20);
+    link->next = head->next;
+    head->next->prev = link;
+    link->prev = head;
+    head->next = link;
+    ask(reference, 0);
+}
+
 // the array of holders whose items are `stride` apart, each holder `at` into its item
 struct Holders {
     uint8_t *self;
