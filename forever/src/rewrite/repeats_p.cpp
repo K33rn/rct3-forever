@@ -359,13 +359,6 @@ uint8_t *__thiscall writing_chooser_made(uint8_t *self, uint8_t *maker, Block *n
 }
 
 // ---- a track put in from a file ------------------------------------------------------------------------------------------------
-struct LookedAt {   // one of the game's texts, looked at first
-    const GameTextRef ref;
-    explicit LookedAt(const char *name) : ref(name) {
-        const void *looked_at = &ref;
-        of(0x49b9f0, &looked_at);
-    }
-};
 void __thiscall track_put_in(uint8_t *self, uint32_t chosen) {
     g_repeats_p++;
     enum : uint32_t { TOOL = 0x12f8084, TRACK = 0x12f5544 };

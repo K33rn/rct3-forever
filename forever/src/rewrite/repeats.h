@@ -25,6 +25,17 @@ struct Bytes : Text {   // the same text in bytes
     explicit Bytes(const Block &from) { tell(0xbd01c0, &block, &from); }
 };
 Block words_of(const GameTextRef &found) { return wide_or_none(found.chars); }
+struct LookedAt {   // one of the game's texts, looked at first
+    const GameTextRef ref;
+    explicit LookedAt(const char *name) : ref(name) {
+        const void *looked_at = &ref;
+        of(0x49b9f0, &looked_at);
+    }
+};
+Block looked_up(const char *name) {
+    const LookedAt found(name);
+    return words_of(found.ref);
+}
 bool is_file(const Block &path) {
     const Bytes name(path);
     return of<uint8_t>(0xbe45e0, &name.block) != 0;

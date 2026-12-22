@@ -2240,7 +2240,7 @@ address,size,name,callers,status
 0x4b1ec0,987,RepeatsM::MovesOn,1,rewritten
 0x4b22a0,610,,1,documented
 0x4b2510,324,,2,documented
-0x4b2660,2283,,1,documented
+0x4b2660,2283,RepeatsQ::FlatRideSetUp,1,rewritten
 0x4b2f50,2482,,1,documented
 0x4b3920,2539,,1,documented
 0x4b4480,544,,0,documented
@@ -3541,7 +3541,7 @@ address,size,name,callers,status
 0x53e150,30,DeletingDestructor,0,rewritten
 0x53e170,30,DeletingDestructor,0,rewritten
 0x53e190,233,,1,documented
-0x53e280,2227,,2,documented
+0x53e280,2227,RepeatsQ::KindPutIn,2,rewritten
 0x53eb40,362,,4,documented
 0x53ecb0,440,,1,documented
 0x53eea0,3359,RepeatsE::MusicFound,3,rewritten
@@ -4614,7 +4614,7 @@ address,size,name,callers,status
 0x5b5bc0,105,Factory::Create,1,rewritten
 0x5b5c30,30,DeletingDestructor,4,rewritten
 0x5b5c50,299,,2,documented
-0x5b5d80,5320,,1,documented
+0x5b5d80,5320,RepeatsQ::TrackRideSetUp,1,rewritten
 0x5b7270,134,,2,documented
 0x5b75a0,44,,4,documented
 0x5b75d0,75,,1,documented
@@ -5574,7 +5574,7 @@ address,size,name,callers,status
 0x624990,64,,0,documented
 0x6249d0,5906,RCTDesktop::CreateWindows,1,rewritten
 0x626130,2652,Destructor::Steps,1,rewritten
-0x626b90,2887,,3,documented
+0x626b90,2887,RepeatsQ::PictureKept,3,rewritten
 0x6276e0,459,,4,documented
 0x6278e0,201,,1,documented
 0x6279b0,30,DeletingDestructor,2,rewritten
@@ -6273,7 +6273,7 @@ address,size,name,callers,status
 0x66baf0,90,CachedInterface,3,rewritten
 0x66bb50,94,Cached::Forward,2,rewritten
 0x66bbb0,116,Holder::Shared66BBB0,1,rewritten
-0x66bc30,1566,,1,documented
+0x66bc30,1566,RepeatsQ::ScenarioChosen,1,rewritten
 0x66c250,888,,0,documented
 0x66c5d0,173,Destructor::Steps,3,rewritten
 0x66c6c0,42,,1,documented
@@ -6358,7 +6358,7 @@ address,size,name,callers,status
 0x6742e0,201,,4,documented
 0x6743c0,1672,ObjectFilter::Names,1,rewritten
 0x674af0,121,,1,documented
-0x674b70,2490,,2,documented
+0x674b70,2490,RepeatsQ::FiltersMade,2,rewritten
 0x675550,33,List::DeleteAll673AC0,4,rewritten
 0x675580,30,DeletingDestructor,2,rewritten
 0x6755a0,1276,ChildRow::Build,4,rewritten
@@ -6608,7 +6608,7 @@ address,size,name,callers,status
 0x6888d0,1393,,13,documented
 0x688e50,5433,FileDialog::Build,3,rewritten
 0x68a3d0,609,RepeatsB::SavesWindowEnded,18,rewritten
-0x68a640,2897,,13,documented
+0x68a640,2897,RepeatsQ::FilesWindowTold,13,rewritten
 0x68b1a0,591,ChoiceRow::Build,1,rewritten
 0x68b400,85,,1,documented
 0x68b470,241,,1,documented
@@ -15597,7 +15597,7 @@ address,size,name,callers,status
 0xa2b4c0,289,,1,documented
 0xa2b5f0,356,,1,documented
 0xa2b830,266,,1,documented
-0xa2ba10,1514,,1,documented
+0xa2ba10,1514,RepeatsQ::CarriedMade,1,rewritten
 0xa2c000,752,,1,documented
 0xa2c2f0,274,,1,documented
 0xa2c410,364,,0,documented
@@ -18093,7 +18093,7 @@ address,size,name,callers,status
 0xb3cf30,406,,1,documented
 0xb3d250,1483,,2,documented
 0xb3d820,143,,0,documented
-0xb3d8b0,2772,,2,documented
+0xb3d8b0,2772,RepeatsQ::AnimalGivenName,2,rewritten
 0xb3e390,170,,1,documented
 0xb3e440,244,,1,documented
 0xb3e540,896,,1,documented
