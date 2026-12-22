@@ -781,7 +781,7 @@ address,size,name,callers,status
 0x43ad20,395,,1,documented
 0x43aeb0,376,,1,documented
 0x43b030,113,,2,documented
-0x43b0b0,6576,,3,documented
+0x43b0b0,6576,RepeatsS::WorldSetUp,3,rewritten
 0x43caa0,3716,,1,documented
 0x43d940,3473,,1,documented
 0x43e700,48,ObjectArray::Free,29,rewritten
@@ -4591,7 +4591,7 @@ address,size,name,callers,status
 0x5aed70,48,ObjectArray::Free,2,rewritten
 0x5aeda0,294,ItemArray::SetCount,4,rewritten
 0x5aef00,254,,3,documented
-0x5af800,2884,,11,documented
+0x5af800,2884,RepeatsS::TrainsMade,11,rewritten
 0x5b0370,228,,17,documented
 0x5b0460,75,,4,documented
 0x5b04b0,41,,3,documented
@@ -7625,7 +7625,7 @@ address,size,name,callers,status
 0x6dfe90,612,Class::Construct,2,rewritten
 0x6e0140,1827,RepeatsI::TroubleText,1,rewritten
 0x6e0870,419,,1,documented
-0x6e0ab0,4156,,1,documented
+0x6e0ab0,4156,RepeatsS::SaleWindowMade,1,rewritten
 0x6e1b10,30,DeletingDestructor,2,rewritten
 0x6e1b30,607,,0,documented
 0x6e1da0,151,WideText::CopyOf(this),2,rewritten
@@ -20086,7 +20086,7 @@ address,size,name,callers,status
 0xbe0730,264,NearTwinsC::TableGrownBE0730,1,rewritten
 0xbe0840,264,NearTwinsC::TableGrownBE0840,1,rewritten
 0xbe0a10,62,,1,documented
-0xbe0a50,3940,,1,documented
+0xbe0a50,3940,RepeatsS::StatesTidied,1,rewritten
 0xbe1a00,451,,1,documented
 0xbe1bd0,1074,,7,documented
 0xbe2030,173,,3,documented
@@ -22542,7 +22542,7 @@ address,size,name,callers,status
 0xcbe870,424,,1,documented
 0xcbea20,100,,0,documented
 0xcbea90,503,,2,documented
-0xcbec90,5510,,1,documented
+0xcbec90,5510,RepeatsS::SourceRead,1,rewritten
 0xcc0400,219,,1,documented
 0xcc04e0,386,,1,documented
 0xcc0670,957,Inflate::Fast,1,rewritten
