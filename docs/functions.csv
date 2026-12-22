@@ -800,7 +800,7 @@ address,size,name,callers,status
 0x43ffb0,54,KeyState::Held,46,rewritten
 0x440010,117,Values::Map,2,rewritten
 0x440370,30,DeletingDestructor,1,rewritten
-0x4405f0,1518,,1,documented
+0x4405f0,1518,RepeatsI::WaysMade,1,rewritten
 0x440bf0,276,,78,documented
 0x440d10,248,,1,documented
 0x440e10,36,,1,documented
@@ -3764,7 +3764,7 @@ address,size,name,callers,status
 0x5590a0,149,InterfaceWalks::NumberAsked5590A0,6,rewritten
 0x559140,149,InterfaceWalks::NumberAsked559140,6,rewritten
 0x5591e0,530,,1,documented
-0x559400,1047,,1,documented
+0x559400,1047,RepeatsI::SoundThere,1,rewritten
 0x559830,679,,1,documented
 0x559af0,128,,3,documented
 0x559b70,26,,2,documented
@@ -3864,10 +3864,10 @@ address,size,name,callers,status
 0x5613a0,125,,1,documented
 0x561420,218,,1,documented
 0x561550,114,,1,documented
-0x5615d0,1444,,1,documented
+0x5615d0,1444,RepeatsI::TrainArrived,1,rewritten
 0x561b80,114,,1,documented
 0x561c00,363,,4,documented
-0x561d70,1961,,1,documented
+0x561d70,1961,RepeatsI::JointsPlaced,1,rewritten
 0x562520,1608,RepeatsA::TrackSoundsMade,2,rewritten
 0x562b70,200,,1,documented
 0x562c40,174,,1,documented
@@ -4805,7 +4805,7 @@ address,size,name,callers,status
 0x5c6160,27,,2,documented
 0x5c6180,991,RepeatsD::MayGoOn,2,rewritten
 0x5c6560,162,ObjectRef::CallWith,1,rewritten
-0x5c6610,1643,,3,documented
+0x5c6610,1643,RepeatsI::NearestEnd,3,rewritten
 0x5c6c80,428,,3,documented
 0x5c6e30,456,TrackedRide::Interface,32,rewritten
 0x5c7000,456,TrackedRide::Interface,4,rewritten
@@ -5974,7 +5974,7 @@ address,size,name,callers,status
 0x649d00,388,Destructor::Steps,6,rewritten
 0x649e90,1139,,3,documented
 0x64a320,159,Text::Refresh64A320,3,rewritten
-0x64a3c0,1137,,3,documented
+0x64a3c0,1137,RepeatsI::NameTyped,3,rewritten
 0x64a840,379,,3,documented
 0x64a9c0,599,Window::Titled,1,rewritten
 0x64ac60,48,Destructor::Steps,1,rewritten
@@ -7623,7 +7623,7 @@ address,size,name,callers,status
 0x6dfb50,454,Condition::KindName,1,rewritten
 0x6dfd20,368,ObjectiveCondition::Name,1,rewritten
 0x6dfe90,612,Class::Construct,2,rewritten
-0x6e0140,1827,,1,documented
+0x6e0140,1827,RepeatsI::TroubleText,1,rewritten
 0x6e0870,419,,1,documented
 0x6e0ab0,4156,,1,documented
 0x6e1b10,30,DeletingDestructor,2,rewritten
@@ -10450,7 +10450,7 @@ address,size,name,callers,status
 0x801e30,330,,1,documented
 0x801fe0,846,,4,documented
 0x802330,219,,3,documented
-0x802410,1013,,1,documented
+0x802410,1013,RepeatsI::PeopleLeftOut,1,rewritten
 0x802840,121,SORTED_MAP_CTOR,0,rewritten
 0x8028c0,52,Names::Value,0,rewritten
 0x802900,153,Names::Add,1,rewritten
@@ -13960,7 +13960,7 @@ address,size,name,callers,status
 0x98b280,223,,1,documented
 0x98b360,218,,1,documented
 0x98b440,118,,6,documented
-0x98b4c0,908,,3,documented
+0x98b4c0,908,RepeatsI::TakenOn,3,rewritten
 0x98b850,406,,1,documented
 0x98b9f0,224,,3,documented
 0x98bad0,302,,3,documented
@@ -17583,7 +17583,7 @@ address,size,name,callers,status
 0xb0e2f0,199,,1,documented
 0xb0e790,30,DeletingDestructor,1,rewritten
 0xb0e7b0,7,BaseClass::SetClass,1,rewritten
-0xb0e7c0,1185,,0,documented
+0xb0e7c0,1185,RepeatsI::ListRead,0,rewritten
 0xb0ed00,889,ChoiceColumns::Build,1,rewritten
 0xb0f0a0,223,,1,documented
 0xb0f180,67,Reference::Reference(object),0,rewritten
@@ -21257,7 +21257,7 @@ address,size,name,callers,status
 0xc38c20,98,,1,documented
 0xc38c90,103,,1,documented
 0xc38d30,31,,0,documented
-0xc38d50,3753,,1,documented
+0xc38d50,3753,RepeatsI::TroubleTold,1,rewritten
 0xc39c30,797,,0,documented
 0xc39f50,853,,1,documented
 0xc3a2b0,66,,0,documented
