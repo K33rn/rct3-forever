@@ -5188,7 +5188,7 @@ address,size,name,callers,status
 0x5eecb0,129,,3,documented
 0x5eed40,403,,1,documented
 0x5eeee0,121,,1,documented
-0x5eef60,2593,,1,documented
+0x5eef60,2593,RepeatsZF::BoardingGoesOn,1,rewritten
 0x5ef9b0,89,Dtor::TablesMember456980,4,rewritten
 0x5efb20,374,Class::Construct,2,rewritten
 0x5efca0,30,DeletingDestructor,2,rewritten
@@ -5235,7 +5235,7 @@ address,size,name,callers,status
 0x5f2d10,111,,2,documented
 0x5f2e70,105,Factory::Create,1,rewritten
 0x5f2ee0,30,DeletingDestructor,2,rewritten
-0x5f2f00,3094,,1,documented
+0x5f2f00,3094,RepeatsZE::WaysToWalk,1,rewritten
 0x5f3b80,471,Destructor::Steps,1,rewritten
 0x5f3d70,86,,1,documented
 0x5f3df0,276,,3,documented
@@ -8475,7 +8475,7 @@ address,size,name,callers,status
 0x734250,264,,1,documented
 0x734360,58,,16,documented
 0x7343a0,91,,5,documented
-0x734400,4959,,5,documented
+0x734400,4959,RepeatsZE::SquaresPaved,5,rewritten
 0x735770,52,,0,documented
 0x7357b0,21,,0,documented
 0x7357d0,30,DeletingDestructor,1,rewritten
@@ -11968,7 +11968,7 @@ address,size,name,callers,status
 0x886570,30,DeletingDestructor,2,rewritten
 0x886620,520,,1,documented
 0x8868b0,604,Window::Titled,2,rewritten
-0x886eb0,3154,,1,documented
+0x886eb0,3154,RepeatsZE::SoundNotesWritten,1,rewritten
 0x887b20,161,MEMBER_DTOR,1,rewritten
 0x887bf0,148,,1,documented
 0x887c90,184,,1,documented
@@ -17890,7 +17890,7 @@ address,size,name,callers,status
 0xb2c5a0,105,Factory::Create,1,rewritten
 0xb2c610,30,DeletingDestructor,2,rewritten
 0xb2c630,79,Destructor::MemberThenBase,1,rewritten
-0xb2c680,2314,,1,documented
+0xb2c680,2314,RepeatsZF::ThroughDoorGoesOn,1,rewritten
 0xb2d290,30,DeletingDestructor,1,rewritten
 0xb2d2b0,7,BaseClass::SetClass,1,rewritten
 0xb2d2d0,108,Twin::DestroyB15320,1,rewritten
