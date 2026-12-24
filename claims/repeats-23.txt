@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-24
-renewed: 2026-12-24
-covers: 0x87cf90 0x86a430 0x863140 forever/src/rewrite/repeats_w.cpp tools/equiv/tests/repeats_w.inc
-note: 

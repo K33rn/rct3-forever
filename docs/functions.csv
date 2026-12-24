@@ -11663,7 +11663,7 @@ address,size,name,callers,status
 0x862df0,261,Scenery::Part862DF0,1,rewritten
 0x862f00,293,,8,documented
 0x863030,258,,1,documented
-0x863140,2288,,4,documented
+0x863140,2288,RepeatsW::BoxKnown,4,rewritten
 0x863a60,226,Plain::Resize863A60,2,rewritten
 0x863b60,28,Object::FreeField,4,rewritten
 0x863b80,165,Scenery::Copy863B80,1,rewritten
@@ -11703,7 +11703,7 @@ address,size,name,callers,status
 0x869f90,48,ObjectArray::Free,3,rewritten
 0x869fc0,265,ObjectArray::SetCapacity,1,rewritten
 0x86a0d0,802,,24,documented
-0x86a430,11049,,2,documented
+0x86a430,11049,RepeatsW::SceneryPrepared,2,rewritten
 0x86cfb0,79,Setting::Set86CFB0,8,rewritten
 0x86d000,79,Setting::Set86CFB0,8,rewritten
 0x86d050,79,Setting::Set86CFB0,8,rewritten
@@ -11884,7 +11884,7 @@ address,size,name,callers,status
 0x87c930,107,Factory::LazyWith,39,rewritten
 0x87c9a0,237,,1,documented
 0x87ca90,1276,,3,documented
-0x87cf90,7299,,1,documented
+0x87cf90,7299,RepeatsW::PlannedDrawn,1,rewritten
 0x87ec30,30,DeletingDestructor,1,rewritten
 0x87ecd0,119,Started::Get416F10,2,rewritten
 0x87ed50,168,Names::AddStem87ED50,1,rewritten
