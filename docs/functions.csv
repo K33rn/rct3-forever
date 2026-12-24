@@ -4524,7 +4524,7 @@ address,size,name,callers,status
 0x5a51a0,215,,3,documented
 0x5a5280,104,Holder::Value5A5280,1,rewritten
 0x5a52f0,3498,,4,documented
-0x5a63b0,1945,,1,documented
+0x5a63b0,1945,RepeatsZG::PlatformLaidOut,1,rewritten
 0x5a6b50,114,InterfaceCalls::EndIfOpen,3,rewritten
 0x5a6bd0,475,,3,documented
 0x5a6db0,1159,RepeatsL::TrainByName,3,rewritten
@@ -8111,7 +8111,7 @@ address,size,name,callers,status
 0x715f20,559,,19,documented
 0x716160,291,,1,documented
 0x716290,67,,1,documented
-0x7162e0,1990,,1,documented
+0x7162e0,1990,RepeatsZG::GroundCut,1,rewritten
 0x716b20,149,,1,documented
 0x716bd0,90,,12,documented
 0x716c30,222,,2,documented
@@ -13641,7 +13641,7 @@ address,size,name,callers,status
 0x971700,414,,2,documented
 0x9718a0,278,,1,documented
 0x9719c0,766,,1,documented
-0x971cd0,1477,,2,documented
+0x971cd0,1477,RepeatsZG::ShapeDrawn,2,rewritten
 0x9722b0,298,,1,documented
 0x9723e0,2045,,0,documented
 0x972c50,30,DeletingDestructor,0,rewritten
@@ -20590,7 +20590,7 @@ address,size,name,callers,status
 0xc02ed0,270,,1,documented
 0xc02fe0,93,,0,documented
 0xc03040,304,Table::Make,1,rewritten
-0xc03170,2091,,1,documented
+0xc03170,2091,RepeatsZG::OverlaysDrawn,1,rewritten
 0xc03a50,17,Object::InitEdx,2,rewritten
 0xc03a70,10,,3,documented
 0xc03a80,6,,43,documented
