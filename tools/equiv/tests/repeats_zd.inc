@@ -52,6 +52,8 @@ static void __thiscall rud_put(U *slot, const U *from) {   // (its part to be lo
 }
 static void *__cdecl rud_memory(U size) { dev_note(0xbcdfc0, size); return rsw_take(size == 0x980 ? 0x3a0 : size); }   // (a car's is not used to its end)
 #define RUD_GLOBALS {0x12f50d4}
+// the train's settings are found by its name: until then the train has none, or others
+static U __thiscall rud_found(U *kept, U name) { h6_note<0xbd14e0>((U)(uintptr_t)kept, name), kept[2] = ic_p(RUD_SETTINGS); return dev_next(); }
 static void rud_train(Rng &r) {
     h6_fresh(r), rc_noise(r, 0x10000, RSR_TABLES + 0x200), *arena<U>(0x2c) = RUD_MEMORY;
     rpv_global(0x12f50d4) = 0;
@@ -65,7 +67,7 @@ static void rud_train(Rng &r) {
     for (U i = 0; i < 0x20; i++) words[i] = i < 6 ? (char)('a' + i) : r.range(0, 1) ? 'x' : 0;
     letters[0] = 1, letters[1] = 6, letters[2] = (U)r.range(6, 7), letters[3] = ic_p(RUD_TRACK + 0x50), self[0xab] = ic_p(RUD_TRACK + 0x40);
     words[0x1f] = 0;
-    self[0xa7] = ic_p(RUD_SETTINGS), *arena<U>(RUD_RIDE + 0x6f4) = r.next(), ((float *)self)[0x1a] = rsr_near(r, 50);
+    self[0xa7] = ic_p(RUD_SETTINGS + 0x80), *arena<U>(RUD_RIDE + 0x6f4) = r.next(), ((float *)self)[0x1a] = rsr_near(r, 50);
     for (U i = 0; i < 6; i++) {
         const U kind = rud_kind_at(i);
         *arena<U>(RUD_ROW + i * 4) = r.range(0, 3) ? ic_p(kind) : 0;
@@ -148,7 +150,7 @@ static void rus_scenery(Rng &r) {
         h6_with(t, heard, {0x10ee438});
         quick(t);
 
-        const RprStubs train = with_texts({IC_T(bd14e0, U), {0xbcfef0, (void *)rud_letters}, {0xbd0520, (void *)rud_empty}, {0xbd1430, (void *)rud_named}, {0x805700, (void *)nt_handle}, {0x40f730, (void *)nt_plain_gone}, IC_T(8055c0, U), {0x4b52d0, (void *)&ne_put<0x4b52d0>},
+        const RprStubs train = with_texts({{0xbd14e0, (void *)rud_found}, {0xbcfef0, (void *)rud_letters}, {0xbd0520, (void *)rud_empty}, {0xbd1430, (void *)rud_named}, {0x805700, (void *)nt_handle}, {0x40f730, (void *)nt_plain_gone}, IC_T(8055c0, U), {0x4b52d0, (void *)&ne_put<0x4b52d0>},
             {0x560f00, (void *)&ne_put<0x560f00>}, {0x5068d0, (void *)rud_put}, {0x564420, (void *)&nc_maybe<0x564420>}, {0x5d4f10, (void *)&nc_maybe<0x5d4f10>}, {0x5be0c0, (void *)&ic_small<0x5be0c0, 4>}, {0xbcd1f0, (void *)rud_kind}, {0xce21f0, (void *)rud_shapes},
             {0xcd23d0, (void *)&re_number<0xcd23d0>}, {0x5601f0, (void *)&ic_small<0x5601f0, 2>}, {0x56bee0, (void *)rud_row}, {0x51bf70, (void *)rud_car}, {0x519b30, (void *)rud_set}, IC_T(5230f0), IC_T(bd02b0, U), {0x800860, (void *)rsw_ready}, IC_T(57a0d0, U), IC_T(bb4280),
             {0xbb3e70, (void *)&rtg_its<0xbb3e70, RUD_TRACK>}});

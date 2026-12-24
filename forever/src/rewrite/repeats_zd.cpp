@@ -134,7 +134,7 @@ struct TrainMade {
     uint8_t *const ride;
     uint32_t count;
     const bool is_measured_only;
-    void *const settings = field<void *>(self, Train::SETTINGS);
+    void *settings = nullptr;   // (there once they are found by the train's name)
 
     template <class T = float> T &its(uint32_t at) const { return field<T>(self, at); }
     uint8_t *kind(uint32_t which) const { return tell<uint8_t *>(0xbcd1f0, settings, which); }
@@ -283,6 +283,7 @@ void __thiscall train_made_up(uint8_t *self, const void *name, uint8_t *ride, vo
     kept_anew(self + 0x44, 0xf2cd3c, ride, 0x4b52d0);
     kept_anew(self + TrainMade::TRACK, 0xf3b08c, track, 0x560f00);
     train.its<uint32_t>(TrainMade::SOUGHT) = sought;
+    train.settings = train.its<void *>(Train::SETTINGS);
     const void *const its_ride = of<void *>(0x564420, self), *const station = its_ride ? of<void *>(0x5d4f10, its_ride) : nullptr;
     train.its<uint32_t>(TrainMade::IS_DARK) = station && of(0x5be0c0, station) == 1;
     for (uint32_t which = 0; which < TrainMade::KINDS; which++) train.looked_over(which);
