@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-24
-renewed: 2026-12-24
-covers: 0x7b9ee0 0x6575b0 0xb49e90 forever/src/rewrite/repeats_zb.cpp forever/src/rewrite/park_sounds.h forever/src/rewrite/repeats_t.cpp forever/src/rewrite/repeats_x.cpp tools/equiv/tests/repeats_zb.inc
-note: 

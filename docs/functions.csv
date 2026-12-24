@@ -6041,7 +6041,7 @@ address,size,name,callers,status
 0x6554d0,44,,2,documented
 0x655500,7554,TopBar::Build,1,rewritten
 0x6572f0,696,Destructor::Steps,1,rewritten
-0x6575b0,3974,,1,documented
+0x6575b0,3974,RepeatsZB::ParkBarFilled,1,rewritten
 0x658620,3559,StatusBar::Layout,1,rewritten
 0x659410,30,DeletingDestructor,3,rewritten
 0x659450,165,MEMBER_DTOR,1,rewritten
@@ -9730,7 +9730,7 @@ address,size,name,callers,status
 0x7b9bb0,128,,5,documented
 0x7b9d30,49,Message::Post7B9D30,1,rewritten
 0x7b9d70,356,QuadTree::CullPlanes,1,rewritten
-0x7b9ee0,3997,,1,documented
+0x7b9ee0,3997,RepeatsZB::CrowdHeard,1,rewritten
 0x7bae80,762,,1,documented
 0x7bb180,736,,0,documented
 0x7bb470,83,Message::Post7BB470,8,rewritten
@@ -18199,7 +18199,7 @@ address,size,name,callers,status
 0xb49100,996,,2,documented
 0xb494f0,1656,,1,documented
 0xb49b70,773,,1,documented
-0xb49e90,3545,,1,documented
+0xb49e90,3545,RepeatsZB::CanComeDown,1,rewritten
 0xb4ac70,383,,2,documented
 0xb4ae30,166,,1,documented
 0xb4aee0,111,InterfaceCalls::OwnerInWorld,4,rewritten

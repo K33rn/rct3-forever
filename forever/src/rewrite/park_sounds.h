@@ -1,5 +1,6 @@
 // The game's sounds that are somewhere in the park, made and begun.
 #pragma once
+#include "exact_math.h"
 #include "repeats.h"
 #include <stddef.h>
 
@@ -29,11 +30,7 @@ void heard_from(Sound *sound, float nearest, float farthest) {
     field<float>(sound->settings, 0x84) = farthest;
 }
 float loudness_of(uint32_t kind, float loudness) { return at<const uint32_t[1]>(0x12f0168)[kind] ? 0 : at<const float[1]>(0x10edd40)[kind] * loudness; }   // (each kind may be silenced)
-void sound_goes_on(Sound *sound) {   // begun, as fast and as long as it is by itself
-    const float speed = *(float *)&sound->others[2];
-    *(float *)&sound->others[1] = 1;
-    field<float>(sound->settings, 0x5c) = speed;
-    sound->more[3] = sound->more[0];
+void sound_begun(Sound *sound) {
     sound->from_start = 0;
     sound->is_begun = 1;
     if (!sound->kind) sound->is_single = 1;
@@ -42,5 +39,18 @@ void sound_goes_on(Sound *sound) {   // begun, as fast and as long as it is by i
         sound->is_marked = 1;
         sound->from_start = 0;
     }
+}
+void sound_goes_on(Sound *sound) {   // begun, as fast and as long as it is by itself
+    const float speed = *(float *)&sound->others[2];
+    *(float *)&sound->others[1] = 1;
+    field<float>(sound->settings, 0x5c) = speed;
+    sound->more[3] = sound->more[0];
+    sound_begun(sound);
+}
+void sound_goes_on(Sound *sound, float rate, float length) {   // the same, faster or slower, and shorter or longer
+    *(float *)&sound->others[1] = rate;
+    field<float>(sound->settings, 0x5c) = kept((long double)*(float *)&sound->others[2] * rate);
+    *(float *)&sound->more[3] = kept((long double)*(float *)&sound->more[0] * length);
+    sound_begun(sound);
 }
 }   // namespace
