@@ -3296,7 +3296,7 @@ address,size,name,callers,status
 0x524220,114,,1,documented
 0x5242a0,54,,0,documented
 0x5242e0,5993,Body::ShowParts,1,rewritten
-0x525a50,1320,,32,documented
+0x525a50,1320,RepeatsZD::CarHeard,32,rewritten
 0x525fc0,201,Attraction::Sound,1,rewritten
 0x526100,1690,,1,documented
 0x5267a0,309,,1,documented
@@ -3949,7 +3949,7 @@ address,size,name,callers,status
 0x56beb0,48,ObjectArray::Free,2,rewritten
 0x56bee0,153,ObjectArray::Resize,1,rewritten
 0x56bf80,7391,Class::Construct,7,rewritten
-0x56dc80,4193,,6,documented
+0x56dc80,4193,RepeatsZD::TrainMadeUp,6,rewritten
 0x56ecf0,896,,4,documented
 0x56f080,899,,1,documented
 0x56f410,413,,1,documented
@@ -12059,7 +12059,7 @@ address,size,name,callers,status
 0x89cfe0,155,,1,documented
 0x89d080,102,,1,documented
 0x89d0f0,146,,1,documented
-0x89d190,5240,,4,documented
+0x89d190,5240,RepeatsZD::SceneryReady,4,rewritten
 0x89e620,1836,,4,documented
 0x89ed50,127,,2,documented
 0x89edd0,789,,2,documented
