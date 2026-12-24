@@ -3242,7 +3242,7 @@ address,size,name,callers,status
 0x513910,249,,1,documented
 0x513a60,7711,,4,documented
 0x515890,815,,2,documented
-0x515bc0,4357,,1,documented
+0x515bc0,4357,RepeatsZA::CarLines,1,rewritten
 0x516ce0,418,Record::Init516CE0,1,rewritten
 0x516e90,1333,,2,documented
 0x5173d0,302,,3,documented
@@ -3928,7 +3928,7 @@ address,size,name,callers,status
 0x568670,229,,1,documented
 0x568760,243,,2,documented
 0x568860,787,,3,documented
-0x568b80,4311,,1,documented
+0x568b80,4311,RepeatsZA::TrainPulled,1,rewritten
 0x569c60,311,,1,documented
 0x569da0,21,,2,documented
 0x569dc0,140,,10,documented
@@ -8223,7 +8223,7 @@ address,size,name,callers,status
 0x71f2e0,73,,1,documented
 0x71f340,305,Once::Make71F340,3,rewritten
 0x71f480,44,ObjectRef::Construct,1,rewritten
-0x71f4c0,4498,,1,documented
+0x71f4c0,4498,RepeatsZA::PathsDrawn,1,rewritten
 0x720670,910,,1,documented
 0x720a20,983,,2,documented
 0x720e10,341,,4,documented
