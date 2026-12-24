@@ -184,6 +184,20 @@ static void where_note(const char *what, uintptr_t at, const uint32_t *stack, in
         }
     }
     flog("%.6s game addresses on the stack:%s", what, chain);
+    // the rewrites there too, newest first (the nearest below each address in forever.dll: a guess where it is far)
+    const auto *dos = (const IMAGE_DOS_HEADER *)g_self;
+    const uintptr_t end = (uintptr_t)g_self + ((const IMAGE_NT_HEADERS *)((uintptr_t)g_self + dos->e_lfanew))->OptionalHeader.SizeOfCode + 0x1000;
+    int told = 0;
+    for (int k = 0; k < words && told < 12; k++) {
+        const uint32_t v = stack[k];
+        if (v < (uintptr_t)g_self + 0x1000 || v >= end) continue;
+        uintptr_t best = 0;
+        const char *name = "";
+        for (const rewrite::Entry *r = rewrite::list(); r; r = r->next)
+            if ((uintptr_t)r->with <= v && (uintptr_t)r->with > best) best = (uintptr_t)r->with, name = r->name;
+        flog("%.6s stack +%x: forever.dll+0x%x, %s+0x%x", what, k * 4, (unsigned)(v - (uintptr_t)g_self), name, (unsigned)(v - best));
+        told++;
+    }
 }
 
 BOOL WINAPI DllMain(HINSTANCE h, DWORD why, LPVOID) {

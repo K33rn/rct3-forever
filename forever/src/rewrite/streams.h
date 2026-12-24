@@ -4,8 +4,9 @@
 
 namespace {
 enum { kStreamSize = 0x34 };             // (of the game's streams, which know where they are)
+enum { kFileStreamSize = 0x38 };         // (of what opening a file gives: one word more)
 struct Stream {
-    uint32_t words[kStreamSize / 4];
+    uint32_t words[kFileStreamSize / 4];  // (it may be a file's)
     Stream() { call<void>(0xbd9ad0, this); }
     explicit Stream(const void *as) { call<void, const void *>(0xbd9ba0, this, as); }
     // what is in a file, opened as the other stream is
@@ -38,7 +39,7 @@ struct InputStream {
 };
 // what is in a file named by its path (a narrow text), opened as the other stream is (0xBDAA50; the copy of the other is the callee's to end)
 struct NamedFileStream {
-    uint32_t words[kStreamSize / 4];
+    uint32_t words[kFileStreamSize / 4];
     NamedFileStream(const char *path, const Stream &as) {
         __asm__ volatile(
             "subl $0x34, %%esp\n\t"

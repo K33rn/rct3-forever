@@ -249,7 +249,7 @@ static Window *__fastcall desktop_build(Window *self, void *, EditorScope *scope
     call<void, uint32_t>(0xcd2b30, &self->at(0xd4), game(0x10ec9e8));
     self->at(0) = 0xf51180, self->at(4) = 0xf51168, self->at(0xd4) = 0xf51160;
     auto key = [self](uint32_t at, uint32_t line, uint32_t combination, uint32_t a, uint32_t b, uint32_t c) {
-        uint32_t keys[4];
+        uint32_t keys[5];
         const void *const made = call<const void *, uint32_t, uint32_t, uint32_t, uint32_t>(0xbd1940, keys, combination, 0, 0, 0);
         call<void, const char *, uint32_t, uint32_t, Window *, uint32_t, uint32_t, uint32_t, uint32_t, const void *>(
             0x6b3a70, &self->at(at), name_at(0xf51280), line, 0, self, a, b, c, 0, made);   // (the game's own source file, by name)

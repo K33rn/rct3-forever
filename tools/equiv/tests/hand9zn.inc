@@ -26,7 +26,7 @@ static void h9zn_maybe(Rng &r, U member, U room, bool deletes = false) {
 // the copy by value) and a stream made as another (0xBD9BA0)
 struct H9znCopy { U w[13]; };
 static void *__thiscall h9zn_copied(U *copy, const void *from) { dev_note(0xbd9c10, h6_at(from)); copy[0] = h6_at(from) ^ 0xc0c0; return copy; }
-static void *__fastcall h9zn_named_file(void *out, const char *path, H9znCopy copy) { dev_note(0xbdaa50, (U)(uintptr_t)path), dev_note(0xbdaa50, copy.w[0]); return out; }
+static void *__fastcall h9zn_named_file(void *out, const char *path, H9znCopy copy) { dev_note(0xbdaa50, (U)(uintptr_t)path), dev_note(0xbdaa50, copy.w[0]), ((U *)out)[13] = 0xf11e; return out; }
 static void *__thiscall h9zn_made_as(void *self, U as) { dev_note(0xbd9ba0, as); return self; }
 // the setting asked (0x40EF90: its byte +0x14 says themed), a name looked up in a stream (0x44E2A0), memory (0xBCDFC0, none when asked) and a
 // model made (0x86D3A0)

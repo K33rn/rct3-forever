@@ -317,7 +317,7 @@ static Window *__fastcall named_window_build(Window *self, void *, EditorScope *
     self->at(0x94) = 0x800;
     self->at(0x98) = (uint32_t)(uintptr_t)no_wide_text();
     {
-        uint32_t fresh[8];
+        uint32_t fresh[14];
         const uint32_t table = call<uint32_t>(0xbdbd90, fresh);
         call<void, const char *, uint32_t, uint32_t>(0x4040f0, (uint8_t *)self + 0x9c, (const char *)0xf264ad, table, 1);
         call<void>(0xbd99e0, fresh);

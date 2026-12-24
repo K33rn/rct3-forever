@@ -55,7 +55,7 @@ static Result h9zd_run(void *fn, U at, int arguments) {
     return got;
 }
 // what the game's pictures read from (0x8FC950: the stream at their +0x1C, copied into the room given)
-static U *__thiscall h9zd_pictures_stream(void *self, U *into) { dev_note(0x8fc950, h6_at(self)), into[2] = dev_next(); return into; }
+static U *__thiscall h9zd_pictures_stream(void *self, U *into) { dev_note(0x8fc950, h6_at(self)), into[2] = dev_next(), into[13] = 0xf11e; return into; }
 // a thing found by name (0x403F30) in a stream on the caller's stack (so noted by what it holds, not where it is)
 static U *__thiscall h9zd_found(U *self, const char *name, const U *in, U a) {
     h9c_note(0x403f30, name), dev_note(0x403f30, in[2]), dev_note(0x403f30, a);

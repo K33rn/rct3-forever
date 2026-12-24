@@ -183,7 +183,7 @@ static void __stdcall h9d_parts(U *at, U size, U count, U make, U end) {
     for (U v : {(U)(uintptr_t)at, size, count, make, end}) dev_note(0xddcf99, v);
     for (U k = 0; k < size * count / 4; k++) at[k] = dev_next();
 }
-static void *__thiscall h9d_id(U *self, U a, U b, U c, U d) { h6_note<0xbd1940>(0u, a, b, c, d), self[0] = dev_next(); return self; }
+static void *__thiscall h9d_id(U *self, U a, U b, U c, U d) { h6_note<0xbd1940>(0u, a, b, c, d), self[0] = dev_next(), self[4] = 1; return self; }   // (up to four keys, then how many)
 static void *__thiscall h9d_view(U *self, const char *file, U line, U a, U b, const U *id) {
     h9c_note(0x6b3570, file);
     for (U v : {h6_at(self), line, a, b, id[0]}) dev_note(0x6b3570, v);

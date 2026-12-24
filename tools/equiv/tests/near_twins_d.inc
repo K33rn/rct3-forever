@@ -31,6 +31,15 @@ static void nd_lists(Rng &r, int whose) {
         (whose < 0 ? ic_self(list) : ic_part(whose, list)) = ic_p(first);
     }
 }
+// told that it is shown or hidden; notes too the value of each marker a walk has in the lists by now (a node not of the arena's:
+// another walk of the same list reads it, and skips it only when it is 0)
+template <U SLOT> static void __fastcall nd_shown_told(void *self) {
+    h6_note<SLOT>((U)(uintptr_t)self);
+    for (int whose = -1; whose < 6; whose++)
+        for (U list : {0x4cu, 0x64u})
+            for (const U *n = (const U *)(uintptr_t)(whose < 0 ? ic_self(list) : ic_part(whose, list)); n && n[0]; n = (const U *)(uintptr_t)n[0])
+                if ((U)(uintptr_t)n - ic_p(0) >= sizeof g_arena) dev_note(0x3a2ce2, n[2]);
+}
 static void __thiscall nd_placed_by(void *self, U stage, const U *m) { h6_note<0xb8>((U)(uintptr_t)self, stage); for (int i = 0; i < 16; i++) dev_note(0xb8, m[i]); }
 static U __thiscall nd_open(void *self, U from, U count, U how) { h6_note<8>((U)(uintptr_t)self, from, count, how); return ic_p(0x14000); }   // (always given)
 static void __thiscall nd_moved(void *self, const U *rect) { h6_note<0x6afaf0>((U)(uintptr_t)self, rect[0], rect[1], rect[2], rect[3]); }
@@ -90,7 +99,8 @@ static float nd_on(Rng &r, float from, float side) { return from + side * ((floa
         };
         auto to = [=](Rng &) { arg(0, ic_p(0x1f00)); };
         auto shown = [](Rng &r) { g_nd_node = 0x1c000; for (int k = -1; k < 6; k++) nd_lists(r, k); };
-        const std::vector<IcSlot> shown_slots = {IC_V(SELF, 8), IC_V(SELF, 0xc), IC_V(0, 8), IC_V(0, 0xc)};
+        const std::vector<IcSlot> shown_slots = {{SELF, 8, (void *)&nd_shown_told<8>}, {SELF, 0xc, (void *)&nd_shown_told<0xc>},
+                                                {0, 8, (void *)&nd_shown_told<8>}, {0, 0xc, (void *)&nd_shown_told<0xc>}};
         const std::vector<std::pair<uint32_t, void *>> parts = {IC_T(967c10, U), {0xbeca40, (void *)nt_kind}, {0xbecc10, (void *)&h6tv<0xbecc10, U>}, {0xbec5e0, (void *)nt_kind_gone}};
         auto part = [=](Rng &r, U global) {
             *(U *)(uintptr_t)global = ic_p(0x1d000), arg(0, r.range(0, 1) ? ic_p(0x1d040) : 0);

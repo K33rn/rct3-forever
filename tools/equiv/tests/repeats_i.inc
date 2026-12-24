@@ -9,7 +9,7 @@ static U rpi_thing(U at, U has, void *first = (void *)rpi_ended) {
     for (U i = 0; i < 3; i++) *arena<U>(at + 0x40 + i * 4) = has >> i & 1 ? ic_p(at + 0x50 + i * 4) : 0, *arena<U>(at + 0x60 + i * 4) = 0x80 + i * 0x10;
     return ic_p(at);
 }
-static U *__thiscall rpi_name_made(U *to, U from, U size) { dev_note(0xbeca40, from), dev_note(0xbeca40, size), to[0] = dev_next(); return to; }
+static U *__thiscall rpi_name_made(U *to, U from, U size) { dev_note(0xbeca40, from), dev_note(0xbeca40, size); for (int i = 0; i < 5; i++) to[i] = dev_next(); return to; }   // (five words, as the game's own fills)
 static void rpi_ids(std::vector<U> ids) { for (U i = 0; i < ids.size(); i++) *(U *)(uintptr_t)ids[i] = i; }
 // a sound
 static U __thiscall rpi_all(void *self) { h6_note<0x557b70>((U)(uintptr_t)self); return ic_p(0x1c000); }

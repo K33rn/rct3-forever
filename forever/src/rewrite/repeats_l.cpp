@@ -48,14 +48,15 @@ struct Found {
 
 // ---- the language's own files --------------------------------------------------------------------------------------------------
 enum : uint32_t { TABLES = 0x1106d50 };
-struct Source { uint8_t room[0x34]; };   // where a table's things come from; it knows its own address
+enum : uint32_t { GIVEN = 0x34 };   // (the size of one handed on; opening a file gives a word more)
+struct Source { uint8_t room[0x38]; };   // where a table's things come from; it knows its own address
 void source_let_go(Source &source) { of(0xbd99e0, &source); }
 void table_from(uint32_t which, const void *source) { tell(0xbd9d20, tell<void *>(0xbdbe60, (void *)(uintptr_t)TABLES, which), source); }
 void table_from_folder(uint32_t which, const Block &folder) {
     const Bytes path(folder);
     Source source;
     const auto now = [](uint8_t *area, void *) -> void { tell(0xbd9c10, area, (uint32_t)TABLES); };
-    const uint32_t made = call_in_place_fast(0xbd9f00, (uint32_t)(uintptr_t)&source, (uint32_t)(uintptr_t)&path.block, sizeof(Source), now, nullptr);
+    const uint32_t made = call_in_place_fast(0xbd9f00, (uint32_t)(uintptr_t)&source, (uint32_t)(uintptr_t)&path.block, GIVEN, now, nullptr);
     table_from(which, (const void *)(uintptr_t)made);
     source_let_go(source);
 }

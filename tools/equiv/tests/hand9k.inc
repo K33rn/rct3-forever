@@ -91,11 +91,12 @@ static void *__thiscall h9k_next_object(void *self, void *last) {
 static U __fastcall h9k_litter(U a, U, U since) { for (U v : {a & 0xff, since}) dev_note(0x79c1a0, v); return dev_next() % 3 ? dev_next() % 200 : 0; }
 // streams: each with a number of its own at +8, and where it is at +0x30
 struct H9kStream { U words[13]; };
-template <uint32_t TAG> static U *__thiscall h9k_stream(U *self) { self[2] = dev_next(), self[12] = (U)(uintptr_t)self, dev_note(TAG, self[2]); return self; }
+template <uint32_t TAG> static U *__thiscall h9k_stream(U *self) { if (TAG == 0xbdbd90) self[13] = 0xf11e;   // (a word more than the others)
+    self[2] = dev_next(), self[12] = (U)(uintptr_t)self, dev_note(TAG, self[2]); return self; }
 static U *__thiscall h9k_stream_copy(U *self, const U *from) { self[2] = from[2] + 1, self[12] = (U)(uintptr_t)self, dev_note(0xbd9c10, from[2]); return self; }
 static U *__fastcall h9k_open(U *self, H9cText **file, H9kStream as) {
     h9c_note(0xbd9f00, (const char *)(*file)->chars), dev_note(0xbd9f00, as.words[2]), dev_note(0xbd9f00, as.words[12] == (U)(uintptr_t)&as);
-    self[2] = dev_next(), self[12] = (U)(uintptr_t)self;
+    self[2] = dev_next(), self[12] = (U)(uintptr_t)self, self[13] = 0xf11e;   // (what opening a file gives is a word longer than the one handed on)
     return self;
 }
 static U *__thiscall h9k_base_stream(U *self, U a) { dev_note(0xbdbe60, self[2]), dev_note(0xbdbe60, a); return self; }

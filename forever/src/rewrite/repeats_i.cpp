@@ -354,7 +354,7 @@ void *__thiscall ways_made(uint8_t *self, uint8_t *known) {
     const bool is_first = !known;
     if (is_first) known = at<uint8_t *>(KNOWN);
     if (!known[4]) {
-        uint32_t name[4];
+        uint32_t name[5];
         void *const its = tell<void *>(0xbeca40, (uint32_t *)name, 0x1400128u, 4u);
         tell(0xbecc10, known, its);
         tell(0xbec5e0, (uint32_t *)name);

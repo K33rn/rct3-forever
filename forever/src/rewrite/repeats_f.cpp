@@ -75,7 +75,7 @@ struct Animation {   // one of a file's, by name
     bool there() const { return tell<uint8_t>(0xbd1420, (void *)this, 0u); }
 };
 struct File {
-    uint32_t room[13];
+    uint32_t room[14];
     explicit File(const Block &path) {
         Text where(narrowed(path));
         tell(0x496610, singleton(0x496040), (uint32_t *)room, &where.block);

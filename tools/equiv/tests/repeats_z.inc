@@ -2,7 +2,7 @@
 // ---- the surface of some water ----
 enum : U { RSW_TERRAIN = 0x10000, RSW_LAND = 0x10080, RSW_HALVES = 0x10100, RSW_WHERE = 0x10300, RSW_CORNERS = 0x10400, RSW_WATCH = 0x10700, RSW_SQUARES = 0x10800, RSW_MEMORY = 0x12400 };
 #define RSW_GLOBALS {0x1311650, 0x133a2cc, 0x133a2d0, 0x133a2d4}
-static void *rsw_take(U size) { U &next = *arena<U>(0x2c); void *const p = arena<void>(next); next += (size + 15) & ~15u; return p; }   // (all that is asked for)
+static void *rsw_take(U size) { U &next = re_next(size); void *const p = arena<void>(next); next += (size + 15) & ~15u; return p; }   // (all that is asked for)
 static void *__cdecl rsw_memory(U size) { dev_note(0xbcdfc0, size); return rsw_take(size); }
 static U __thiscall rsw_terrain(void *self, U a, U b, U c) { h6_note<0x8d63a0>((U)(uintptr_t)self, a, b, c), rpv_global(0x1311650) = ic_p(RSW_TERRAIN); return 0; }
 static U __fastcall rsw_ready(U it) { dev_note(0x800860, it); return dev_next(); }

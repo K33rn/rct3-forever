@@ -15,7 +15,7 @@ template <int N> static U __thiscall rpl_is_there(const U *ref, U what) { dev_no
 // where a table's things come from
 struct RplArea { U words[13]; };
 static void __thiscall rpl_source_now(U *to, U table) { dev_note(0xbd9c10, table), to[0] = dev_next(), to[12] = dev_next(); }
-static U *__fastcall rpl_source(U *to, U **path, RplArea area) { re_note_bytes(0xbd9f00, *path), dev_note(0xbd9f00, area.words[0]), dev_note(0xbd9f00, area.words[12]), to[0] = dev_next(); return to; }
+static U *__fastcall rpl_source(U *to, U **path, RplArea area) { re_note_bytes(0xbd9f00, *path), dev_note(0xbd9f00, area.words[0]), dev_note(0xbd9f00, area.words[12]), to[0] = dev_next(), to[13] = 0xf11e; return to; }
 static U *__fastcall rpl_no_source(U *to) { dev_note(0xbd9ad0, 1), to[0] = dev_next(); return to; }
 static U *__thiscall rpl_own_source(U *to, U from) { dev_note(0xbd9ba0, from), to[0] = dev_next(); return to; }
 static void __thiscall rpl_table(void *table, const U *from) { h6_note<0xbd9d20>((U)(uintptr_t)table), dev_note(0xbd9d20, from[0]); }

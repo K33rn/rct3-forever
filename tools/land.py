@@ -142,9 +142,10 @@ def test():
     print('running the full equivalence test (a few minutes)')
     out = subprocess.run(UV + TOOLS + ['python', 'build.py', 'test'], cwd=HERE, capture_output=True, text=True,
                          encoding='utf-8', errors='replace')
-    line = next((x for x in (out.stdout + out.stderr).splitlines() if 'the same,' in x), '')
+    # the total only: a share that did not finish prints its own line, which says nothing about the rest
+    line = next((x for x in out.stdout.splitlines() if re.fullmatch(r'\d+ the same, \d+ different, \d+ without a test', x)), '')
     print('  ' + (line or 'no summary line: the tester did not finish'))
-    if ' 0 different, 0 without' not in line:
+    if out.returncode or ' 0 different, 0 without' not in line:
         sys.exit('the test did not pass; nothing was pushed (your commit is kept: fix, then run land.py again)')
 
 

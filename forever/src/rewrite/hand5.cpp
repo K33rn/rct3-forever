@@ -243,11 +243,13 @@ REWRITE("Window::SetFlagsDC", 0x6a9e50, window_setflagsdc_original, &window_setf
 static volatile long g_each_child;
 struct ListLink {
     ListLink *next, *prev;
+    void *child;
 };
 static ListLink *__thiscall window_foreachchild(uint8_t *self, void *request) {
     g_each_child++;
     ListLink *const first = *(ListLink **)(self + 0x24);
     ListLink cursor;
+    cursor.child = nullptr;   // (another walk of the list meanwhile, begun by a child told, skips it)
     cursor.prev = first->prev;
     first->prev->next = &cursor;
     cursor.next = first;
@@ -269,7 +271,7 @@ static ListLink *__thiscall window_foreachchild(uint8_t *self, void *request) {
         node->next->prev = &cursor;
         cursor.prev = node;
         node->next = &cursor;
-        if (uint8_t *const child = ((uint8_t **)node)[2]) {
+        if (uint8_t *const child = (uint8_t *)node->child) {
             const uint32_t value = *(const uint32_t *)(*(const uint8_t *const *)(child + 0x1c) + 0x1c);
             h5_slot<void(__thiscall *)(void *, uint32_t)>(request, 0)(request, value);
         }

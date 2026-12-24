@@ -593,7 +593,7 @@ uint8_t *__thiscall sky_made(uint8_t *self, uint8_t *maker, uint32_t b, uint32_t
         struct { uint32_t reference[2]; void *it; uint32_t rest[4]; } picture;
         {
             const Bytes in_bytes(name.block);
-            uint32_t from[13];
+            uint32_t from[14];
             void *const pictures = tell<void *>(0x8fc950, singleton(0x477680), (uint32_t *)from);
             tell(0x9868d0, &picture, &in_bytes.block, pictures, 1u);
             tell(0xbd99e0, (uint32_t *)from);

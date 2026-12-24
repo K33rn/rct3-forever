@@ -56,7 +56,7 @@ static void rpg_window(Rng &r) {
 }
 // the game's files
 static void __thiscall rpg_screen(void *self, U *to) { h6_note<0x50000c0>((U)(uintptr_t)self); for (int i = 0; i < 4; i++) to[i] = dev_next(); static const U WIDE[] = {320, 640, 641, 800, 801, 1024, 1025, ~0u}; to[2] = WIDE[dev_next() % 8]; }
-static NhStream *__fastcall rpg_opened(NhStream *to, U **path, NhStream as) { re_note_bytes(0xbd9f00, *path), dev_note(0xbd9f00, as.w[0]), to->w[0] = dev_next(); return to; }
+static NhStream *__fastcall rpg_opened(NhStream *to, U **path, NhStream as) { re_note_bytes(0xbd9f00, *path), dev_note(0xbd9f00, as.w[0]), to->w[0] = dev_next(), ((U *)to)[13] = 0xf11e; return to; }
 static U *__thiscall rpg_place_of(void *kind, U which) { dev_note(0xbdbe60, (U)(uintptr_t)kind), dev_note(0xbdbe60, which); return arena<U>(0x1f80); }
 static void __thiscall rpg_looks_in(void *, const NhStream *what) { dev_note(0xbd9d20, what == (const NhStream *)0x1103ad4 ? 1 : what->w[0]); }
 static void __fastcall rpg_byte(U how) { dev_note(0xcc24b0, how & 0xff); }

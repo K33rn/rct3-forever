@@ -49,7 +49,7 @@ struct SoftBody {
     void joins_the_world() { tell(0xa7a000, this, 0u); }
 };
 struct Stream {   // of what is in the game's files; it knows its own address
-    uint32_t room[13];
+    uint32_t room[14];   // (opening a file fills all of it; one handed on is a word less)
     Stream() {}
     Stream(const Stream &) = delete;
     ~Stream() { of(0xbd99e0, room); }
@@ -59,7 +59,7 @@ struct SharedStream : Stream {
 };
 struct FileStream : Stream {   // a file's, opened as another was (whose copy is made where it is given)
     FileStream(const Text &path, void *as) {
-        call_in_place_fast(0xbd9f00, (uint32_t)(uintptr_t)room, (uint32_t)(uintptr_t)&path.block, sizeof room, [](uint8_t *area, void *other) { tell(0xbd9c10, area, other); }, as);
+        call_in_place_fast(0xbd9f00, (uint32_t)(uintptr_t)room, (uint32_t)(uintptr_t)&path.block, 0x34, [](uint8_t *area, void *other) { tell(0xbd9c10, area, other); }, as);
     }
 };
 struct InputFile {
@@ -891,7 +891,7 @@ void InPool::queues_at(uint8_t *slide) {
     if (!way()) {
         const Where here(place());
         if (here.section()) {
-            uint32_t plan[9];
+            uint32_t plan[10];
             tell(0x7c1f70, plan, 100u, slide);
             on_a_way(tell<void *>(0xaabc60, plan, &here, ask(self, 0x144)));
         }

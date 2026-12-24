@@ -3826,6 +3826,73 @@ def value_at_reg(t, k, reg, depth_at, nargs, stop):
     return ('?', reg)
 
 
+def keep_globals(ops, code, a):
+    """A game global read once by the original and kept in a register, while the steps would read it again after a store
+    made through a pointer: that store may be into the global itself (a list's last-node slot is inside the list's own end
+    node, and putting a node in the list writes it). Its value is kept as a scratch value (kind 79) before the first use."""
+    ops = [tuple(o[:4]) + (list(o[4]),) for o in ops]
+    WRITERS = (54, 64, 77, 78, 79, 86, 90, 100, 113, 115)   # (the steps that set a scratch value: its number is their off)
+    CALLS = (3, 10, 18, 20, 21, 24, 40, 46, 59, 60, 61, 62, 68, 69, 76, 80)
+    POINTED = (41, 44, 45, 47, 48, 73, 74, 102, 104, 112, 117)
+
+    def reads(o):
+        got = {v[1] if v[0] == 'glob' else 0x1000000 + (v[1] & 0xffffff) for v in o[4] if not isinstance(v, int) and v[0] in ('glob', 'gobj')}
+        return got | ({o[2]} if o[0] == 5 else set()) | ({o[3]} if o[0] == 73 else set())
+
+    def put(at, op):   # a step put in at that place: the blocks around it one longer
+        for i, o in enumerate(ops[:at]):
+            if o[0] in (63, 88) and i + o[1] >= at:
+                ops[i] = (o[0], o[1] + 1) + o[2:]
+        ops.insert(at, op)
+
+    def fresh():
+        n = 1 + max([o[1] for o in ops if o[0] in WRITERS] + [v[1] for o in ops for v in o[4] if not isinstance(v, int) and v[0] == 'scratch'], default=-1)
+        if n >= 64:
+            raise Reject('scratch values (a global kept)')
+        return n
+    while True:
+        first, stored, found = {}, set(), None
+        for i, o in enumerate(ops):
+            again = [g for g in reads(o) if g in stored]
+            if again:
+                g = again[0]
+                loads = sum(('[%#x]' % g) in x[3].split(', ', 1)[-1] and ', ' in x[3] for x in md.disasm_lite(code, a))
+                if loads == 1:
+                    found = g, first[g]
+                    break
+                raise Reject('a global read again after a store')
+            for g in reads(o):
+                first.setdefault(g, i)
+            if o[0] in POINTED:
+                stored |= set(first)
+            if o[0] in CALLS:
+                first, stored = {}, set()
+        if not found:
+            return ops
+        g, at = found
+        kept = fresh()
+        put(at, (79, kept, 0, 0, [('glob', g)]))
+        i = at + 1
+        while i < len(ops) and ops[i][0] not in CALLS:
+            kind, off, value, fn, args = ops[i]
+            if kind == 5 and value == g:
+                kind, value, args = 71, 0, [('scratch', kept)]
+            elif kind == 73 and fn == g:
+                if len(args) < 2 or args[0] & 0xff != 4:
+                    raise Reject('a global kept: a constant into its object')
+                kind, fn, args = 112, args[0] >> 8 & 1, [('scratch', kept), args[1]]
+            for q, v in enumerate(args):
+                if v == ('glob', g):
+                    args[q] = ('scratch', kept)
+                elif not isinstance(v, int) and v[0] == 'gobj' and 0x1000000 + (v[1] & 0xffffff) == g:
+                    inside = fresh()
+                    put(i, (78, inside, v[1] >> 24, 0, [('scratch', kept)]))
+                    i += 1
+                    args[q] = ('scratch', inside)
+            ops[i] = (kind, off, value, fn, args)
+            i += 1
+
+
 if __name__ == '__main__':
     why = sys.argv[sys.argv.index('--why') + 1] if '--why' in sys.argv else None
     reasons = collections.Counter(); rb = collections.Counter(); ok = 0; okb = 0
@@ -3850,6 +3917,7 @@ if __name__ == '__main__':
             p = parse(a, n)
             if p['nargs'] < 2 or p['nargs'] > 8:
                 raise Reject('arguments %d' % p['nargs'])
+            p['ops'] = keep_globals(p['ops'], code, a)
         except (Reject, StopIteration, ValueError, IndexError, KeyError) as e:
             key = re.sub(r' @0x[0-9a-f]+', '', type(e).__name__ + ' ' + str(e))[:60]
             reasons[key] += 1; rb[key] += n

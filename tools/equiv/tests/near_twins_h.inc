@@ -16,7 +16,7 @@ static NhStream *__thiscall nh_copied(NhStream *to, const NhStream *from) {
     dev_note(0xbd9c10, was), to->w[0] = was ^ dev_next();
     return to;
 }
-static NhStream *__fastcall nh_opened(NhStream *to, const char *path, NhStream as) { nh_path(0xbdaa50, path), dev_note(0xbdaa50, as.w[0]), to->w[0] = dev_next(); return to; }
+static NhStream *__fastcall nh_opened(NhStream *to, const char *path, NhStream as) { nh_path(0xbdaa50, path), dev_note(0xbdaa50, as.w[0]), to->w[0] = dev_next(), ((U *)to)[13] = 0xf11e; return to; }
 static void __thiscall nh_closed(NhStream *of) { dev_note(0xbd99e0, of->w[0]); }
 template <U AT> static U __thiscall nh_made(void *self, const NhStream *from) { h6_note<AT>((U)(uintptr_t)self, from->w[0]); return (U)(uintptr_t)self; }
 static void *__cdecl nh_alloc(U size) { dev_note(0xbcdfc0, size); return size == 0x58 && dev_next() % 5 == 0 ? nullptr : dev_take(size); }

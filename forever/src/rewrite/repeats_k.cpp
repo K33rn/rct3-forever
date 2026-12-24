@@ -481,7 +481,7 @@ void *__thiscall keeper_made(uint8_t *self, uint8_t *maker, uint32_t a, uint32_t
     field(self, 0x604) = ~0u;
     uint8_t *const kind = its();
     if (!kind[4]) {   // what is saved of one
-        uint32_t name[4];
+        uint32_t name[5];
         tell(0xbecc10, kind, tell(0xbeca40, (uint32_t *)name, (uint32_t)KIND, 0u));
         tell(0xbec5e0, (uint32_t *)name);
         struct { uint8_t unknown[0xc]; void *object; } holder;

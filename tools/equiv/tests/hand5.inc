@@ -56,6 +56,9 @@ static void h5_children(Rng &r) {
 }
 // the request's slot 0: notes the value; sometimes the child's node leaves the list (the one before the cursor)
 static void __thiscall h5_request_slot(void *self, uint32_t value) {
+    // (the walk's own marker in the list, a node not of the arena's: its value too, as another walk of the list reads it)
+    for (const uint32_t *n = *(const uint32_t **)((uint8_t *)h4_self() + 0x24); n && n[0]; n = (const uint32_t *)(uintptr_t)n[0])
+        if ((uint32_t)(uintptr_t)n - (uint32_t)(uintptr_t)arena<void>(0) >= sizeof g_arena) record(0x6ae7c0, (void *)(uintptr_t)n[2]);
     record(0x6ae7c1, self), record(0x6ae7c1, (void *)(uintptr_t)value);
     if (!(h4_answer(0x6ae7c1) & 0x300)) return;
     // the node just passed is the cursor's previous: take it out (its neighbours joined)

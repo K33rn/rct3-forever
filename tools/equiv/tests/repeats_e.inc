@@ -1,6 +1,8 @@
 // Long functions that say the same thing again and again, the fifth lot (forever/src/rewrite/repeats_e.cpp), on what the files before have.
 // Most of the texts here are the game's own functions at work, on memory of the case's: what they are made of matters to these.
 #if EQUIV_PART == 1
+// (never past the end, where the globals are noted: from 0x18000 again then, the oldest long done with)
+static U &re_next(U size) { U &next = *arena<U>(0x2c); if (next + size > 0x1f000) next = 0x18000; return next; }
 static void *__cdecl re_alloc(U size) {   // as much as is asked for, one after the other
     dev_note(0xbcdfc0, size);
     U &next = *arena<U>(0x2c);
@@ -18,7 +20,7 @@ static void re_text_at(Rng &r, U at, const char *words) {
 static U *re_text(const char *words, bool narrow = false) {
     U n = 0;
     while (words[n]) n++;
-    U &next = *arena<U>(0x2c), *const t = arena<U>(next);
+    U &next = re_next(0x20 + n * 2 + 2), *const t = arena<U>(next);
     next += 0x10;
     void *const c = arena<void>(next);
     next += (n * 2 + 2 + 15) & ~15u;

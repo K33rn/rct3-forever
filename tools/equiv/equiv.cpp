@@ -104,9 +104,18 @@ struct Rng {
 };
 
 // Test objects live here; it's compared too.
-alignas(4096) static uint8_t g_arena[1 << 17];   // (page-aligned, so the low bytes of its addresses are the same in every build: a test that reads
+// (a page after it that nothing may write to: check_copy looks at it after every run)
+alignas(4096) static struct { uint8_t arena[1 << 17], after[0x1000]; } g_room;
+static uint8_t (&g_arena)[1 << 17] = g_room.arena;   // (page-aligned, so the low bytes of its addresses are the same in every build: a test that reads
                                                    // one as a flag, as Class::Construct's 0x4C43C0 copy reads its list's, then takes the same path)
 template <class T> static T *arena(size_t offset) { return (T *)(g_arena + offset); }
+
+static bool past_the_arena() {   // (put back as it was)
+    static const uint8_t none[sizeof g_room.after] = {};
+    if (!memcmp(g_room.after, none, sizeof none)) return false;
+    memset(g_room.after, 0, sizeof none);
+    return true;
+}
 
 // ---- running original and rewrite ---------------------------------------------------------------------------
 
@@ -146,6 +155,10 @@ static LONG WINAPI crashed(EXCEPTION_POINTERS *x) {
            x->ExceptionRecord->ExceptionCode, x->ExceptionRecord->ExceptionAddress);
     if (x->ExceptionRecord->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && x->ExceptionRecord->NumberParameters >= 2)
         printf("  (a %s of %p)\n", x->ExceptionRecord->ExceptionInformation[0] ? "write" : "read", (void *)x->ExceptionRecord->ExceptionInformation[1]);
+    printf("  (called from:");   // (the tester's own functions keep ebp)
+    for (uint32_t *frame = (uint32_t *)x->ContextRecord->Ebp, n = 0; n < 12 && !IsBadReadPtr(frame, 8) && frame[0] > (uint32_t)(uintptr_t)frame; n++, frame = (uint32_t *)(uintptr_t)frame[0])
+        printf(" %08x", frame[1]);
+    printf(")\n");
     fflush(stdout);   // (the output may be a pipe, buffered: ExitProcess would lose it)
     ExitProcess(3);
 }
@@ -160,6 +173,21 @@ static LONG WINAPI fault_seen(EXCEPTION_POINTERS *x) {
     }
     return EXCEPTION_CONTINUE_SEARCH;
 }
+
+// The rewrite is called through this: ebx, esi, edi and ebp must come back as they were. A place on the stack too small
+// for what a game function fills in it spoils the ones saved next to it, which neither the result nor the memory shows.
+extern "C" {
+uint32_t g_kept[5];   // the four as they were, and where the call goes back to
+uint32_t g_kept_not;  // set when one came back changed
+void *g_kept_target;
+void kept_call();
+}
+__asm__(".text\n.globl _kept_call\n_kept_call:\n"
+        "movl %ebx, _g_kept\n movl %esi, _g_kept+4\n movl %edi, _g_kept+8\n movl %ebp, _g_kept+12\n popl _g_kept+16\n"
+        "calll *_g_kept_target\n"
+        "cmpl %ebx, _g_kept\n jne 1f\n cmpl %esi, _g_kept+4\n jne 1f\n cmpl %edi, _g_kept+8\n jne 1f\n cmpl %ebp, _g_kept+12\n je 2f\n"
+        "1: movl $1, _g_kept_not\n movl _g_kept, %ebx\n movl _g_kept+4, %esi\n movl _g_kept+8, %edi\n movl _g_kept+12, %ebp\n"
+        "2: pushl _g_kept+16\n ret\n");
 
 static bool check_copy(const rewrite::Entry *e, const Test &t, int iterations, uint64_t seed);
 static bool check(const rewrite::Entry *e, const Test &t, int iterations, uint64_t seed) {
@@ -181,22 +209,25 @@ static bool check_copy(const rewrite::Entry *e, const Test &t, int iterations, u
             set_fpu(p.bits);
             g_testing = e->name, g_testing_case = it, g_testing_which = "original";
             Result a = t.call((void *)e->at);
+            const bool original_past = past_the_arena();
             if (t.data) memcpy(g_data1.data(), (void *)DATA, DATA_SIZE);
             memcpy(g_arena1.data(), g_arena, sizeof g_arena);
             if (t.data) memcpy((void *)DATA, g_data0.data(), DATA_SIZE);
             memcpy(g_arena, g_arena0.data(), sizeof g_arena);
             g_testing_which = "rewrite";
-            Result b = t.call(rewrite::callable(e));   // as the game calls it (through the stub keeping ecx/edx)
+            g_kept_target = rewrite::callable(e), g_kept_not = 0;   // as the game calls it (through the stub keeping ecx/edx)
+            Result b = t.call((void *)kept_call);
             static uint8_t g_arena_rewrite[sizeof g_arena];
             memcpy(g_arena_rewrite, g_arena, sizeof g_arena);
-            bool same = a == b && (!t.data || !memcmp(g_data1.data(), (void *)DATA, DATA_SIZE)) &&
+            const bool past = past_the_arena() || original_past;   // (a stand-in or the test writes past the arena, over the tester's own data)
+            bool same = !past && !g_kept_not && a == b && (!t.data || !memcmp(g_data1.data(), (void *)DATA, DATA_SIZE)) &&
                         !memcmp(g_arena1.data(), g_arena, sizeof g_arena);
             if (t.data) memcpy((void *)DATA, g_data0.data(), DATA_SIZE);
             memcpy(g_arena, g_arena0.data(), sizeof g_arena);
             if (!same) {
                 // (the C runtime's printf has no 80-bit long double, so the float results are shown as doubles)
                 printf("  DIFFERENT %s at 0x%x, case %d, %s-bit FPU: original %08x / %.9g, rewrite %08x / %.9g%s\n",
-                       e->name, (unsigned)e->at, it, p.name, a.i, (double)a.f, b.i, (double)b.f, a == b ? " (memory differs)" : "");
+                       e->name, (unsigned)e->at, it, p.name, a.i, (double)a.f, b.i, (double)b.f, past ? " (something is written past the arena)" : g_kept_not ? " (a register of the caller's is changed)" : a == b ? " (memory differs)" : "");
                 if (getenv("EQUIV_DIFF"))   // where the arena differs: offset, original, rewrite (dwords)
                     for (uint32_t o = 0, shown = 0; o < sizeof g_arena && shown < 12; o += 4)
                         if (memcmp(g_arena1.data() + o, g_arena_rewrite + o, 4)) {
@@ -10174,7 +10205,9 @@ static std::vector<Test> tests() {
                                   g_titled_list_saved[k] = *(volatile uint32_t *)(uintptr_t)titled_list_globals[k];
                                   uint32_t *head = arena<uint32_t>(0xe000 + k * 0x20), *one = head + 4;
                                   *(volatile uint32_t *)(uintptr_t)titled_list_globals[k] = (uint32_t)(uintptr_t)head;
-                                  if (arena<uint32_t>(0x4c)[0] >> (9 + k) & 1)
+                                  if (arena<uint32_t>(0x4c)[0] >> (20 + k) & 1)   // (as the game's empty lists: the global is inside the
+                                      head[0] = titled_list_globals[k] - 4, head[1] = titled_list_globals[k];   // list's end, so putting a node in writes it)
+                                  else if (arena<uint32_t>(0x4c)[0] >> (9 + k) & 1)
                                       head[0] = head[1] = (uint32_t)(uintptr_t)one, one[0] = one[1] = (uint32_t)(uintptr_t)head;
                                   else
                                       head[0] = head[1] = (uint32_t)(uintptr_t)head;

@@ -74,6 +74,7 @@ template <uint32_t ID, uint32_t SAYS, bool SHARES, bool TOLD> TextBlock **__this
 // every value of a list from `node` on, found again by a node of this function's own put in after each: the list may change meanwhile
 template <class F> void each_value_as_it_changes(Node *node, F f) {
     Node here;
+    here.value = nullptr;   // (another walk of the list meanwhile skips it)
     here.next = node, here.prev = node->prev;
     node->prev->next = &here;
     node->prev = &here;

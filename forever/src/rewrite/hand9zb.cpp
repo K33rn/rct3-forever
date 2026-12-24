@@ -122,7 +122,7 @@ static Window *__fastcall scenery_placer_build(Window *self, void *, EditorScope
     self->at(0x31c) = 0x501502f9;
     listen_once(scope, own_scope, 0x1400128, 0x148);
     auto key = [self](uint32_t keys, uint32_t first, uint32_t also) {
-        uint32_t combination[4];
+        uint32_t combination[5];
         const void *const made = call<const void *, uint32_t, uint32_t, uint32_t, uint32_t>(0xbd1940, combination, first, also, 0, 0);
         call<void, const void *>(0xbd34e0, &self->at(keys), made);
     };
@@ -408,7 +408,7 @@ static Window *__fastcall edit_box_build(Window *self, void *, EditorScope *scop
     for (uint32_t at : {0x14cu, 0x190u, 0x1d4u}) call<void>(0xbd2740, &self->at(at));
     listen_once(scope, own_scope, 0x1400128, 0x114);
     auto key = [self](uint32_t keys, uint32_t first, uint32_t also) {
-        uint32_t combination[4];
+        uint32_t combination[5];
         const void *const made = call<const void *, uint32_t, uint32_t, uint32_t, uint32_t>(0xbd1940, combination, first, also, 0, 0);
         call<void, const void *>(0xbd34e0, &self->at(keys), made);
     };

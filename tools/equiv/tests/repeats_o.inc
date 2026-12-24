@@ -131,7 +131,7 @@ static void rpo_boards(Rng &r) {
 }
 // the sky
 template <U AT> static U *__thiscall rpo_part(U *self, const char *name, U file, U one) { h6_note<AT>((U)(uintptr_t)self, file, one), ra_letters(AT, name), self[0] = dev_next(); return self; }
-static U *__thiscall rpo_from(void *self, U *file) { h6_note<0x8fc950>((U)(uintptr_t)self), file[0] = dev_next(); return arena<U>(0x1c600); }
+static U *__thiscall rpo_from(void *self, U *file) { h6_note<0x8fc950>((U)(uintptr_t)self), file[0] = dev_next(), file[13] = 0xf11e; return arena<U>(0x1c600); }
 static U *__thiscall rpo_flare(U *ref, U **name, U from, U one) {
     re_note_bytes(0x9868d0, *name), dev_note(0x9868d0, from), dev_note(0x9868d0, one), ref[0] = dev_next(), ref[2] = ic_p(0x1c640);
     *arena<U>(0x1c644) = ic_p(0x1c660), *arena<U>(0x1c648) = dev_next(), *arena<U>(0x1c660) = dev_next();

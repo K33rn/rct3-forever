@@ -2,13 +2,13 @@
 #if EQUIV_PART == 1
 // ---- a buggy made ready: itself at 0x400, its maker at 0x1c000, where it is put at 0x1c040, the shapes in its file from 0x1c100, points at 0x1c300
 static const std::vector<U> RPB_GLOBALS = {0x13429d0, 0x13429b4, 0x10ec9e4, 0x1300130, 0x12fd458, 0x12f9228, 0x12f0168, 0x12f016c, 0x12f0170, 0x10edd40, 0x10edd44, 0x10edd48};
-static U *__thiscall rpb_kind(U *its, U kind, U where) { h6_note<0xbeca40>((U)(uintptr_t)its, kind, where), its[0] = dev_next(); return its; }
+static U *__thiscall rpb_kind(U *its, U kind, U where) { h6_note<0xbeca40>((U)(uintptr_t)its, kind, where); for (int i = 0; i < 5; i++) its[i] = dev_next(); return its; }   // (five words, as the game's own fills)
 static void __thiscall rpb_known(void *maker, const U *kind) { h6_note<0xbecc10>((U)(uintptr_t)maker, kind[0]); }
 static void __fastcall rpb_kind_gone(const U *kind) { dev_note(0xbec5e0, kind[0]); }
 static void __thiscall rpb_listens(void *part, U whose, const U *nobody) { h6_note<0x48c9c0>((U)(uintptr_t)part, whose, nobody[0], nobody[1]); }
 static U *__fastcall rpb_opened(U *self, U *const *path, H9kStream as) {
     re_note_bytes(0xbd9f00, *path), dev_note(0xbd9f00, as.words[2]), dev_note(0xbd9f00, as.words[12] == (U)(uintptr_t)&as);
-    self[2] = dev_next(), self[12] = (U)(uintptr_t)self;
+    self[2] = dev_next(), self[12] = (U)(uintptr_t)self, self[13] = 0xf11e;
     return self;
 }
 static U *__thiscall rpb_in_file(U *self, U *const *name, const U *file, U keeps) {
@@ -172,7 +172,7 @@ static U __thiscall rpz_first(void *self, U who, U place, uint8_t *is_first) { h
 static U __thiscall rpz_takes(void *self, U place, U who) { h6_note<0xa97860>((U)(uintptr_t)self, place, who); return (dev_next() & ~0xffu) | (dev_next() % 6 != 0); }
 static U __fastcall rpz_line(U queue) { dev_note(0x557bb0, queue); return ic_p(RPZ_NODES + 0x70 - 0x10); }
 static U __thiscall rpz_plan(U *plan, U most, U what) { h6_note<0x7d4370>(0, most, what), plan[0] = dev_next(); return (U)(uintptr_t)plan; }
-static U __thiscall rpz_look_plan(U *plan, U most, U what) { h6_note<0x7c1f70>(0, most, what), plan[0] = dev_next(); return (U)(uintptr_t)plan; }
+static U __thiscall rpz_look_plan(U *plan, U most, U what) { h6_note<0x7c1f70>(0, most, what), plan[0] = dev_next(), plan[9] = ~0u; return (U)(uintptr_t)plan; }
 struct RpzGiven { U words[9]; };
 static U __thiscall rpz_plan_to(U *plan, U most, RpzGiven to, U scale) { h6_note<0x7d4190>(0, most, to.words[2], scale, to.words[5] == (U)(uintptr_t)&to), plan[0] = dev_next(); return (U)(uintptr_t)plan; }
 static U __thiscall rpz_place_copied(U *to, const U *from) { h6_note<0x7cd120>(0, from[2]), to[2] = from[2] + 1, to[5] = (U)(uintptr_t)to; return (U)(uintptr_t)to; }
