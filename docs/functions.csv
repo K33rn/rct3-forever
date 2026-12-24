@@ -2298,7 +2298,7 @@ address,size,name,callers,status
 0x4b9b20,197,,1,documented
 0x4b9c20,153,,2,documented
 0x4b9cc0,158,,2,documented
-0x4b9d60,1369,,1,documented
+0x4b9d60,1369,RepeatsZH::GuestShown,1,rewritten
 0x4ba2c0,259,,15,documented
 0x4ba3d0,4074,Window::Titled,0,rewritten
 0x4bb3c0,30,DeletingDestructor,2,rewritten
@@ -2841,7 +2841,7 @@ address,size,name,callers,status
 0x4eb1f0,465,,1,documented
 0x4eb3d0,519,RepeatsK::TrainSent,1,rewritten
 0x4eb5e0,105,Factory::Create,1,rewritten
-0x4eb650,1957,,1,documented
+0x4eb650,1957,RepeatsZH::SwimmingGoesOn,1,rewritten
 0x4ebe50,19,,1,documented
 0x4ebe70,51,Flags::Refresh4EBE70,1,rewritten
 0x4ebeb0,770,Window::Titled,1,rewritten
@@ -4828,7 +4828,7 @@ address,size,name,callers,status
 0x5cb500,2328,,2,documented
 0x5cbe30,61,,1,documented
 0x5cbe70,411,,7,documented
-0x5cc010,1641,,1,documented
+0x5cc010,1641,RepeatsZH::SlideEndReady,1,rewritten
 0x5cc680,178,,2,documented
 0x5cc740,112,InterfaceCalls::DropIfKept,1,rewritten
 0x5cc7b0,3346,,1,documented
@@ -6813,7 +6813,7 @@ address,size,name,callers,status
 0x6a0d40,510,Window::Construct,2,rewritten
 0x6a0f40,171,,1,documented
 0x6a1060,178,,1,documented
-0x6a1120,1760,,2,documented
+0x6a1120,1760,RepeatsZH::NumberInWords,2,rewritten
 0x6a1800,172,,5,documented
 0x6a18b0,515,Window::Titled,13,rewritten
 0x6a1ae0,30,DeletingDestructor,2,rewritten
@@ -9769,7 +9769,7 @@ address,size,name,callers,status
 0x7bd390,156,,1,documented
 0x7bd430,102,Factory::Create,1,rewritten
 0x7bd4a0,679,,6,documented
-0x7bd760,1811,,3,documented
+0x7bd760,1811,RepeatsZH::LooksFound,3,rewritten
 0x7bde80,271,,1,documented
 0x7bdff0,48,ObjectArray::Free,2,rewritten
 0x7be020,265,ObjectArray::SetCapacity,1,rewritten
@@ -10562,7 +10562,7 @@ address,size,name,callers,status
 0x809800,187,,1,documented
 0x8098f0,135,Shared::Assign591190,2,rewritten
 0x8099c0,308,,1,documented
-0x809be0,1270,,1,documented
+0x809be0,1270,RepeatsZH::ParkMadeReady,1,rewritten
 0x80a5d0,95,,4,documented
 0x80a630,19,,13,documented
 0x80a650,22,,3,documented
