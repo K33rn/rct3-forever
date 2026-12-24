@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-24
-renewed: 2026-12-24
-covers: 0x90dea0 0x577d00 0x5dc5b0 forever/src/rewrite/repeats_z.cpp forever/src/rewrite/repeats_o.cpp forever/src/rewrite/golf_paths.h forever/src/rewrite/trains.h tools/equiv/tests/repeats_z.inc
-note: 

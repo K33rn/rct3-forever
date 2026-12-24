@@ -1,6 +1,7 @@
 // More functions that are long in the game for saying the same thing again and again (see repeats_a.cpp): a stroke of a game of golf
 // begun, a scenario shown, folders of track looked through, the pieces a track can go on with, a save's name given, a language chosen,
 // what is known told around, the sky made, and others.
+#include "golf_paths.h"
 #include "growing_text.h"
 #include "known_things.h"
 #include "repeats.h"
@@ -11,33 +12,6 @@ namespace {
 volatile long g_repeats_o;
 
 // ---- a stroke begun ------------------------------------------------------------------------------------------------------------
-struct Path {   // the way an animation goes: places along it
-    struct Place { uint32_t x, y, z; };   // (floats, only handed on here)
-    uint32_t count;
-    const struct Point { Place place; uint32_t rest[6]; } *points;
-    const Place &first() const { return points[0].place; }
-    const Place &last() const { return points[count - 1].place; }
-};
-struct Animation {   // one of a file's, by name
-    uint32_t reference[2];
-    const Path *path;
-    uint32_t rest[4];
-    Animation(const Block &name, const uint32_t *file) {
-        const Bytes whole(name);
-        tell(0x4e6490, (void *)this, &whole.block, file, 1u);
-    }
-    Animation(const Animation &) = delete;
-    ~Animation() { tell(0xbd1880, (void *)this); }
-    bool there() const { return tell<uint8_t>(0xbd1420, (void *)this, 0u); }
-};
-struct OpenFile {
-    uint32_t room[13];
-    explicit OpenFile(const Block &path) {
-        const Bytes where(path);
-        tell(0x496610, singleton(0x496040), (uint32_t *)room, &where.block);
-    }
-    ~OpenFile() { tell(0xbd99e0, (uint32_t *)room); }
-};
 // which way a golfer walks onto the hole or off it, or up to the ball for a stroke, and which way the ball goes: each path, and
 // whether it is gone along backwards (from the end that is nearer)
 uint8_t __thiscall stroke_begun(uint8_t *self, int32_t stroke, uint32_t which) {
@@ -55,11 +29,7 @@ uint8_t __thiscall stroke_begun(uint8_t *self, int32_t stroke, uint32_t which) {
     const OpenFile file(its_path.block);
     Text name;
     tell(0x4e63e0, hole(), &name.block);
-    const int32_t end = tell<int32_t>(0xbcef20, &name.block, (uint32_t)':', -1);
-    if (end != -1) {
-        Text start;
-        text_shared(name.block, *part_of_text(name.block, &start.block, 0, end));
-    }
+    first_part_only(name.block);
     if (!stroke) {
         const auto found = [&](const char *what) {
             Text whole;

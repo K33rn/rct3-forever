@@ -3996,7 +3996,7 @@ address,size,name,callers,status
 0x577ac0,187,,1,documented
 0x577ba0,30,DeletingDestructor,2,rewritten
 0x577bd0,296,,1,documented
-0x577d00,7643,,1,documented
+0x577d00,7643,RepeatsZ::TrainGoes,1,rewritten
 0x579b90,60,Placed::SetPosition579B90,9,rewritten
 0x579bd0,60,Placed::SetPosition579B90,9,rewritten
 0x579c10,57,,6,documented
@@ -5075,7 +5075,7 @@ address,size,name,callers,status
 0x5dbc60,105,,10,documented
 0x5dbcd0,148,,56,documented
 0x5dbd70,2063,,2,documented
-0x5dc5b0,9000,,1,documented
+0x5dc5b0,9000,RepeatsZ::GolfLines,1,rewritten
 0x5de900,224,,1,documented
 0x5dea80,68,,1,documented
 0x5deb00,898,NearTwinsI::StationsShown5DEB00,2,rewritten
@@ -12840,7 +12840,7 @@ address,size,name,callers,status
 0x90d7a0,536,Array::ResizeRecords,1,rewritten
 0x90d9c0,570,Array::ResizeRecords,1,rewritten
 0x90dc10,631,,13,documented
-0x90dea0,5621,,3,documented
+0x90dea0,5621,RepeatsZ::WaterSurface,3,rewritten
 0x90f4d0,194,,1,documented
 0x90f5a0,98,,2,documented
 0x90f610,122,Water::Step90F610,1,rewritten
