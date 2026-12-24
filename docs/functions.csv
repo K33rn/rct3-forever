@@ -432,7 +432,7 @@ address,size,name,callers,status
 0x41d750,451,,1,documented
 0x41d990,36,SharedBuffer::Release,8,rewritten
 0x41d9c0,2608,,1,documented
-0x41e400,3551,,4,documented
+0x41e400,3551,RepeatsZI::AdvertChosen,4,rewritten
 0x41f210,161,GameText::Copy,1,rewritten
 0x41f2c0,796,Window::Titled,1,rewritten
 0x41f760,67,Reference::Reference(object),1,rewritten
@@ -4831,7 +4831,7 @@ address,size,name,callers,status
 0x5cc010,1641,RepeatsZH::SlideEndReady,1,rewritten
 0x5cc680,178,,2,documented
 0x5cc740,112,InterfaceCalls::DropIfKept,1,rewritten
-0x5cc7b0,3346,,1,documented
+0x5cc7b0,3346,RepeatsZI::TrackPieceReady,1,rewritten
 0x5cd4d0,20,,1,documented
 0x5cd4f0,1537,,1,documented
 0x5cdb00,582,,3,documented
@@ -8354,7 +8354,7 @@ address,size,name,callers,status
 0x729640,476,,1,documented
 0x729850,415,,1,documented
 0x7299f0,257,,1,documented
-0x729b00,2491,,3,documented
+0x729b00,2491,RepeatsZI::EdgesJoined,3,rewritten
 0x72a4d0,2029,RepeatsC::SquareDrawn,2,rewritten
 0x72acc0,87,,1,documented
 0x72ad20,467,,1,documented
@@ -16822,7 +16822,7 @@ address,size,name,callers,status
 0xaaf4e0,407,,9,documented
 0xaaf680,626,,9,documented
 0xaaf900,768,,4,documented
-0xaafc00,1453,,1,documented
+0xaafc00,1453,RepeatsZI::FencesMeet,1,rewritten
 0xab0380,376,,1,documented
 0xab0520,498,,9,documented
 0xab0740,50,,1,documented
@@ -23197,7 +23197,7 @@ address,size,name,callers,status
 0xcf0da0,720,,1,documented
 0xcf1080,266,,0,documented
 0xcf1190,250,,0,documented
-0xcf1290,1248,,1,documented
+0xcf1290,1248,RepeatsZI::ShapesPainted,1,rewritten
 0xcf1770,1,,1,documented
 0xcf1800,30,DeletingDestructor,1,rewritten
 0xcf1820,7,SetTable,1,rewritten
