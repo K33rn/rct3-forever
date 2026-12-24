@@ -5378,7 +5378,7 @@ address,size,name,callers,status
 0x611c20,882,RepeatsA::MapColour,1,rewritten
 0x612000,330,,1,documented
 0x612170,179,,1,documented
-0x612250,9655,,1,documented
+0x612250,9655,RepeatsY::GraphDrawn,1,rewritten
 0x6149d0,3482,FlagBoxes::Build,3,rewritten
 0x6157f0,113,Destructor::DeleteTwoMembers,1,rewritten
 0x615870,254,,1,documented
@@ -8962,7 +8962,7 @@ address,size,name,callers,status
 0x763440,2809,,1,documented
 0x763f80,2051,,3,documented
 0x764790,4544,,3,documented
-0x765990,13420,,3,documented
+0x765990,13420,RepeatsY::GuestGoesOn,3,rewritten
 0x768f80,505,,2,documented
 0x769180,1523,,3,documented
 0x769780,1324,,1,documented

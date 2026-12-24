@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-24
-renewed: 2026-12-24
-covers: 0x765990 0x612250 forever/src/rewrite/repeats_y.cpp tools/equiv/tests/repeats_y.inc
-note: 
