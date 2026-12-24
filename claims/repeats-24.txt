@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-24
+renewed: 2026-12-24
+covers: 0xa65730 0x7d0520 0x7d89e0 forever/src/rewrite/repeats_x.cpp forever/src/rewrite/repeats_t.cpp forever/src/rewrite/repeats_v.cpp forever/src/rewrite/park_sounds.h forever/src/rewrite/pool_places.h tools/equiv/tests/repeats_x.inc
+note: 
