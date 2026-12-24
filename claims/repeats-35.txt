@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-24
+renewed: 2026-12-24
+covers: 0x729b00 0x41e400 0xaafc00 0xcf1290 0x5cc7b0 forever/src/rewrite/repeats_zi.cpp tools/equiv/tests/repeats_zi.inc
+note: 
