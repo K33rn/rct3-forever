@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-24
-renewed: 2026-12-24
-covers: 0x51ee60 0x6279d0 forever/src/rewrite/repeats_u.cpp tools/equiv/tests/repeats_u.inc
-note: 

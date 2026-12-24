@@ -3286,7 +3286,7 @@ address,size,name,callers,status
 0x51e990,858,,1,documented
 0x51ed00,230,StructArrayLoad,0,rewritten
 0x51edf0,105,Factory::Create,1,rewritten
-0x51ee60,17005,,1,documented
+0x51ee60,17005,RepeatsU::CarBonesFound,1,rewritten
 0x5230f0,1687,RepeatsM::BigToolGone,3,rewritten
 0x523790,375,,6,documented
 0x523910,234,,4,documented
@@ -5578,7 +5578,7 @@ address,size,name,callers,status
 0x6276e0,459,,4,documented
 0x6278e0,201,,1,documented
 0x6279b0,30,DeletingDestructor,2,rewritten
-0x6279d0,12598,,1,documented
+0x6279d0,12598,RepeatsU::CommandsFollowed,1,rewritten
 0x62ab20,104,,1,documented
 0x62ac40,19,,1,documented
 0x62ac60,51,Flags::Refresh4EBE70,1,rewritten
