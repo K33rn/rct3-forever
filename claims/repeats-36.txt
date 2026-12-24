@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-24
-renewed: 2026-12-24
-covers: 0x4057a0 0xb67c50 forever/src/rewrite/repeats_zj.cpp tools/equiv/tests/repeats_zj.inc
-note: 

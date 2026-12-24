@@ -56,7 +56,7 @@ address,size,name,callers,status
 0x4052a0,590,,0,documented
 0x4054f0,30,DeletingDestructor,1,rewritten
 0x405510,649,,2,documented
-0x4057a0,5542,,0,documented
+0x4057a0,5542,RepeatsZJ::StartupDrawn,0,rewritten
 0x406d70,368,,2,documented
 0x407350,25,Record::CopyFields,11,rewritten
 0x4073a0,3,,3,documented
@@ -18465,7 +18465,7 @@ address,size,name,callers,status
 0xb675f0,247,,1,documented
 0xb67700,595,,3,documented
 0xb67960,749,,1,documented
-0xb67c50,7514,,1,documented
+0xb67c50,7514,RepeatsZJ::WalkGoesOn,1,rewritten
 0xb699d0,690,,1,documented
 0xb69c90,298,,1,documented
 0xb69dc0,346,,1,documented
