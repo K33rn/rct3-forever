@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-24
+renewed: 2026-12-24
+covers: 0x568b80 0x71f4c0 0x515bc0 forever/src/rewrite/repeats_za.cpp tools/equiv/tests/repeats_za.inc
+note: 
