@@ -92,6 +92,9 @@ the compiler knew about each function, beyond the convention:
   rewritten function whose original keeps one or both (`forever/src/rewrite/kept_regs.inc`), and Forever calls those
   rewrites through a small stub that keeps them. Run it again after adding rewrites (`uv run --no-project --with
   pefile --with capstone python tools/kept_regs.py`); the equivalence test calls rewrites through the same stubs.
+  The test cannot see a function missing from that list, so the tool then reads every caller and stops with "NOT KEPT"
+  if one uses a register that would be lost (`FlagSlots::Get`, a `switch`, was missing: the coaster builder chose the
+  wrong piece of track).
 - *eax.* What a function leaves in `eax` can be used even when it has no obvious result: `mov eax, ecx` at the start
   (giving `this` back), or the result of a call it ends with. Declare the rewrite to give back the same, and have its
   test compare the result, or callers break in ways the arena comparison doesn't see.
