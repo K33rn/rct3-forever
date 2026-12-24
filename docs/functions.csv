@@ -3303,7 +3303,7 @@ address,size,name,callers,status
 0x5268e0,399,,1,documented
 0x526a70,458,,2,documented
 0x526c40,641,,2,documented
-0x5274b0,7179,,2,documented
+0x5274b0,7179,RepeatsZC::CarGoesOn,2,rewritten
 0x529200,79,,8,documented
 0x5292a0,30,,1,documented
 0x5293c0,214,,1,documented
@@ -18098,7 +18098,7 @@ address,size,name,callers,status
 0xb3e440,244,,1,documented
 0xb3e540,896,,1,documented
 0xb3ea20,520,,1,documented
-0xb3ec30,5059,,1,documented
+0xb3ec30,5059,RepeatsZC::AnimalGoesOn,1,rewritten
 0xb40000,5579,Class::Construct,2,rewritten
 0xb415d0,30,DeletingDestructor,4,rewritten
 0xb415f0,639,,3,documented
