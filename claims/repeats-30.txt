@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-24
+renewed: 2026-12-24
+covers: 0x525a50 0x56dc80 0x89d190 forever/src/rewrite/repeats_zd.cpp tools/equiv/tests/repeats_zd.inc
+note: 
