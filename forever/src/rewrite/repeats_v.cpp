@@ -2,6 +2,7 @@
 // next, and the way to somewhere over paths.
 #include "exact_math.h"
 #include "in_place_call.h"
+#include "pool_places.h"
 #include "repeats.h"
 #include <stddef.h>
 
@@ -25,16 +26,6 @@ uint8_t *own_part(uint8_t *object, const uint32_t &id) {   // the part an object
 // A bather is where some pools are, and wants twelve things more or less; the more often one was done, the less it counts. One is drawn
 // (a full or dirty pool may have it be leaving), and an action made for it, with what it is done at watched. When nothing comes of it
 // they wander about instead.
-struct Where {   // a place in a pool
-    uint32_t table, reference[7];
-    uint8_t is_shallow, side;
-    ~Where() {
-        table = 0xf70de0;
-        of(0x40f730, reference);
-    }
-    uint8_t *section() { return of<uint8_t *>(0xac5fa0, this); }
-};
-static_assert(sizeof(Where) == 0x24);
 struct Plan {   // what an action is made from, by kind (its table)
     uint32_t table;
     uint8_t is_begun = 0;
@@ -53,7 +44,7 @@ struct Bather {
     enum : uint32_t { DISLIKES_IT = 0xb3, HAS_ENOUGH = 0xb4, IS_FULL = 0xc1, IS_MUCH_TOO_FULL = 0xc2 };   // (thoughts)
     enum Aim : int32_t { SWIM, SLIDE, LEAVE, LIE, JUMP, DIVE, SIT, STAND, PLAY, FLOAT_ABOUT, OTHER_POOL, WADE, AIMS };
     uint8_t *self, *pools = nullptr;
-    Where where;
+    Where where{Where::UNMADE};
 
     template <class T = uint32_t> T &its(uint32_t at) const { return field<T>(self, at); }
     struct Place { float x, y, z; };
@@ -221,7 +212,7 @@ void Bather::goes_about(uint32_t timer, uint32_t kind, uint32_t most) {
 }
 void Bather::goes_to_other_pool() {
     const Timed timed(0x13085d8);
-    Where there;
+    Where there(Where::UNMADE);
     tell(0xac6810, &there, of(0xaaeab0, field<void *>(where.section(), 0x13c)), 4u);
     uint32_t plan[24];
     const auto told = [](uint8_t *area, void *context) {

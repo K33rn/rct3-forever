@@ -4,6 +4,7 @@
 // member of the staff.
 #include "exact_math.h"
 #include "known_things.h"
+#include "park_sounds.h"
 #include "repeats.h"
 #include <stddef.h>
 
@@ -596,30 +597,6 @@ void __fastcall line_followed(uint8_t *self, void *, uint8_t *is_changed) {
 }
 
 // ---- a train's state changed -----------------------------------------------------------------------------------------------------
-struct Sound {   // one that is somewhere in the park
-    void *unknown[3];
-    uint8_t *settings;
-    uint8_t is_begun, is_marked, is_single, is_kept;
-    float loudness;
-    uint32_t kind;
-    float reach;
-    uint32_t others[4], from_start, more[4];
-    Block name;
-};
-static_assert(offsetof(Sound, name) == 0x44);
-Sound *sound_made(uint32_t size, uint32_t make, uint32_t what, void *place) {
-    void *const room = memory(size);
-    const float still[3] = {0, 0, 0};
-    return room ? tell<Sound *>(make, room, 0u, 0u, what, place, still, 0u) : nullptr;
-}
-void sound_named(Sound *sound, const char *name) {
-    const Text its(wide_text(name));
-    text_shared(sound->name, its.block);
-}
-void heard_from(Sound *sound, float nearest, float farthest) {
-    field<float>(sound->settings, 0x80) = nearest;
-    field<float>(sound->settings, 0x84) = farthest;
-}
 void heard_once(const char *name, uint32_t what, void *place) {
     Sound *const sound = sound_made(0x64, 0x47d160, what, place);
     sound_named(sound, name);

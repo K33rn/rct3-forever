@@ -9966,7 +9966,7 @@ address,size,name,callers,status
 0x7cfed0,10,,1,documented
 0x7cfee0,1490,RepeatsN::VisitorTold,11,rewritten
 0x7d04f0,39,,2,documented
-0x7d0520,7895,,5,documented
+0x7d0520,7895,RepeatsX::SwimmerGoes,5,rewritten
 0x7d2d00,597,,1,documented
 0x7d2f60,851,,2,documented
 0x7d32d0,2988,,1,documented
@@ -9990,7 +9990,7 @@ address,size,name,callers,status
 0x7d6560,117,,13,documented
 0x7d65f0,737,,11,documented
 0x7d68e0,8301,,1,documented
-0x7d89e0,9096,,1,documented
+0x7d89e0,9096,RepeatsX::PoolGuestLives,1,rewritten
 0x7dad70,6348,RepeatsV::BatherNextDone,13,rewritten
 0x7dc680,265,,1,documented
 0x7dc790,153,ObjectArray::Resize,10,rewritten
@@ -16134,7 +16134,7 @@ address,size,name,callers,status
 0xa64760,154,,2,documented
 0xa64800,3677,,1,documented
 0xa65670,180,NamedTextRef::NamedTextRef(text),4,rewritten
-0xa65730,6628,,1,documented
+0xa65730,6628,RepeatsX::BuggyMade,1,rewritten
 0xa67160,609,,1,documented
 0xa673d0,1590,,1,documented
 0xa67a10,117,Text::Create,1,rewritten
