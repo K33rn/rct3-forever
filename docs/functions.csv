@@ -2234,15 +2234,15 @@ address,size,name,callers,status
 0x4b0190,1479,,5,documented
 0x4b0760,692,,7,documented
 0x4b0a20,419,,2,documented
-0x4b0bd0,3374,,2,documented
+0x4b0bd0,3374,RepeatsT::FlatRideSetUp,2,rewritten
 0x4b1920,1079,,1,documented
 0x4b1d60,349,,9,documented
 0x4b1ec0,987,RepeatsM::MovesOn,1,rewritten
 0x4b22a0,610,,1,documented
 0x4b2510,324,,2,documented
 0x4b2660,2283,RepeatsQ::FlatRideSetUp,1,rewritten
-0x4b2f50,2482,,1,documented
-0x4b3920,2539,,1,documented
+0x4b2f50,2482,RepeatsT::RunsEnded,1,rewritten
+0x4b3920,2539,RepeatsT::CarRunEnded,1,rewritten
 0x4b4480,544,,0,documented
 0x4b46d0,40,Text::Widen,0,rewritten
 0x4b4740,99,,9,documented
@@ -3967,7 +3967,7 @@ address,size,name,callers,status
 0x572570,58,,3,documented
 0x5725b0,18,,2,documented
 0x5725d0,1654,,1,documented
-0x572c50,3179,,1,documented
+0x572c50,3179,RepeatsT::TrainStateSet,1,rewritten
 0x5738d0,355,,1,documented
 0x573a40,171,,0,documented
 0x573af0,257,,1,documented
@@ -4122,7 +4122,7 @@ address,size,name,callers,status
 0x589180,651,,4,documented
 0x589420,18,,1,documented
 0x589440,601,,2,documented
-0x5896e0,2820,,1,documented
+0x5896e0,2820,RepeatsT::SpecialButtonMade,1,rewritten
 0x58a2b0,277,,1,documented
 0x58a3d0,43,,1,documented
 0x58a400,255,Placing::Find,1,rewritten
@@ -5102,7 +5102,7 @@ address,size,name,callers,status
 0x5e2130,1052,RepeatsJ::TrackGone,1,rewritten
 0x5e2550,1151,RepeatsJ::TrackCopied,1,rewritten
 0x5e29d0,334,,1,documented
-0x5e2b20,5068,,1,documented
+0x5e2b20,5068,RepeatsT::LineFollowed,1,rewritten
 0x5e3f00,459,,2,documented
 0x5e40d0,717,,1,documented
 0x5e43b0,930,,1,documented
@@ -10148,7 +10148,7 @@ address,size,name,callers,status
 0x7ece90,588,Window::Titled,7,rewritten
 0x7ed110,188,,1,documented
 0x7ed1e0,30,DeletingDestructor,2,rewritten
-0x7ed210,4385,,1,documented
+0x7ed210,4385,RepeatsT::StaffPanelMade,1,rewritten
 0x7ee3b0,161,,1,documented
 0x7ee540,159,Text::Refresh64A320,1,rewritten
 0x7ee900,30,DeletingDestructor,3,rewritten
@@ -15982,7 +15982,7 @@ address,size,name,callers,status
 0xa591b0,48,ObjectArray::Free,2,rewritten
 0xa591e0,153,ObjectArray::Resize,1,rewritten
 0xa59280,360,,1,documented
-0xa59430,3236,,1,documented
+0xa59430,3236,RepeatsT::TutorialsListed,1,rewritten
 0xa5a0e0,1317,TutorialCard::Build,1,rewritten
 0xa5a610,30,DeletingDestructor,2,rewritten
 0xa5a640,8,,2,documented
