@@ -13114,7 +13114,7 @@ address,size,name,callers,status
 0x9344d0,4972,RepeatsZZT::EndSplashed,2,rewritten
 0x935910,255,,1,documented
 0x935a10,30,DeletingDestructor,0,rewritten
-0x935a30,4127,,4,documented
+0x935a30,4127,RepeatsZZZO::TrackMade,4,rewritten
 0x936a90,730,,1,documented
 0x936d70,362,,2,documented
 0x936ee0,174,,3,documented
@@ -21305,12 +21305,12 @@ address,size,name,callers,status
 0xc3c610,180,Text::ItemOrC3C610,2,rewritten
 0xc3c6d0,180,Text::ItemOrC3C610,1,rewritten
 0xc3c790,183,,3,documented
-0xc3c850,2104,,3,documented
+0xc3c850,2104,RepeatsZZZO::AddressesPutRight,3,rewritten
 0xc3d090,72,,2,documented
 0xc3d0e0,226,,2,documented
 0xc3d1d0,899,,2,documented
 0xc3d560,808,,1,documented
-0xc3d890,3965,,2,documented
+0xc3d890,3965,RepeatsZZZO::ItemsLoaded,2,rewritten
 0xc3e840,1677,,8,documented
 0xc3eee0,319,,5,documented
 0xc3f020,54,,0,documented
