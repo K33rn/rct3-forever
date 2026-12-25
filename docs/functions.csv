@@ -12233,7 +12233,7 @@ address,size,name,callers,status
 0x8bc450,37,,13,documented
 0x8bc480,32,,8,documented
 0x8bc4a0,594,Terrain::Height8BC4A0,1,rewritten
-0x8bc700,789,,3,documented
+0x8bc700,789,RepeatsZR::GroundEntered,3,rewritten
 0x8bca20,610,,1,documented
 0x8bcc90,261,Grid::CellAt,236,rewritten
 0x8bce50,287,Terrain::Cell8BCE50,2,rewritten
@@ -12278,7 +12278,7 @@ address,size,name,callers,status
 0x8c51f0,87,,2,documented
 0x8c5250,231,,1,documented
 0x8c5340,30,DeletingDestructor,1,rewritten
-0x8c5360,5115,,38,documented
+0x8c5360,5115,RepeatsZR::GroundMet,38,rewritten
 0x8c6760,171,,5,documented
 0x8c6810,89,,0,documented
 0x8c69a0,541,,8,documented
@@ -13412,11 +13412,11 @@ address,size,name,callers,status
 0x95f910,327,Water::Range95F910,0,rewritten
 0x95fa60,62,,2,documented
 0x95faa0,570,Mesh::ComputeNormals,2,rewritten
-0x95fce0,1870,,1,documented
+0x95fce0,1870,RepeatsZR::GridWalked,1,rewritten
 0x960480,229,,1,documented
 0x960570,651,,2,documented
 0x960810,1646,,2,documented
-0x960e90,1574,,2,documented
+0x960e90,1574,RepeatsZR::GridMet,2,rewritten
 0x9614c0,1316,,0,documented
 0x9619f0,2460,,1,documented
 0x962390,2292,,0,documented
@@ -19927,7 +19927,7 @@ address,size,name,callers,status
 0xbd5250,166,,0,documented
 0xbd5300,85,,1,documented
 0xbd5360,2313,Device::PartOfView,1,rewritten
-0xbd5c70,1261,,2,documented
+0xbd5c70,1261,RepeatsZR::PlanesRound,2,rewritten
 0xbd6160,379,,2,documented
 0xbd62e0,208,,4,documented
 0xbd63b0,36,,0,documented
