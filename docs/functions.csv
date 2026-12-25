@@ -20879,7 +20879,7 @@ address,size,name,callers,status
 0xc12560,154,,1,documented
 0xc12600,122,Pool::MakeC12600,3,rewritten
 0xc12680,158,,4,documented
-0xc12770,12915,,2,documented
+0xc12770,12915,RepeatsZZZN::EffectsRead,2,rewritten
 0xc160b0,196,,1,documented
 0xc16180,89,,1,documented
 0xc161e0,155,Big::RunC161E0,2,rewritten
