@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-25
+renewed: 2026-12-25
+covers: 0xb297f0 0xb34810 0xb34950 0xb2b260 0xb201a0 0xb29a70 0xb76970 0xb774b0 0xb7ecf0 0xb84800 0xb848f0 0xb1cea0 0xb1c940 0xb1cfc0 0xb1d320 forever/src/rewrite/land_heights.h forever/src/rewrite/repeats_zzj.cpp tools/equiv/tests/repeats_zzj.inc forever/src/rewrite/repeats_zzk.cpp tools/equiv/tests/repeats_zzk.inc forever/src/rewrite/repeats_zzl.cpp tools/equiv/tests/repeats_zzl.inc
+note: 
