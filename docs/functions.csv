@@ -693,7 +693,7 @@ address,size,name,callers,status
 0x433dd0,196,,2,documented
 0x434020,26,OwnedPointer::Reset,0,rewritten
 0x434050,26,OwnedPointer::Reset,2,rewritten
-0x434070,3823,,2,documented
+0x434070,3823,RepeatsZQ::StripAdded,2,rewritten
 0x4350b0,133,Array::Remake967360,1,rewritten
 0x435140,76,,1,documented
 0x435190,30,DeletingDestructor,0,rewritten
@@ -2321,7 +2321,7 @@ address,size,name,callers,status
 0x4bbde0,13,,1,documented
 0x4bbf30,507,,0,documented
 0x4bc130,584,,2,documented
-0x4bc500,2569,,1,documented
+0x4bc500,2569,RepeatsZQ::GuideDrawn,1,rewritten
 0x4bcf30,41,,1,documented
 0x4bcf60,30,DeletingDestructor,2,rewritten
 0x4bcf80,1369,,1,documented
@@ -14943,7 +14943,7 @@ address,size,name,callers,status
 0x9ee710,215,,2,documented
 0x9ee850,83,Window::PointSlot35,1,rewritten
 0x9ee8b0,374,,1,documented
-0x9eea50,461,,2,documented
+0x9eea50,461,RepeatsZQ::HandleAxes,2,rewritten
 0x9eec20,44,,2,documented
 0x9eedb0,93,,2,documented
 0x9eee10,151,,3,documented
@@ -14963,8 +14963,8 @@ address,size,name,callers,status
 0x9f02f0,721,,1,documented
 0x9f05d0,36,,1,documented
 0x9f0600,6401,Window::Titled,2,rewritten
-0x9f1fa0,546,,3,documented
-0x9f21d0,3307,,2,documented
+0x9f1fa0,546,RepeatsZQ::SquareMet,3,rewritten
+0x9f21d0,3307,RepeatsZQ::HandleMet,2,rewritten
 0x9f2f20,2866,,1,documented
 0x9f3a80,135,,1,documented
 0x9f3b30,460,,5,documented
@@ -22068,7 +22068,7 @@ address,size,name,callers,status
 0xc9d0f0,338,Table::Make,1,rewritten
 0xc9d250,40,,0,documented
 0xc9d280,671,,3,documented
-0xc9d530,3628,,0,documented
+0xc9d530,3628,RepeatsZQ::NextThrown,0,rewritten
 0xc9e3c0,33,,0,documented
 0xc9e5e0,175,,2,documented
 0xc9e7f0,94,,1,documented
