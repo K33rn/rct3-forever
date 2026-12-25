@@ -19430,7 +19430,7 @@ address,size,name,callers,status
 0xbb81d0,423,,1,documented
 0xbb83a0,137,Track::InitBB83A0,1,rewritten
 0xbb8430,1135,,0,documented
-0xbb88a0,2022,,0,documented
+0xbb88a0,2022,RepeatsZT::BoneTurned,0,rewritten
 0xbb9090,891,,0,documented
 0xbb9410,2194,,1,documented
 0xbb9cb0,200,,1,documented
@@ -22002,7 +22002,7 @@ address,size,name,callers,status
 0xc8ba70,1719,,3,documented
 0xc8c160,6372,Renderer::DrawQueued,1,rewritten
 0xc8da50,3500,Renderer::DrawList,1,rewritten
-0xc8e800,6080,,1,documented
+0xc8e800,6080,RepeatsZT::MeshReadied,1,rewritten
 0xc8ffc0,44,,1,documented
 0xc903a0,47,RenderState::Set,0,rewritten
 0xc903d0,47,RenderState::Set,0,rewritten
@@ -22021,7 +22021,7 @@ address,size,name,callers,status
 0xc90990,1233,RepeatsH::PassBegun,0,rewritten
 0xc90e70,198,,0,documented
 0xc912c0,1213,,0,documented
-0xc91780,4838,,0,documented
+0xc91780,4838,RepeatsZS::ShaderTold,0,rewritten
 0xc92db0,1397,,0,documented
 0xc93330,303,,1,documented
 0xc934b0,177,,1,documented
@@ -22732,7 +22732,7 @@ address,size,name,callers,status
 0xcc7530,106,,2,documented
 0xcc75a0,146,Nodes::MarkChain,1,rewritten
 0xcc7640,125,,3,documented
-0xcc76c0,2972,,2,documented
+0xcc76c0,2972,RepeatsZS::BonePlaced,2,rewritten
 0xcc82b0,110,,0,documented
 0xcc8320,89,Words::Append,0,rewritten
 0xcc8430,26,OwnedPointer::Reset,0,rewritten
