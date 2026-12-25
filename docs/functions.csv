@@ -10228,7 +10228,7 @@ address,size,name,callers,status
 0x7f5fc0,54,Reference::Interface,1,rewritten
 0x7f6000,28,Destructor::TablesThenBase,1,rewritten
 0x7f6050,16,Object::CallThenTail,1,rewritten
-0x7f6060,957,,1,documented
+0x7f6060,957,RepeatsZZN::PutBy,1,rewritten
 0x7f6440,255,,1,documented
 0x7f6540,2405,,1,documented
 0x7f6ee0,418,Class::Construct,2,rewritten
@@ -10673,7 +10673,7 @@ address,size,name,callers,status
 0x8131f0,134,,1,documented
 0x813280,267,,3,documented
 0x813390,46,,1,documented
-0x8133c0,1345,,3,documented
+0x8133c0,1345,RepeatsZZN::AreasJoined,3,rewritten
 0x813910,1252,,1,documented
 0x813e00,401,,1,documented
 0x813fc0,501,Window::Titled,9,rewritten
@@ -12240,7 +12240,7 @@ address,size,name,callers,status
 0x8bcf80,109,Terrain::CellHeightRange,43,rewritten
 0x8bcff0,83,Rect::GrowByOne,11,rewritten
 0x8bd050,1365,,0,documented
-0x8bd5b0,2509,,2,documented
+0x8bd5b0,2509,RepeatsZZM::LandMet,2,rewritten
 0x8bdf80,1199,RepeatsZK::SeenToSheet,5,rewritten
 0x8be480,137,,4,documented
 0x8be510,253,Terrain::Fill8BE510,5,rewritten
@@ -12269,8 +12269,8 @@ address,size,name,callers,status
 0x8c1740,588,,1,documented
 0x8c1990,3069,,1,documented
 0x8c2590,2150,Ground::ColourCorners,1,rewritten
-0x8c2e10,3064,,1,documented
-0x8c3a10,3329,,1,documented
+0x8c2e10,3064,RepeatsZZM::PaintsMixed,1,rewritten
+0x8c3a10,3329,RepeatsZZM::LandChanged,1,rewritten
 0x8c4730,665,,1,documented
 0x8c49d0,237,RepeatsZZ::FieldTurnTold,1,rewritten
 0x8c4ac0,1379,,2,documented
@@ -12782,7 +12782,7 @@ address,size,name,callers,status
 0x9060f0,204,Water::Value9060F0,1,rewritten
 0x9061c0,306,Water::Value9061C0,1,rewritten
 0x906300,1603,,1,documented
-0x906950,2759,,1,documented
+0x906950,2759,RepeatsZZM::WaterJoined,1,rewritten
 0x907440,447,Water::Range907440,1,rewritten
 0x907600,1298,,1,documented
 0x907bb0,270,Water::Cell907BB0,3,rewritten
@@ -13404,7 +13404,7 @@ address,size,name,callers,status
 0x95e3d0,615,Water::EdgeCutQuad2,3,rewritten
 0x95e640,694,Water::EdgeCutFive,2,rewritten
 0x95e900,803,RepeatsZZC::StripCut,3,rewritten
-0x95ec30,1435,,3,documented
+0x95ec30,1435,RepeatsZZN::StripCut,3,rewritten
 0x95f1e0,495,Water::Edge95F1E0,1,rewritten
 0x95f3d0,184,,2,documented
 0x95f550,26,Object::FreeTwoFields,0,rewritten
@@ -17507,7 +17507,7 @@ address,size,name,callers,status
 0xb01100,37,Trio::UpdateB010D0,0,rewritten
 0xb01280,169,,1,documented
 0xb01420,446,,3,documented
-0xb015e0,820,,2,documented
+0xb015e0,820,RepeatsZZN::PutOver,2,rewritten
 0xb01930,18,Constructor::BaseAndTable,0,rewritten
 0xb01a20,18,Constructor::BaseAndTable,0,rewritten
 0xb01a40,30,DeletingDestructor,2,rewritten
@@ -17810,7 +17810,7 @@ address,size,name,callers,status
 0xb211e0,7,BaseClass::SetClass,1,rewritten
 0xb21200,126,ObjectRef::Assign,2,rewritten
 0xb21280,331,,1,documented
-0xb21400,1928,,1,documented
+0xb21400,1928,RepeatsZZN::PutBeside,1,rewritten
 0xb21b90,402,,1,documented
 0xb21d30,162,,1,documented
 0xb21de0,181,,1,documented
@@ -18634,7 +18634,7 @@ address,size,name,callers,status
 0xb791a0,26,,0,documented
 0xb791c0,72,,1,documented
 0xb79210,139,,1,documented
-0xb792d0,4309,,1,documented
+0xb792d0,4309,RepeatsZZN::WaySearched,1,rewritten
 0xb7a3f0,35,,1,documented
 0xb7a440,22,,1,documented
 0xb7a480,57,,3,documented
