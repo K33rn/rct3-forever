@@ -12856,8 +12856,8 @@ address,size,name,callers,status
 0x910380,28,Id::Release910380,1,rewritten
 0x9103a0,190,,2,documented
 0x910460,37,,2,documented
-0x910490,2881,,1,documented
-0x910ff0,3023,,1,documented
+0x910490,2881,RepeatsZO::RingLeans,1,rewritten
+0x910ff0,3023,RepeatsZO::SwirlLeans,1,rewritten
 0x911be0,7,,1,documented
 0x911bf0,141,,3,documented
 0x911c80,163,Animation::FrameAt,1,rewritten
@@ -13202,8 +13202,8 @@ address,size,name,callers,status
 0x93df70,1644,RepeatsZL::LineOnScreen,2,rewritten
 0x93e5e0,494,NearTwinsC::ThingUnderUnlessCut,1,rewritten
 0x93e7d0,103,,16,documented
-0x93e840,3229,,2,documented
-0x93f4f0,3283,,2,documented
+0x93e840,3229,RepeatsZO::RingLit,2,rewritten
+0x93f4f0,3283,RepeatsZO::SwirlLit,2,rewritten
 0x9401d0,1,,2,documented
 0x9401e0,11,,1,documented
 0x9401f0,11,,1,documented
