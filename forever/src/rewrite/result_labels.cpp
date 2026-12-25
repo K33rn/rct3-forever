@@ -62,7 +62,7 @@ void *result_label(void *name, const ResultLabel &kind) {
     int32_t *volatile joined, *volatile copy;
     void *j = ((void *(__thiscall *)(void *, void *, void *))0x403bb0)((void *)&prefix, (void *)&joined, name);
     ((void *(__thiscall *)(void *, void *))0xbd01c0)((void *)&copy, j);
-    alignas(4) uint8_t reference[0x18];
+    alignas(4) uint8_t reference[0x1c];
     void *r = ((void *(__thiscall *)(void *, void *, uint32_t, uint32_t))0x410c90)(reference, (void *)&copy, kind.table, 1);
     typedef void *(__thiscall * Make)(void *, void *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
     void *made = ((Make)0x615ee0)(label, r, kind.dash, kind.size, kind.colour1, kind.colour2, 1, 0, 0);

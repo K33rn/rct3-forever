@@ -39,7 +39,7 @@ int32_t **shown_name(uint8_t *self, int32_t **out, const ShownName &kind) {
     int32_t **field = (int32_t **)(self + kind.field);
     int32_t *volatile copy;
     ((void *(__thiscall *)(void *, void *))0xbd01c0)((void *)&copy, field);
-    alignas(4) uint8_t reference[0x18];
+    alignas(4) uint8_t reference[0x1c];
     ((void *(__thiscall *)(void *, void *, uintptr_t, uint32_t))0x410c90)(reference, (void *)&copy, 0x1303cfc, 1);
     let_go(&copy);
     if (((uint8_t(__thiscall *)(void *, uint32_t))0xbd1420)(reference, 0)) {

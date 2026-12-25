@@ -84,7 +84,7 @@ uint8_t *build_tab(uint8_t *self, uint32_t at, uint32_t b, uint32_t t0, uint32_t
     return button;
 }
 void named_text(uint8_t *part, uintptr_t name) {
-    alignas(4) uint8_t reference[0x18];
+    alignas(4) uint8_t reference[0x1c];
     void *made = ((void *(__thiscall *)(void *, uintptr_t, uint32_t, uint32_t))0x4040f0)(reference, name, 0x1303cfc, 1);
     ((void(__thiscall *)(void *, void *))0xbd14e0)(part + 0x9c, made);
     ((void(__thiscall *)(void *))0xbd1880)(reference);

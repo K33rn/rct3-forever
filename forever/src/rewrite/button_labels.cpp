@@ -26,7 +26,7 @@ const uint8_t button_labels_first[][7] = {
 typedef void *(__cdecl *Alloc)(uint32_t);
 
 void label_of(uintptr_t name, void **out) {   // (the text kept in out before the lookup is destroyed, as the game does)
-    alignas(4) uint8_t reference[0x18];
+    alignas(4) uint8_t reference[0x1c];
     const uint8_t *found = (const uint8_t *)((void *(__thiscall *)(void *, uintptr_t, uint32_t, uint32_t))0x4040f0)(reference, name, 0x1303cfc, 1);
     const uint16_t *wide = *(const uint16_t *volatile *)(found + 8);
     void *text;

@@ -1747,12 +1747,33 @@ static void *of_designer_table[0xe4 / 4 + 1];
 
 // stand-ins for one copy's test, several at a time
 static std::vector<std::pair<uintptr_t, uint64_t>> g_saved_many;
+// What makes one of the game's texts or pictures by name fills 0x1C bytes, more than most stand-ins for it do: they are filled first, so that
+// a rewrite with less room for them is seen to go wrong here and not only in the game. (Only a place on the stack: in a window, what is there
+// is the case's own, and may be read.)
+static void *filling_a_reference(uintptr_t at, void *stand_in) {
+    if (at != 0x410c90 && at != 0x4040f0 && at != 0x41cab0 && at != 0x41cb90 && at != 0xbd15a0) return stand_in;
+    static std::map<void *, void *> made;
+    void *&first = made[stand_in];
+    if (first) return first;
+    uint8_t *const code = (uint8_t *)VirtualAlloc(nullptr, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE), *p = code;
+    static const uint8_t on_the_stack[] = {0x8b, 0xc1, 0x2b, 0xc4, 0x3d, 0x00, 0x80, 0x00, 0x00, 0x77, 4 * 7};   // mov eax, ecx; sub eax, esp; cmp eax, 0x8000; ja past the four
+    memcpy(p, on_the_stack, sizeof on_the_stack), p += sizeof on_the_stack;
+    for (uint8_t place = 0xc; place < 0x1c; place += 4) {   // mov dword ptr [ecx + place], a value
+        *p++ = 0xc7, *p++ = 0x41, *p++ = place;
+        const uint32_t value = 0xde000000u + place;
+        memcpy(p, &value, 4), p += 4;
+    }
+    *p++ = 0xe9;   // jmp stand_in
+    const uint32_t far_off = (uint32_t)((uintptr_t)stand_in - (uintptr_t)(p + 4));
+    memcpy(p, &far_off, 4);
+    return first = code;
+}
 template <class Range> static void stubs_for_now_range(const Range &list) {
     for (auto &s : list) {
         uint64_t was = 0;
         memcpy(&was, (void *)s.first, 5);
         g_saved_many.push_back({s.first, was});
-        stub(s.first, s.second);
+        stub(s.first, filling_a_reference(s.first, s.second));
     }
 }
 static void stubs_for_now(std::initializer_list<std::pair<uintptr_t, void *>> list) { stubs_for_now_range(list); }

@@ -152,7 +152,7 @@ uint8_t *tool_window(uint8_t *self, uint8_t *description, int32_t **title, void 
     ((void(__thiscall *)(void *, uintptr_t))0x4d7e70)(*(void **)(self + 0x114), kind.unit);
     // the tooltip
     {
-        alignas(4) uint8_t reference[0x18];
+        alignas(4) uint8_t reference[0x1c];
         const uint8_t *found = (const uint8_t *)((TextRef)0x4040f0)(reference, kind.tooltip, 0x1303cfc, 1);
         const uint16_t *wide = *(const uint16_t *volatile *)(found + 8);
         int32_t *volatile tip;
@@ -185,7 +185,7 @@ uint8_t *tool_window(uint8_t *self, uint8_t *description, int32_t **title, void 
     ((void(__thiscall *)(void *, uint32_t, uint32_t))0x67b4b0)(*(void **)(self + 0x11c), 0x1304f94, 0);
     ((void(__thiscall *)(void *, uint32_t, uint32_t))0x67b800)(*(void **)(self + 0x11c), *(volatile uint32_t *)(uintptr_t)0x13038dc, 1);
     {
-        alignas(4) uint8_t reference[0x18];
+        alignas(4) uint8_t reference[0x1c];
         void *made = ((TextRef)0x4040f0)(reference, 0xf940f0, 0x1303cfc, 1);   // "LaserWritingDesigner_Ok"
         ((void(__thiscall *)(void *, void *))0xbd14e0)(*(uint8_t **)(self + 0x11c) + 0x9c, made);
         ((void(__thiscall *)(void *))0xbd1880)(reference);
