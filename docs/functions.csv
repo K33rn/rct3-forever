@@ -4059,7 +4059,7 @@ address,size,name,callers,status
 0x581750,495,,2,documented
 0x581970,107,Destructor::Steps,3,rewritten
 0x5819e0,1332,RepeatsN::BodyFromWheels,1,rewritten
-0x581f20,1133,,1,documented
+0x581f20,1133,RepeatsZW::ShownBefore,1,rewritten
 0x582390,602,,1,documented
 0x582660,48,QueryInterface,0,rewritten
 0x5826d0,87,,3,documented
@@ -4317,7 +4317,7 @@ address,size,name,callers,status
 0x598c70,30,DeletingDestructor,2,rewritten
 0x598ca0,16,Object::CallThenTail,1,rewritten
 0x598cf0,30,DeletingDestructor,1,rewritten
-0x598d10,2443,,1,documented
+0x598d10,2443,RepeatsZW::DialButtons,1,rewritten
 0x5996a0,748,Window::BuildList,2,rewritten
 0x599990,748,Window::BuildList,1,rewritten
 0x599c80,741,Window::Titled,2,rewritten
@@ -8571,7 +8571,7 @@ address,size,name,callers,status
 0x73ca70,223,,2,documented
 0x73cb50,139,,2,documented
 0x73cbe0,46,,1,documented
-0x73cc10,2138,,1,documented
+0x73cc10,2138,RepeatsZW::TakenOn,1,rewritten
 0x73d790,30,DeletingDestructor,1,rewritten
 0x73d7c0,30,DeletingDestructor,1,rewritten
 0x73d7e0,7,BaseClass::SetClass,1,rewritten
@@ -9106,7 +9106,7 @@ address,size,name,callers,status
 0x776a70,30,DeletingDestructor,2,rewritten
 0x776a90,279,,1,documented
 0x776c60,310,,1,documented
-0x776da0,943,,2,documented
+0x776da0,943,RepeatsZW::WaitsTold,2,rewritten
 0x777180,110,ObjectRef::SetMemberNear,6,rewritten
 0x7771f0,1122,RepeatsN::VisitorSent,1,rewritten
 0x777660,126,ObjectRef::Assign,4,rewritten
@@ -12265,7 +12265,7 @@ address,size,name,callers,status
 0x8c0520,352,,1,documented
 0x8c0680,1108,,1,documented
 0x8c0b00,478,,1,documented
-0x8c0cf0,2630,,1,documented
+0x8c0cf0,2630,RepeatsZV::FieldDrawn,1,rewritten
 0x8c1740,588,,1,documented
 0x8c1990,3069,,1,documented
 0x8c2590,2150,Ground::ColourCorners,1,rewritten
@@ -13066,7 +13066,7 @@ address,size,name,callers,status
 0x92d1e0,35,,1,documented
 0x92d210,87,,1,documented
 0x92d2d0,651,,1,documented
-0x92d560,1490,,1,documented
+0x92d560,1490,RepeatsZV::PlacesMoved,1,rewritten
 0x92db40,615,,0,documented
 0x92ddb0,30,DeletingDestructor,4,rewritten
 0x92de30,46,,0,documented
@@ -13332,7 +13332,7 @@ address,size,name,callers,status
 0x94e250,302,Pool::GrowCopied,1,rewritten
 0x94e380,296,Pool::Grow8FFA60,2,rewritten
 0x94e4b0,608,Array::ResizeRecords,1,rewritten
-0x94e790,1805,,1,documented
+0x94e790,1805,RepeatsZV::SplashMade,1,rewritten
 0x94eeb0,173,,11,documented
 0x94ef60,240,Water::Entry94EF60,32,rewritten
 0x94f060,482,,0,documented
@@ -14867,7 +14867,7 @@ address,size,name,callers,status
 0x9e63c0,314,Table::Make,1,rewritten
 0x9e6500,305,Once::Make71F340,1,rewritten
 0x9e6640,105,Factory::Create,1,rewritten
-0x9e66b0,1705,,2,documented
+0x9e66b0,1705,RepeatsZV::SlidDrawn,2,rewritten
 0x9e6d60,1241,,2,documented
 0x9e7240,1937,,1,documented
 0x9e79e0,2091,,2,documented
@@ -17367,7 +17367,7 @@ address,size,name,callers,status
 0xaf0ef0,174,,1,documented
 0xaf11a0,235,Animal::ValueAF11A0,3,rewritten
 0xaf1290,457,,2,documented
-0xaf1460,1113,,1,documented
+0xaf1460,1113,RepeatsZV::ClipNow,1,rewritten
 0xaf18c0,252,,2,documented
 0xaf19c0,911,Class::Construct,3,rewritten
 0xaf1da0,266,,1,documented
@@ -17518,7 +17518,7 @@ address,size,name,callers,status
 0xb020c0,302,,1,documented
 0xb02320,219,,2,documented
 0xb02400,161,GameText::Copy,1,rewritten
-0xb024b0,1345,,2,documented
+0xb024b0,1345,RepeatsZW::FurtherRound,2,rewritten
 0xb02a00,1979,,1,documented
 0xb031c0,90,CachedInterface,1,rewritten
 0xb03220,591,FountainNozzle::Construct,1,rewritten
@@ -21059,7 +21059,7 @@ address,size,name,callers,status
 0xc29300,3020,,0,documented
 0xc29ed0,3595,,0,documented
 0xc2ad10,30,DeletingDestructor,0,rewritten
-0xc2adf0,2007,,0,documented
+0xc2adf0,2007,RepeatsZW::SkeletonLines,0,rewritten
 0xc2b5d0,233,,1,documented
 0xc2b760,65,Owned::ClearC2B760,3,rewritten
 0xc2b7b0,131,,1,documented
