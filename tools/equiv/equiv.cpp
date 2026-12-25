@@ -1206,6 +1206,9 @@ static void dev_note(uint32_t tag, uint32_t value) {
     sum = (sum ^ tag) * 0x01000193u;
     sum = (sum ^ value) * 0x01000193u;
 }
+// a float by its bits, anything else as a word
+static void dev_note(uint32_t tag, float value) { dev_note(tag, *(const uint32_t *)&value); }
+template <class T> static void dev_note(uint32_t tag, T value) { dev_note(tag, (uint32_t)value); }
 static uint32_t dev_next() {
     uint32_t &count = *arena<uint32_t>(0x24);
     uint32_t x = *arena<uint32_t>(0x28) + 0x9e3779b9u * ++count;

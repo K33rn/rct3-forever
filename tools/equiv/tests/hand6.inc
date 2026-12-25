@@ -5,11 +5,14 @@
 // first a count of 1 or 2: it can stand for an object or a shared text), or with the b suffix 0 or 1, the v suffix a
 // number, the self suffix the object they were called on.
 #if EQUIV_PART == 1
-static uint32_t h6_v(uint32_t v) {
+static uint32_t h6_word(uint32_t v) {
     volatile uint32_t here = 0;
     const uint32_t sp = (uint32_t)(uintptr_t)&here;
     return v - sp < 0x10000 ? 0x57ac57acu : v;
 }
+// (a float by its bits: made a whole number, most of what it says would be lost)
+static uint32_t h6_v(float v) { return *(const uint32_t *)&v; }
+template <class T> static uint32_t h6_v(T v) { return h6_word((uint32_t)v); }
 static void *h6_block() {
     uint32_t *b = (uint32_t *)dev_take(0x40);
     for (int i = 0; i < 16; i++) b[i] = (uint32_t)(uintptr_t)b;
@@ -18,7 +21,7 @@ static void *h6_block() {
 }
 template <uint32_t TAG, class... A> static void h6_note(uint32_t self, A... a) {
     dev_note(TAG, h6_v(self));
-    (dev_note(TAG, h6_v((uint32_t)a)), ...);
+    (dev_note(TAG, h6_v(a)), ...);
 }
 template <uint32_t TAG, class... A> static void *__thiscall h6t(void *s, A... a) { h6_note<TAG>((uint32_t)(uintptr_t)s, a...); return h6_block(); }
 template <uint32_t TAG, class... A> static uint32_t __thiscall h6tb(void *s, A... a) { h6_note<TAG>((uint32_t)(uintptr_t)s, a...); return dev_next() & 1; }
