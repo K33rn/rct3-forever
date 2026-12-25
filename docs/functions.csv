@@ -459,7 +459,7 @@ address,size,name,callers,status
 0x420da0,258,,2,documented
 0x421120,50,Array::Delete421120,6,rewritten
 0x421160,815,,1,documented
-0x4214f0,2226,,2,documented
+0x4214f0,2226,RepeatsZZZL::FilesListed,2,rewritten
 0x421db0,1548,,1,documented
 0x4224f0,4832,AdvertWindow::Build,3,rewritten
 0x4237d0,30,DeletingDestructor,3,rewritten
@@ -1334,7 +1334,7 @@ address,size,name,callers,status
 0x46e480,535,,1,documented
 0x46e6a0,252,,0,documented
 0x46e7a0,102,Factory::Create,1,rewritten
-0x46e810,2315,,1,documented
+0x46e810,2315,RepeatsZZZM::GiftWindow,1,rewritten
 0x46f120,107,Factory::CreateFromFields,1,rewritten
 0x46f230,8,,3,documented
 0x46f240,760,,1,documented
@@ -1980,7 +1980,7 @@ address,size,name,callers,status
 0x49bc30,31,,0,documented
 0x49bc50,15,,0,documented
 0x49bc60,78,List::DeleteValues,2,rewritten
-0x49bd10,1927,,4,documented
+0x49bd10,1927,RepeatsZZZL::ThoughtSaid,4,rewritten
 0x49c4a0,669,,15,documented
 0x49c740,213,,6,documented
 0x49c820,48,ObjectArray::Free,2,rewritten
@@ -2495,7 +2495,7 @@ address,size,name,callers,status
 0x4c9090,161,GameText::Copy,1,rewritten
 0x4c9140,287,,1,documented
 0x4c9260,681,,1,documented
-0x4c9530,1752,,1,documented
+0x4c9530,1752,RepeatsZZZM::BuildingWindow,1,rewritten
 0x4c9cb0,43,,0,documented
 0x4c9d60,26,OwnedPointer::Reset,2,rewritten
 0x4c9d80,130,Array<4>::SetCapacity,3,rewritten
@@ -5549,7 +5549,7 @@ address,size,name,callers,status
 0x622b70,122,,1,documented
 0x622bf0,996,Window::Titled,1,rewritten
 0x622fe0,161,GameText::Copy,1,rewritten
-0x623090,1607,,1,documented
+0x623090,1607,RepeatsZZZM::AboutWindow,1,rewritten
 0x6236e0,1207,AboutDialog::Build,1,rewritten
 0x623bc0,125,Three::Destroy623BC0,1,rewritten
 0x623d00,119,,1,documented
@@ -6239,7 +6239,7 @@ address,size,name,callers,status
 0x668700,689,Window::Titled,1,rewritten
 0x6689c0,760,StallWindow::Build,1,rewritten
 0x668cc0,140,,1,documented
-0x668de0,1834,,6,documented
+0x668de0,1834,RepeatsZZZL::ThoughtsListed,6,rewritten
 0x6695b0,78,List::DeleteValues,3,rewritten
 0x669640,19,,2,documented
 0x669660,203,Destructor::Steps,9,rewritten
@@ -18051,7 +18051,7 @@ address,size,name,callers,status
 0xb36d10,274,,1,documented
 0xb36e30,97,Interface44c::Get,24,rewritten
 0xb36ea0,2488,Outlined::DrawBox,1,rewritten
-0xb37860,1083,,3,documented
+0xb37860,1083,RepeatsZZZL::StateSaid,3,rewritten
 0xb37ca0,90,CachedInterface,11,rewritten
 0xb37d00,90,CachedInterface,4,rewritten
 0xb37d60,126,ObjectRef::Assign,13,rewritten
