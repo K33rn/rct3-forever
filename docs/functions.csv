@@ -2260,7 +2260,7 @@ address,size,name,callers,status
 0x4b59c0,178,,1,documented
 0x4b5a80,90,,1,documented
 0x4b5ae0,94,,1,documented
-0x4b5ce0,1755,,1,documented
+0x4b5ce0,1755,RepeatsZZZJ::FolderSaid,1,rewritten
 0x4b63c0,328,NearTwins::StateText4B63C0,1,rewritten
 0x4b6570,404,,1,documented
 0x4b6710,31,,1,documented
@@ -2826,7 +2826,7 @@ address,size,name,callers,status
 0x4e84c0,624,AttractionPerson::FartherPoint,6,rewritten
 0x4e8730,2348,RepeatsF::StrokeFound,1,rewritten
 0x4e9060,3560,RepeatsO::StrokeBegun,4,rewritten
-0x4e9e50,1228,,2,documented
+0x4e9e50,1228,RepeatsZZZK::HasStroke,2,rewritten
 0x4ea320,90,,1,documented
 0x4ea380,64,,2,documented
 0x4ea3c0,62,,3,documented
@@ -2937,7 +2937,7 @@ address,size,name,callers,status
 0x4f1e60,2104,RepeatsE::OptionsOffered,1,rewritten
 0x4f26a0,1541,RepeatsP::IsPassedThrough,1,rewritten
 0x4f2cb0,1147,,0,documented
-0x4f3150,1009,,1,documented
+0x4f3150,1009,RepeatsZZZJ::ColoursShown,1,rewritten
 0x4f3980,332,,1,documented
 0x4f3ad0,187,,3,documented
 0x4f3b90,163,,3,documented
@@ -4608,7 +4608,7 @@ address,size,name,callers,status
 0x5b54e0,216,,3,documented
 0x5b55c0,252,,1,documented
 0x5b56c0,77,,3,documented
-0x5b5710,1007,,4,documented
+0x5b5710,1007,RepeatsZZZJ::CarChosen,4,rewritten
 0x5b5b00,86,,1,documented
 0x5b5b60,86,,1,documented
 0x5b5bc0,105,Factory::Create,1,rewritten
@@ -6603,7 +6603,7 @@ address,size,name,callers,status
 0x688210,30,DeletingDestructor,2,rewritten
 0x688230,72,,5,documented
 0x688280,542,Window::Titled,1,rewritten
-0x6884c0,982,,1,documented
+0x6884c0,982,RepeatsZZZK::PressedSaid,1,rewritten
 0x6888a0,30,DeletingDestructor,2,rewritten
 0x6888d0,1393,RepeatsZZZC::DesignHeard,13,rewritten
 0x688e50,5433,FileDialog::Build,3,rewritten
@@ -7981,7 +7981,7 @@ address,size,name,callers,status
 0x705170,133,,2,documented
 0x705200,7788,Scenario::RatePark,3,rewritten
 0x707070,447,ParkGraphs::Restart,1,rewritten
-0x707230,759,,7,documented
+0x707230,759,RepeatsZZZK::StorySaid,7,rewritten
 0x707530,335,,2,documented
 0x707680,3600,Class::Construct,2,rewritten
 0x708490,30,DeletingDestructor,3,rewritten
@@ -11764,7 +11764,7 @@ address,size,name,callers,status
 0x870a40,25,Step::Then67AC00,1,rewritten
 0x870a60,29,,1,documented
 0x870b60,30,DeletingDestructor,2,rewritten
-0x870c60,1498,,0,documented
+0x870c60,1498,RepeatsZZZJ::StyleMade,0,rewritten
 0x871240,179,Watch::Add784B20,0,rewritten
 0x871300,590,Window::Titled,0,rewritten
 0x871640,101,,1,documented
@@ -11931,7 +11931,7 @@ address,size,name,callers,status
 0x882e10,258,ObjectArray::SetCapacity,1,rewritten
 0x882f20,242,,2,documented
 0x883020,274,,2,documented
-0x883140,2157,,3,documented
+0x883140,2157,RepeatsZZZJ::StyleIndex,3,rewritten
 0x8839b0,105,Factory::Lazy,81,rewritten
 0x883a20,30,DeletingDestructor,0,rewritten
 0x883a40,286,,1,documented
@@ -14779,7 +14779,7 @@ address,size,name,callers,status
 0x9dc8f0,344,,1,documented
 0x9dca50,955,,2,documented
 0x9dce10,30,DeletingDestructor,2,rewritten
-0x9dd050,1042,,1,documented
+0x9dd050,1042,RepeatsZZZJ::ChoicesListed,1,rewritten
 0x9dd510,282,,1,documented
 0x9dd650,612,,4,documented
 0x9dd8c0,236,,1,documented
@@ -15717,8 +15717,8 @@ address,size,name,callers,status
 0xa36bd0,190,,4,documented
 0xa36c90,938,,2,documented
 0xa37040,344,,1,documented
-0xa371a0,1114,,1,documented
-0xa37610,1073,,1,documented
+0xa371a0,1114,RepeatsZZZK::WaresShown,1,rewritten
+0xa37610,1073,RepeatsZZZK::KindsListed,1,rewritten
 0xa37a50,3424,StallItemLine::Build,1,rewritten
 0xa387b0,30,DeletingDestructor,2,rewritten
 0xa38860,520,,1,documented
@@ -15870,7 +15870,7 @@ address,size,name,callers,status
 0xa4b4d0,1022,,2,documented
 0xa4b8f0,527,,1,documented
 0xa4bb00,371,,1,documented
-0xa4bc80,1684,,2,documented
+0xa4bc80,1684,RepeatsZZZJ::BadgesPut,2,rewritten
 0xa4c320,519,Window::Titled,1,rewritten
 0xa4c560,16,Object::CallThenTail,1,rewritten
 0xa4c570,30,DeletingDestructor,3,rewritten
@@ -15939,7 +15939,7 @@ address,size,name,callers,status
 0xa551c0,30,DeletingDestructor,2,rewritten
 0xa551e0,30,DeletingDestructor,2,rewritten
 0xa55200,599,,4,documented
-0xa55460,755,,1,documented
+0xa55460,755,RepeatsZZZK::CampaignMade,1,rewritten
 0xa55760,109,,1,documented
 0xa55810,28,,1,documented
 0xa558b0,38,,0,documented
@@ -17272,7 +17272,7 @@ address,size,name,callers,status
 0xae3470,653,,1,documented
 0xae3700,5024,Window::Titled,1,rewritten
 0xae4aa0,30,DeletingDestructor,3,rewritten
-0xae4ac0,1021,,1,documented
+0xae4ac0,1021,RepeatsZZZJ::ParkShown,1,rewritten
 0xae4ed0,101,,1,documented
 0xae4f40,153,ObjectArray::Resize,2,rewritten
 0xae4fe0,258,ObjectArray::SetCapacity,7,rewritten
