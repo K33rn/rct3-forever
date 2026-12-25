@@ -12247,7 +12247,7 @@ address,size,name,callers,status
 0x8be610,354,Terrain::Make8BE610,4,rewritten
 0x8be890,424,,1,documented
 0x8bea40,1158,,1,documented
-0x8beef0,1079,,4,documented
+0x8beef0,1079,RepeatsZZ::FieldInView,4,rewritten
 0x8bf330,1294,,1,documented
 0x8bfa60,166,,2,documented
 0x8bfb10,419,Terrain::Length8BFB10,2,rewritten
@@ -12272,7 +12272,7 @@ address,size,name,callers,status
 0x8c2e10,3064,,1,documented
 0x8c3a10,3329,,1,documented
 0x8c4730,665,,1,documented
-0x8c49d0,237,,1,documented
+0x8c49d0,237,RepeatsZZ::FieldTurnTold,1,rewritten
 0x8c4ac0,1379,,2,documented
 0x8c5150,153,,1,documented
 0x8c51f0,87,,2,documented
@@ -12293,7 +12293,7 @@ address,size,name,callers,status
 0x8c8a70,296,Once::Make696000,2,rewritten
 0x8c8ba0,145,,10,documented
 0x8c8d30,6887,,1,documented
-0x8ca830,1949,,1,documented
+0x8ca830,1949,RepeatsZZ::FieldShapesDrawn,1,rewritten
 0x8cafd0,1226,,1,documented
 0x8cb5c0,290,ItemArray::SetCount,2,rewritten
 0x8cb6f0,15,,1,documented
@@ -12655,7 +12655,7 @@ address,size,name,callers,status
 0x8f7730,30,Stages::Run550AF0,1,rewritten
 0x8f7750,285,Table::Make,3,rewritten
 0x8f7870,895,,10,documented
-0x8f7c00,2612,,1,documented
+0x8f7c00,2612,RepeatsZZ::AroundDrawn,1,rewritten
 0x8f8660,144,Sound::SetVolumeScale,1,rewritten
 0x8f86f0,328,,2,documented
 0x8f88f0,7,SetTable,3,rewritten
@@ -13249,7 +13249,7 @@ address,size,name,callers,status
 0x943360,527,,2,documented
 0x943570,255,,1,documented
 0x943670,316,,1,documented
-0x9437b0,2711,,1,documented
+0x9437b0,2711,RepeatsZZ::WaterTold,1,rewritten
 0x944250,537,,14,documented
 0x9447b0,3363,,2,documented
 0x9454e0,221,,1,documented
@@ -13282,11 +13282,11 @@ address,size,name,callers,status
 0x949290,70,,4,documented
 0x9492e0,105,Factory::Create,1,rewritten
 0x9493a0,3995,,1,documented
-0x94a340,673,,1,documented
+0x94a340,673,RepeatsZZ::CloudsDrawn,1,rewritten
 0x94a5f0,1835,,0,documented
 0x94ad30,263,,9,documented
 0x94ae40,805,,1,documented
-0x94b170,2855,,1,documented
+0x94b170,2855,RepeatsZZ::CloudsOverGround,1,rewritten
 0x94bca0,407,,1,documented
 0x94be40,400,,1,documented
 0x94bfd0,389,,1,documented
@@ -15090,7 +15090,7 @@ address,size,name,callers,status
 0x9fb9b0,30,DeletingDestructor,1,rewritten
 0x9fba20,8,,2,documented
 0x9fba30,27,,1,documented
-0x9fba50,280,,3,documented
+0x9fba50,280,RepeatsZZ::LitFromAbove,3,rewritten
 0x9fbb70,226,,3,documented
 0x9fbc60,208,,1,documented
 0x9fbd30,93,Fireworks::Size9FBD30,11,rewritten
