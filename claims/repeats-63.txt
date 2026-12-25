@@ -1,0 +1,5 @@
+who: K3rn
+since: 2026-12-25
+renewed: 2026-12-25
+covers: 0xc12770 forever/src/rewrite/repeats_zzzn.cpp tools/equiv/tests/repeats_zzzn.inc
+note: 
