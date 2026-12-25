@@ -4936,7 +4936,7 @@ address,size,name,callers,status
 0x5d26e0,43,Level::ValueOrNone5A11D0,0,rewritten
 0x5d2710,52,Level::Reached,0,rewritten
 0x5d2970,139,Record::CopyRanges,13,rewritten
-0x5d2ab0,3233,,9,documented
+0x5d2ab0,3233,RepeatsZZH::PathShown,9,rewritten
 0x5d37b0,19,,2,documented
 0x5d37d0,19,,3,documented
 0x5d37f0,32,Slot::Return5D37F0,0,rewritten
@@ -10138,7 +10138,7 @@ address,size,name,callers,status
 0x7eb590,825,,9,documented
 0x7eb8d0,94,,2,documented
 0x7eb930,1025,,2,documented
-0x7ebd40,2542,,8,documented
+0x7ebd40,2542,RepeatsZZH::GuestFeels,8,rewritten
 0x7ec730,249,,19,documented
 0x7ec830,177,,7,documented
 0x7ec8f0,909,,1,documented
@@ -11620,7 +11620,7 @@ address,size,name,callers,status
 0x85d200,228,Scenery::Round85D200,0,rewritten
 0x85d2f0,551,Box::Transform,3,rewritten
 0x85d520,1457,RepeatsZL::BroughtToBox,1,rewritten
-0x85db30,2942,,20,documented
+0x85db30,2942,RepeatsZZG::StandsWhere,20,rewritten
 0x85e7b0,1579,,5,documented
 0x85edf0,213,,1,documented
 0x85eee0,1402,,6,documented
@@ -12678,7 +12678,7 @@ address,size,name,callers,status
 0x8f9b50,30,DeletingDestructor,2,rewritten
 0x8f9b70,570,Window::Titled,1,rewritten
 0x8f9db0,765,,1,documented
-0x8fa0b0,3689,,1,documented
+0x8fa0b0,3689,RepeatsZZH::LandDug,1,rewritten
 0x8fafa0,355,,1,documented
 0x8fb110,21,,52,documented
 0x8fb150,27,,18,documented
@@ -12792,7 +12792,7 @@ address,size,name,callers,status
 0x908470,74,,8,documented
 0x9084e0,1109,,1,documented
 0x908940,699,Water::Colours908940,1,rewritten
-0x908c00,2478,,1,documented
+0x908c00,2478,RepeatsZZG::WaterEdges,1,rewritten
 0x9095b0,1410,,1,documented
 0x909b40,16,Object::SetFields,1,rewritten
 0x909b50,180,Table20::Free,1,rewritten
@@ -18442,7 +18442,7 @@ address,size,name,callers,status
 0xb62970,224,,4,documented
 0xb62aa0,569,,5,documented
 0xb62ce0,1397,,1,documented
-0xb63260,2243,,2,documented
+0xb63260,2243,RepeatsZZI::OpenSides,2,rewritten
 0xb63d90,30,DeletingDestructor,1,rewritten
 0xb63db0,7,BaseClass::SetClass,1,rewritten
 0xb63dc0,126,ObjectRef::Assign,2,rewritten
@@ -19640,11 +19640,11 @@ address,size,name,callers,status
 0xbc7f90,73,Track::ScaleBC7F90,0,rewritten
 0xbc80c0,18,,2,documented
 0xbc8110,998,,2,documented
-0xbc8500,683,,13,documented
+0xbc8500,683,RepeatsZZG::TrackEnd,13,rewritten
 0xbc87b0,436,,4,documented
 0xbc8970,185,,1,documented
 0xbc8a30,109,,13,documented
-0xbc8aa0,2002,,3,documented
+0xbc8aa0,2002,RepeatsZZG::TrackWay,3,rewritten
 0xbc9280,38,,5,documented
 0xbc92e0,326,,1,documented
 0xbc9430,33,,14,documented
@@ -21038,7 +21038,7 @@ address,size,name,callers,status
 0xc235c0,134,,0,documented
 0xc23650,104,Math::CosineRuleC23650,1,rewritten
 0xc236c0,427,List::PassC236C0,1,rewritten
-0xc23870,4182,,1,documented
+0xc23870,4182,RepeatsZZG::ChainReaches,1,rewritten
 0xc248e0,2029,,1,documented
 0xc250e0,1316,,1,documented
 0xc25690,83,Dtor::TwoTexts510710,3,rewritten
@@ -21073,7 +21073,7 @@ address,size,name,callers,status
 0xc2c7b0,523,,1,documented
 0xc2ca20,52,,15,documented
 0xc2cb00,30,,2,documented
-0xc2cb20,7321,,1,documented
+0xc2cb20,7321,RepeatsZZI::ProgramRun,1,rewritten
 0xc2e8c0,21,,1,documented
 0xc2e930,139,,2,documented
 0xc2e9c0,35,,4,documented
