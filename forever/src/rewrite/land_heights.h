@@ -44,9 +44,9 @@ const LandHeights &land_made() {
     return *field<const LandHeights *>(it, 0x54);
 }
 struct Square { uint8_t column, row; };
-Square square_at(const LandHeights &land, float x, float z) {
+Square square_at(const LandHeights &land, const float &x, const float &z) {   // (the numbers handed on as they are)
     Square square;
-    tell(0x8bcc90, (void *)&land, x, z, &square.column, &square.row);
+    tell(0x8bcc90, (void *)&land, field((void *)&x, 0), field((void *)&z, 0), &square.column, &square.row);
     return square;
 }
 // what stands on a square of the park (-1 off it)
