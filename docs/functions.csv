@@ -772,7 +772,7 @@ address,size,name,callers,status
 0x439740,29,Object::GetRef,1,rewritten
 0x439760,1319,,3,documented
 0x439c90,1061,,1,documented
-0x43a0c0,1641,,1,documented
+0x43a0c0,1641,RepeatsZX::ShownByItself,1,rewritten
 0x43a730,173,,1,documented
 0x43a7e0,230,,1,documented
 0x43a940,451,,1,documented
@@ -3071,7 +3071,7 @@ address,size,name,callers,status
 0x508280,172,,2,documented
 0x508330,41,,2,documented
 0x508360,4420,,5,documented
-0x5094b0,1834,,1,documented
+0x5094b0,1834,RepeatsZX::SeenFromCar,1,rewritten
 0x509be0,105,Factory::Create,1,rewritten
 0x509c50,1963,,5,documented
 0x50a450,40,Text::Widen,0,rewritten
@@ -3714,7 +3714,7 @@ address,size,name,callers,status
 0x552d50,30,DeletingDestructor,3,rewritten
 0x552d70,94,InterfaceCalls::PartNumberPassed,5,rewritten
 0x552dd0,623,,3,documented
-0x553060,1747,,5,documented
+0x553060,1747,RepeatsZY::SeenFromSeat,5,rewritten
 0x553760,229,Values::Map,1,rewritten
 0x5538e0,433,Names::FromText,0,rewritten
 0x553ad0,40,Text::Widen,0,rewritten
@@ -3905,7 +3905,7 @@ address,size,name,callers,status
 0x5648d0,124,StructArrayField<28>::Size,1,rewritten
 0x5649b0,212,ReferenceField::Load,0,rewritten
 0x564af0,1280,,2,documented
-0x565030,1798,,4,documented
+0x565030,1798,RepeatsZX::TrainLength,4,rewritten
 0x565740,42,,1,documented
 0x565770,62,,1,documented
 0x5657b0,32,,23,documented
@@ -3914,7 +3914,7 @@ address,size,name,callers,status
 0x565a60,864,,1,documented
 0x565dc0,1483,,1,documented
 0x566390,603,,1,documented
-0x5665f0,1375,,1,documented
+0x5665f0,1375,RepeatsZX::TrainStops,1,rewritten
 0x566b50,381,,1,documented
 0x566cd0,303,,1,documented
 0x566e00,1414,,1,documented
@@ -4814,7 +4814,7 @@ address,size,name,callers,status
 0x5c73c0,105,Factory::Create,1,rewritten
 0x5c7430,30,DeletingDestructor,3,rewritten
 0x5c7450,1353,RepeatsB::PiecesLed,1,rewritten
-0x5c79a0,2549,,4,documented
+0x5c79a0,2549,RepeatsZY::Reaches,4,rewritten
 0x5c83a0,1834,,6,documented
 0x5c9370,571,,1,documented
 0x5c95b0,38,,4,documented
@@ -5297,7 +5297,7 @@ address,size,name,callers,status
 0x5f97a0,68,Ride::Round5F97A0,0,rewritten
 0x5f99b0,130,Destructor::Steps,1,rewritten
 0x5fa1b0,75,,1,documented
-0x5fa250,2452,,1,documented
+0x5fa250,2452,RepeatsZY::DialTurned,1,rewritten
 0x5facd0,30,DeletingDestructor,2,rewritten
 0x5facf0,705,SettingSlider::Build,19,rewritten
 0x5fb030,40,Text::Widen,0,rewritten
@@ -6720,7 +6720,7 @@ address,size,name,callers,status
 0x6930b0,306,,10,documented
 0x6931f0,270,,1,documented
 0x693300,223,Array::Resize61C320,1,rewritten
-0x693460,3006,,1,documented
+0x693460,3006,RepeatsZY::LettersPut,1,rewritten
 0x6942a0,1069,,2,documented
 0x6948f0,798,,9,documented
 0x694c10,633,Pool::Flush694C10,9,rewritten
@@ -22634,7 +22634,7 @@ address,size,name,callers,status
 0xcc2ed0,64,,1,documented
 0xcc2f10,591,,1,documented
 0xcc3160,749,,1,documented
-0xcc3470,2447,,1,documented
+0xcc3470,2447,RepeatsZY::MadeSmaller,1,rewritten
 0xcc3e40,22,Object::DbgSingleton,1,rewritten
 0xcc3e60,65,Named::CreateCC3E60,2,rewritten
 0xcc3eb0,197,,1,documented
