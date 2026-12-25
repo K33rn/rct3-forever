@@ -903,7 +903,7 @@ address,size,name,callers,status
 0x4473c0,349,,5,documented
 0x447530,216,,6,documented
 0x447610,294,Table::Make,5,rewritten
-0x447740,2568,,5,documented
+0x447740,2568,RepeatsZK::GroundPictures,5,rewritten
 0x448170,16,Object::AllocStore,20,rewritten
 0x448180,48,QueryInterface,1,rewritten
 0x448200,48,QueryInterface,29,rewritten
@@ -2821,7 +2821,7 @@ address,size,name,callers,status
 0x4e6670,1584,NearTwinsG::MovedToStart4E6670,1,rewritten
 0x4e6ca0,1760,NearTwinsG::MovedToStart4E6CA0,1,rewritten
 0x4e7380,507,,1,documented
-0x4e7590,2154,,3,documented
+0x4e7590,2154,RepeatsZK::HangingPlaced,3,rewritten
 0x4e7e00,1713,NearTwinsG::MovedToEnd,1,rewritten
 0x4e84c0,624,AttractionPerson::FartherPoint,6,rewritten
 0x4e8730,2348,RepeatsF::StrokeFound,1,rewritten
@@ -4753,7 +4753,7 @@ address,size,name,callers,status
 0x5c0040,90,CachedInterface,45,rewritten
 0x5c00c0,90,CachedInterface,11,rewritten
 0x5c0120,214,,13,documented
-0x5c0200,1297,,3,documented
+0x5c0200,1297,RepeatsZK::SeatPlace,3,rewritten
 0x5c0720,200,TrackPiece::Matrix5C0720,14,rewritten
 0x5c07f0,567,,15,documented
 0x5c0a30,243,Notify::Pass,1,rewritten
@@ -9789,7 +9789,7 @@ address,size,name,callers,status
 0x7bee20,665,Model::BonePose,0,rewritten
 0x7bf0c0,669,Model::BonePose,0,rewritten
 0x7bf360,482,,1,documented
-0x7bf550,2707,,2,documented
+0x7bf550,2707,RepeatsZK::PointPlace,2,rewritten
 0x7bfff0,579,,1,documented
 0x7c0240,865,,1,documented
 0x7c05d0,48,,1,documented
@@ -12020,7 +12020,7 @@ address,size,name,callers,status
 0x88efe0,499,NearTwinsD::SquaresToldOnly,7,rewritten
 0x88f1e0,516,NearTwinsD::SquaresToldWith,7,rewritten
 0x88f3f0,241,Scenery::Cell88F3F0,2,rewritten
-0x88f4f0,555,,2,documented
+0x88f4f0,555,RepeatsZK::SquareWithUnder,2,rewritten
 0x88f750,127,Stamp::Compare88F750,1,rewritten
 0x88f7d0,63,,2,documented
 0x88f830,101,,8,documented
@@ -12032,7 +12032,7 @@ address,size,name,callers,status
 0x890510,189,,1,documented
 0x8905d0,1403,,5,documented
 0x890b50,1446,,5,documented
-0x891100,1218,,1,documented
+0x891100,1218,RepeatsZK::ThingGoneFromSquare,1,rewritten
 0x8915d0,24,Entries::Ask8915D0,6,rewritten
 0x8915f0,133,Scenery::Step8915F0,2,rewritten
 0x891680,222,,7,documented
@@ -12241,7 +12241,7 @@ address,size,name,callers,status
 0x8bcff0,83,Rect::GrowByOne,11,rewritten
 0x8bd050,1365,,0,documented
 0x8bd5b0,2509,,2,documented
-0x8bdf80,1199,,5,documented
+0x8bdf80,1199,RepeatsZK::SeenToSheet,5,rewritten
 0x8be480,137,,4,documented
 0x8be510,253,Terrain::Fill8BE510,5,rewritten
 0x8be610,354,Terrain::Make8BE610,4,rewritten
@@ -12923,8 +12923,8 @@ address,size,name,callers,status
 0x917210,527,Window::Titled,1,rewritten
 0x9174a0,78,,1,documented
 0x917540,71,Waterfall::Line917540,0,rewritten
-0x9177b0,3071,,3,documented
-0x9183b0,4224,,0,documented
+0x9177b0,3071,RepeatsZK::BoxHas,3,rewritten
+0x9183b0,4224,RepeatsZK::BoxDrawn,0,rewritten
 0x919430,202,Waterfall::Set919430,1,rewritten
 0x919500,1,,1,documented
 0x919510,81,,2,documented
@@ -13256,7 +13256,7 @@ address,size,name,callers,status
 0x9455c0,925,,1,documented
 0x945960,137,,1,documented
 0x9459f0,155,,1,documented
-0x945ae0,2804,,0,documented
+0x945ae0,2804,RepeatsZK::FitsOnSquare,0,rewritten
 0x9465e0,89,Queue::HasId,1,rewritten
 0x946640,106,,4,documented
 0x9466b0,121,,3,documented
