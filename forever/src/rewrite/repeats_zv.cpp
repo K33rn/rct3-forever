@@ -250,7 +250,7 @@ void *__thiscall clip_now(Row *self, float *into) {
 struct FieldSquare {
     uint8_t unknown[0xc];
     void *shape;
-    uint8_t unknown_two[4];
+    void *const *layers_under;
     void *const *layers;
     uint8_t unknown_three[0x18];
     uint8_t is_shown;
@@ -258,21 +258,23 @@ struct FieldSquare {
 };
 static_assert(sizeof(FieldSquare) == 0x34 && __builtin_offsetof(FieldSquare, is_shown) == 0x30);
 struct Field {
-    uint8_t unknown[0xc];
-    float from[2];
-    uint8_t unknown_two[0x24];
+    uint8_t unknown[4], across, down, unknown_one[6];
+    float from[2], size[2];
+    uint8_t unknown_two[0x1c];
     uint8_t is_always;
     uint8_t unknown_three[3];
     uint8_t wide;
     uint8_t unknown_four[3];
     const FieldSquare *squares;
-    uint8_t unknown_five[4];
-    int32_t layers;
+    int32_t layers_under, layers;
+    Matrix4 *places_under, *seen_under;   // of each layer under: how it lies, and the same as it is seen
+    uint8_t unknown_five[0x1c];
+    uint8_t is_layered;
 };
-static_assert(__builtin_offsetof(Field, is_always) == 0x38 && __builtin_offsetof(Field, wide) == 0x3c && __builtin_offsetof(Field, layers) == 0x48);
+static_assert(__builtin_offsetof(Field, is_always) == 0x38 && __builtin_offsetof(Field, wide) == 0x3c && __builtin_offsetof(Field, layers) == 0x48 && __builtin_offsetof(Field, is_layered) == 0x70);
 
 struct FieldView {   // the rows in view, and from where to where of each
-    enum : uint32_t { CAMERA = 0x1400160, CHANGED = 0x1400304, COUNTS = 0x1311364, PAINTED_WITH = 0x13d0e34 };
+    enum : uint32_t { CAMERA = 0x1400160, CHANGED = 0x1400304, FOURTH = 0x314, COUNTS = 0x1311364, PAINTED_WITH = 0x13d0e34 };
     const Field *field_of;
     void *to;
     int32_t first, last, left[8], right[8];
@@ -294,29 +296,36 @@ struct FieldView {   // the rows in view, and from where to where of each
         of(0xcd6480, (void *)COUNTS);
         each([&](const FieldSquare &square) { drawn(square.shape); });
     }
+    static bool is_plain(const Field *field) {   // all in one way, however it is made
+        void *const shown = at<void *>(0x12f018c);
+        return field->is_always || (shown && ::field<uint8_t>(shown, 0x12));
+    }
+    Matrix4 begun(const Field *field) {   // looked for: what is in view, and how it is seen
+        field_of = field, to = device();
+        of(0x9fcaf0, singleton(0x425920));
+        const Matrix4 nowhere = as_it_is();
+        ask(to, 0xb8, 0u, &nowhere);
+        Matrix4 view = *ask<const Matrix4 *>(to, 0xb4, 1u);
+        of(0xc1fc30, &view);   // (the other way round)
+        if (at<uint8_t>(CHANGED) & 2) of(0xcd69c0, (void *)CAMERA);
+        tell(0x8beef0, (void *)field, (void *)CAMERA, &first, &last, left, right);
+        return view;
+    }
     void layers() const {
-        for (int32_t layer = 0; layer < field_of->layers; layer++)
-            each([&](const FieldSquare &square) {
-                if (void *const its = square.layers[layer]) drawn(its);
-            });
+        for (int32_t which = 0; which < field_of->layers; which++) layer(which);
+    }
+    void layer(int32_t which) const {
+        each([&](const FieldSquare &square) {
+            if (void *const its = square.layers[which]) drawn(its);
+        });
     }
 };
 
 void __fastcall field_drawn(const Field *self) {
     g_repeats_zv++;
-    if (!self->is_always) {
-        void *const shown = at<void *>(0x12f018c);
-        if (!shown || !field<uint8_t>(shown, 0x12)) return;
-    }
+    if (!FieldView::is_plain(self)) return;
     FieldView seen;
-    seen.field_of = self, seen.to = device();
-    of(0x9fcaf0, singleton(0x425920));
-    const Matrix4 nowhere = as_it_is();
-    ask(seen.to, 0xb8, 0u, &nowhere);
-    Matrix4 view = *ask<const Matrix4 *>(seen.to, 0xb4, 1u);
-    of(0xc1fc30, &view);   // (the other way round)
-    if (at<uint8_t>(FieldView::CHANGED) & 2) of(0xcd69c0, (void *)FieldView::CAMERA);
-    tell(0x8beef0, (void *)self, (void *)FieldView::CAMERA, &seen.first, &seen.last, seen.left, seen.right);
+    const Matrix4 view = seen.begun(self);
 
     Matrix4 middle = {};
     middle.m[3][0] = middle.m[3][1] = 0.5f;
@@ -332,6 +341,83 @@ void __fastcall field_drawn(const Field *self) {
     seen.shapes(0x13113c8);
     seen.painted(0x13115a8);
     seen.layers();
+}
+
+// ---- 0x8c8d30: the same field where it lies in layers: some under the squares, each in its own place, its picture over it, then what lies on it ------------
+void scaled(Matrix4 &to, const void *from, const float (&by)[2]) { ((void(__fastcall *)(Matrix4 *, const void *, const float *))0x4668d0)(&to, from, by); }
+Matrix4 on_whole_field(const Field *self) {   // 0 to 1 over all of it, upside down, as pictures are
+    const float by[2] = {kept(1.0f / ((Exact)self->across * self->size[0])), kept(1.0f / ((Exact)self->down * self->size[1]))};
+    Matrix4 sheet;
+    scaled(sheet, self->from, by);
+    sheet.m[2][1] = kept((Exact)sheet.m[2][1] * -1.0f);
+    sheet.m[3][1] = kept(1.0f - (Exact)sheet.m[3][1]);
+    return sheet;
+}
+void __fastcall layered_field_drawn(const Field *self) {
+    g_repeats_zv++;
+    struct Way { uint32_t painted; float by[2], unknown[2]; };
+    enum : uint32_t { PICTURE = 0x1311490, IN_ONE = 0x1311554, PLAIN = 0x1311474, UNDER_ALL = 0x13114e4, UNDER = 0x1311614, OVER = 0x131161c };
+    const auto picture_of_all = [] { return field<uint8_t *>(field<void *>(singleton<void *>(0x425920), 0x88), 0x40); };
+    FieldView seen;
+    const Matrix4 view = seen.begun(self);
+    const auto shapes = [&] {
+        of(0xcd6480, (void *)FieldView::COUNTS);
+        seen.each([&](const FieldSquare &square) { seen.drawn(square.shape); });
+    };
+
+    if (!self->is_layered && !FieldView::is_plain(self)) {   // in one go, with two pictures
+        const float tenth[2] = {0.1f, 0.1f};
+        Matrix4 sheet;
+        scaled(sheet, self->from, tenth);
+        static constexpr Orders4 TENTHS = {{"0321", "0321", "0321", "0321"}, {"0321", "3210", "3210", "3210"}, {"0321", "3210", "3210", "3210"}, {"0321", "3210", "3210", "3210"}},
+                                 WHOLE = {{"0321", "0132", "0321", "0321"}, {"3210", "1032", "3210", "3210"}, {"3210", "1032", "3210", "3210"}, {"3210", "1032", "3210", "3210"}};
+        Told::the(Told::FIRST)->is(multiplied(view, sheet, TENTHS));
+        Told::the(FieldView::FOURTH)->is(multiplied(view, on_whole_field(self), WHOLE));
+        const auto shown = [](uint8_t *picture) { return ***(field<uint16_t>(picture, 0x30) ? field<uint32_t **const *>(picture, 0x34) : nullptr); };
+        const uint32_t whole_picture = shown(picture_of_all()), tenths_picture = shown(at<uint8_t *>(PICTURE));
+        uint32_t paint[16];
+        const char usual = 0, *const u = &usual;
+        void *const painted = tell<void *>(0x447610, paint, &tenths_picture, &whole_picture, u, u, u, u, u, u, u, u, u, u, u, u, u, u);
+        ask(seen.to, 0xac, at(IN_ONE), painted);
+        shapes();
+    } else {
+        Matrix4 middle = {};
+        middle.m[3][0] = middle.m[3][1] = 0.5f;
+        Told::the(Told::FIRST)->is(middle);
+        const bool is_plain = FieldView::is_plain(self);
+        seen.shapes(is_plain ? PLAIN : UNDER_ALL);
+        for (int32_t layer = 0; !is_plain && layer < self->layers_under; layer++) {
+            bool is_begun = false;
+            seen.each([&](const FieldSquare &square) {
+                void *const its = square.layers_under[layer];
+                if (!its) return;
+                if (!is_begun) {   // (only where there is any of it in view)
+                    is_begun = true;
+                    const uint32_t way = (uint8_t)layer;
+                    static constexpr Orders4 ORDERS = {{"1320", "1032", "3201", "1320"}, {"1032", "0132", "3201", "1320"}, {"1032", "0132", "3201", "1320"}, {"1032", "0132", "3201", "1320"}};
+                    scaled(self->places_under[layer], self->from, at<Way *>(UNDER)[way].by);
+                    self->seen_under[layer] = multiplied(view, self->places_under[layer], ORDERS);
+                    Told::the(Told::FIRST)->is_at_once(self->seen_under[layer]);
+                    ask(seen.to, 0xac, at<Way *>(UNDER)[way].painted, at(FieldView::PAINTED_WITH));
+                    of(0xcd6480, (void *)FieldView::COUNTS);
+                }
+                seen.drawn(its);
+            });
+        }
+        static constexpr Orders4 WHOLE = {{"3210", "0132", "0321", "0321"}, {"0321", "1032", "3210", "3210"}, {"0321", "1032", "3210", "3210"}, {"0321", "1032", "3210", "3210"}};
+        Told::the(Told::FIRST)->is_at_once(multiplied(view, on_whole_field(self), WHOLE));
+        ask(seen.to, 0xac, picture_of_all(), at(FieldView::PAINTED_WITH));
+        shapes();
+    }
+
+    if (FieldView::is_plain(self)) seen.painted(PLAIN);
+    for (int32_t layer = 0; layer < self->layers; layer++) {
+        if (!FieldView::is_plain(self)) {
+            ask(seen.to, 0xac, at<Way *>(OVER)[(uint8_t)layer].painted, at(FieldView::PAINTED_WITH));
+            of(0xcd6480, (void *)FieldView::COUNTS);
+        }
+        seen.layer(layer);
+    }
 }
 
 // ---- 0x94e790: what splashes, made: the pictures of its drops, the ways they fly, and what its shaders are told by name -----------------------------
@@ -420,3 +506,5 @@ static const uint8_t first_0x8c0cf0[] = {0x55, 0x8b, 0xec, 0x83, 0xe4, 0xf0, 0x8
 REWRITE("RepeatsZV::FieldDrawn", 0x8c0cf0, first_0x8c0cf0, (&field_drawn), &g_repeats_zv);
 static const uint8_t first_0x94e790[] = {0x6a, 0xff, 0x68, 0xbe, 0xb2, 0xe6, 0x00, 0x64, 0xa1, 0x00, 0x00, 0x00, 0x00, 0x50};
 REWRITE("RepeatsZV::SplashMade", 0x94e790, first_0x94e790, (&splash_made), &g_repeats_zv);
+static const uint8_t first_0x8c8d30[] = {0x55, 0x8b, 0xec, 0x83, 0xe4, 0xf0, 0x81, 0xec, 0x04, 0x02, 0x00, 0x00, 0x53, 0x56};
+REWRITE("RepeatsZV::LayeredFieldDrawn", 0x8c8d30, first_0x8c8d30, (&layered_field_drawn), &g_repeats_zv);

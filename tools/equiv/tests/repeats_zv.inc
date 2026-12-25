@@ -77,6 +77,21 @@ static void field_scene(Rng &r) {
         for (U k = 0; k < 4; k++) if (r.range(0, 2) == 0) *arena<U>(0x11800 + i * 0x10 + k * 4) = 0;
     }
 }
+static void layered_scene(Rng &r) {
+    field_scene(r);
+    for (U i = 0; i < 0xc00; i += 4) *arena<U>(0x12400 + i) = r.next();
+    *arena<U>(SLIDE_TOLD + 0x14) = *arena<U>(SLIDE_TOLD + 0x20), *arena<uint8_t>(IC_SELF + 0x38) = r.range(0, 5) == 0, *arena<uint8_t>(IC_SELF + 0x70) = r.range(0, 1), *arena<uint8_t>(AU_C + 0x12) = r.range(0, 4) == 0;
+    *arena<uint8_t>(IC_SELF + 4) = (uint8_t)r.range(1, 200), *arena<uint8_t>(IC_SELF + 5) = (uint8_t)r.range(1, 200), au_floats(r, IC_SELF + 0xc, IC_SELF + 0x14, 9), *arena<float>(IC_SELF + 0x14) = r.real(0.1f, 9), *arena<float>(IC_SELF + 0x18) = r.real(0.1f, 9);
+    *arena<U>(IC_SELF + 0x44) = (U)r.range(-1, 3), *arena<U>(IC_SELF + 0x4c) = ic_p(0x12400), *arena<U>(IC_SELF + 0x50) = ic_p(0x12500), rpv_global(0x1311614) = ic_p(0x12600), rpv_global(0x131161c) = ic_p(0x12700);
+    au_floats(r, 0x12400, 0x12600, 3), au_floats(r, 0x12600, 0x12650, 3);
+    for (U i = 0; i < 40; i++) {
+        *arena<U>(0x10c00 + i * 0x34 + 0x10) = ic_p(0x11b00 + i * 0x10);
+        for (U k = 0; k < 4; k++) if (r.range(0, 3)) *arena<U>(0x11b00 + i * 0x10 + k * 4) = 0;
+    }
+    *arena<U>(0x12888) = ic_p(0x12900), *arena<U>(0x12940) = ic_p(0x12a00), rpv_global(0x1311490) = ic_p(0x12b00);
+    for (U at : {0x12a00u, 0x12b00u}) *arena<uint16_t>(at + 0x30) = (uint16_t)r.range(1, 3), *arena<U>(at + 0x34) = ic_p(at + 0x80), *arena<U>(at + 0x80) = ic_p(at + 0x90), *arena<U>(at + 0x90) = ic_p(at + 0xa0);
+    for (U at : {0x1311554u, 0x1311474u, 0x13114e4u}) rpv_global(at) = r.next();
+}
 static void splash_name(U *self, const char *name) { h9c_note(0xbcfb10, name), self[0] = 1 + (dev_next() & 1), self[3] = 0xf4000000u | dev_next() >> 8; }
 static U *__thiscall splash_text(U *self, const char *name) { return splash_name(self, name), self; }
 static long double __cdecl splash_random() {
@@ -107,6 +122,10 @@ static U splash_call(void *fn) {   // (what it makes at 0x133a388: seen, then as
          {{0x4377e0, (void *)aua_given}, AUC(425920, AuAny), AU(9fcaf0, AuAny, AuW), AUF(c1fc30, AuAny, AuInOut<16>, AuX), AU(cd69c0, AuAny, AuW), {0x8beef0, (void *)&field_seen}, AU(cd6480, AuAny, AuW), AU(cd63a0, AuAny, AuW, AuW, AuW),
           AUF(4668d0, AuAny, AuOut<16>, AuW, AuIn<2>)},
          {0x13d0db8, 0x1103c58, 0x12f018c, 0x1400304}, 20000},
+        {0x8c8d30, layered_scene, [](void *fn) { return ((void(__fastcall *)(void *))fn)(AU_SELF), 0u; },
+         {{0x4377e0, (void *)aua_given}, AUC(425920, AuAt<0x12800>), AU(9fcaf0, AuAny, AuW), AUF(c1fc30, AuAny, AuInOut<16>, AuX), AU(cd69c0, AuAny, AuW), {0x8beef0, (void *)&field_seen}, AU(cd6480, AuAny, AuW), AU(cd63a0, AuAny, AuW, AuW, AuW),
+          AUF(4668d0, AuAny, AuOut<16>, AuW, AuIn<2>), {0x447610, (void *)aua_paint}},
+         {0x13d0db8, 0x1103c58, 0x12f018c, 0x1400304, 0x1311614, 0x131161c, 0x1311490, 0x1311554, 0x1311474, 0x13114e4}, 20000},
         {0x94e790, splash_scene, splash_call,
          {{0xbcdfc0, (void *)h6_alloc}, {0xbcfb10, (void *)&splash_text}, {0xbce010, (void *)&h6cv<0xbce010, U>}, {0xbce000, (void *)&h6cv<0xbce000, U>}, {0xbdf160, (void *)&h6_lookup<0xbdf160>}, AU(cd2b30, AuAny, AuW, AuW),
           {0xddcf99, (void *)&h6sv<0xddcf99, U, U, U, U, U>}, {0x475180, (void *)&splash_random}, AU(94ce10, AuAny, AuW), AUF(bd95b0, AuAt<AU_C>, AuW, AuIn<6>, AuW)},

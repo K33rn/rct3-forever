@@ -2031,11 +2031,11 @@ address,size,name,callers,status
 0x49ed40,37,Registered::ForEach49ED40,1,rewritten
 0x49ed70,99,,4,documented
 0x49ede0,30,DeletingDestructor,1,rewritten
-0x49ee80,1669,,0,documented
+0x49ee80,1669,RepeatsZZC::NoiseAt,0,rewritten
 0x49f570,102,Destructor::Steps,1,rewritten
 0x49f5f0,424,,1,documented
 0x49f7b0,96,,1,documented
-0x49f810,2154,,1,documented
+0x49f810,2154,RepeatsZZC::NoiseSheetMade,1,rewritten
 0x4a0090,455,Grid::Sample,0,rewritten
 0x4a0260,30,DeletingDestructor,1,rewritten
 0x4a0280,483,Grid::SampleIn,2,rewritten
@@ -12292,7 +12292,7 @@ address,size,name,callers,status
 0x8c8100,2396,,1,documented
 0x8c8a70,296,Once::Make696000,2,rewritten
 0x8c8ba0,145,,10,documented
-0x8c8d30,6887,,1,documented
+0x8c8d30,6887,RepeatsZV::LayeredFieldDrawn,1,rewritten
 0x8ca830,1949,RepeatsZZ::FieldShapesDrawn,1,rewritten
 0x8cafd0,1226,,1,documented
 0x8cb5c0,290,ItemArray::SetCount,2,rewritten
@@ -13403,7 +13403,7 @@ address,size,name,callers,status
 0x95e160,612,Water::EdgeCutQuad,9,rewritten
 0x95e3d0,615,Water::EdgeCutQuad2,3,rewritten
 0x95e640,694,Water::EdgeCutFive,2,rewritten
-0x95e900,803,,3,documented
+0x95e900,803,RepeatsZZC::StripCut,3,rewritten
 0x95ec30,1435,,3,documented
 0x95f1e0,495,Water::Edge95F1E0,1,rewritten
 0x95f3d0,184,,2,documented
@@ -14965,7 +14965,7 @@ address,size,name,callers,status
 0x9f0600,6401,Window::Titled,2,rewritten
 0x9f1fa0,546,RepeatsZQ::SquareMet,3,rewritten
 0x9f21d0,3307,RepeatsZQ::HandleMet,2,rewritten
-0x9f2f20,2866,,1,documented
+0x9f2f20,2866,RepeatsZZC::HandlesDrawn,1,rewritten
 0x9f3a80,135,,1,documented
 0x9f3b30,460,,5,documented
 0x9f3d00,182,,3,documented
@@ -22804,7 +22804,7 @@ address,size,name,callers,status
 0xcd0cf0,1883,,1,documented
 0xcd1450,209,,2,documented
 0xcd1530,291,,1,documented
-0xcd1660,2177,,0,documented
+0xcd1660,2177,RepeatsZZC::MeshBetween,0,rewritten
 0xcd1ef0,1,,1,documented
 0xcd1f80,30,DeletingDestructor,1,rewritten
 0xcd1fa0,7,SetTable,1,rewritten
@@ -22882,7 +22882,7 @@ address,size,name,callers,status
 0xcd9150,15,,2,documented
 0xcd93a0,31,,2,documented
 0xcd9730,260,Vector::ConeCD9730,0,rewritten
-0xcd9840,4005,,6,documented
+0xcd9840,4005,RepeatsZZC::BallTouches,6,rewritten
 0xcda7f0,2093,RepeatsH::LineMeetsBox,26,rewritten
 0xcdb0e0,446,Plane::BelowCDB0E0,5,rewritten
 0xcdb2a0,227,Vector::NearCDB2A0,1,rewritten
