@@ -6733,8 +6733,8 @@ address,size,name,callers,status
 0x695e80,378,,45,documented
 0x696000,296,Once::Make696000,2,rewritten
 0x696130,230,Report::MissingResourceSymbol,5,rewritten
-0x696220,7477,,0,documented
-0x697f90,7836,,6,documented
+0x696220,7477,RepeatsZN::RowDrawn,0,rewritten
+0x697f90,7836,RepeatsZN::QueueDrawn,6,rewritten
 0x699e90,15,,0,documented
 0x699ea0,352,GuiRenderers::Construct,75,rewritten
 0x69a000,595,,2,documented
