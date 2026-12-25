@@ -2467,7 +2467,7 @@ address,size,name,callers,status
 0x4c68b0,30,DeletingDestructor,2,rewritten
 0x4c68d0,89,Dtor::TwoTexts4C68D0,1,rewritten
 0x4c6930,271,,1,documented
-0x4c6a40,1779,,2,documented
+0x4c6a40,1779,RepeatsZZR::SeatSeenFrom,2,rewritten
 0x4c7140,724,,2,documented
 0x4c7420,170,,3,documented
 0x4c74d0,188,,2,documented
@@ -4815,7 +4815,7 @@ address,size,name,callers,status
 0x5c7430,30,DeletingDestructor,3,rewritten
 0x5c7450,1353,RepeatsB::PiecesLed,1,rewritten
 0x5c79a0,2549,RepeatsZY::Reaches,4,rewritten
-0x5c83a0,1834,,6,documented
+0x5c83a0,1834,RepeatsZZQ::EndsJoined,6,rewritten
 0x5c9370,571,,1,documented
 0x5c95b0,38,,4,documented
 0x5c95e0,96,,4,documented
@@ -13096,13 +13096,13 @@ address,size,name,callers,status
 0x92f510,736,,1,documented
 0x92f800,1113,Class::Construct,11,rewritten
 0x92fc60,75,,1,documented
-0x92fcb0,3589,,1,documented
+0x92fcb0,3589,RepeatsZZQ::SlidesShown,1,rewritten
 0x930ac0,351,Table::Make,1,rewritten
 0x930c20,341,Table::Make,7,rewritten
 0x930de0,184,,1,documented
 0x930ea0,105,Factory::Create,1,rewritten
 0x930f10,30,DeletingDestructor,0,rewritten
-0x930f30,4649,,1,documented
+0x930f30,4649,RepeatsZZQ::SurfaceBetween,1,rewritten
 0x932160,1874,,1,documented
 0x9328c0,452,,1,documented
 0x932ac0,2358,RepeatsF::LayerSetUp,7,rewritten
@@ -17437,7 +17437,7 @@ address,size,name,callers,status
 0xaf7980,144,,2,documented
 0xaf7a10,186,,1,documented
 0xaf7ad0,125,Destructor::Steps,2,rewritten
-0xaf7b50,4230,,1,documented
+0xaf7b50,4230,RepeatsZZR::RailMade,1,rewritten
 0xaf8be0,53,,2,documented
 0xaf8c20,107,,0,documented
 0xaf8d30,96,Factory::Global,1,rewritten
@@ -22063,7 +22063,7 @@ address,size,name,callers,status
 0xc9c210,277,,1,documented
 0xc9c3c0,79,Batches::InitC9C3C0,1,rewritten
 0xc9c410,126,,0,documented
-0xc9c490,3127,,0,documented
+0xc9c490,3127,RepeatsZZQ::ShadowCast,0,rewritten
 0xc9d0d0,32,Object::ArrayPush,0,rewritten
 0xc9d0f0,338,Table::Make,1,rewritten
 0xc9d250,40,,0,documented
