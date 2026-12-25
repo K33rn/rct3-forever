@@ -1,5 +1,0 @@
-who: K3rn
-since: 2026-12-25
-renewed: 2026-12-25
-covers: 0x9d1580 0x9cee10 0x9cf070 0x9d11b0 0x91df50 0x91fa80 0x861ae0 forever/src/rewrite/repeats_zu.cpp tools/equiv/tests/repeats_zu.inc
-note: 

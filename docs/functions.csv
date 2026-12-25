@@ -11657,7 +11657,7 @@ address,size,name,callers,status
 0x8611a0,404,,1,documented
 0x861340,1395,,1,documented
 0x8619e0,232,,22,documented
-0x861ae0,2454,,1,documented
+0x861ae0,2454,RepeatsZU::JointPlace,1,rewritten
 0x862480,305,,9,documented
 0x8625d0,2042,,8,documented
 0x862df0,261,Scenery::Part862DF0,1,rewritten
@@ -12979,7 +12979,7 @@ address,size,name,callers,status
 0x91db90,293,StructArrayField<44>::Save,1,rewritten
 0x91dcc0,124,StructArrayField<44>::Size,1,rewritten
 0x91dda0,230,StructArrayLoad,1,rewritten
-0x91df50,1214,,4,documented
+0x91df50,1214,RepeatsZU::EdgeFollowed,4,rewritten
 0x91e410,519,,1,documented
 0x91e620,48,ObjectArray::Free,2,rewritten
 0x91e650,265,ObjectArray::SetCapacity,1,rewritten
@@ -12988,7 +12988,7 @@ address,size,name,callers,status
 0x91e8a0,3385,Class::Construct,2,rewritten
 0x91f600,923,,1,documented
 0x91f9a0,207,,1,documented
-0x91fa80,3553,,1,documented
+0x91fa80,3553,RepeatsZU::ShapePut,1,rewritten
 0x9208f0,30,DeletingDestructor,2,rewritten
 0x920910,7293,,2,documented
 0x9225a0,12,,1,documented
@@ -14616,8 +14616,8 @@ address,size,name,callers,status
 0x9ceca0,204,,2,documented
 0x9ced80,34,,4,documented
 0x9cedb0,84,PackedSlots::Set,1,rewritten
-0x9cee10,594,,2,documented
-0x9cf070,4480,,0,documented
+0x9cee10,594,RepeatsZU::SortedDrawn,2,rewritten
+0x9cf070,4480,RepeatsZU::UnsortedDrawn,0,rewritten
 0x9d0200,2188,,1,documented
 0x9d0a90,46,Items::Add66A810,0,rewritten
 0x9d0ac0,116,Objects::Clear9D0AC0,2,rewritten
@@ -14630,13 +14630,13 @@ address,size,name,callers,status
 0x9d0f40,427,ObjectArray::Grow,2,rewritten
 0x9d10f0,30,DeletingDestructor,1,rewritten
 0x9d1120,132,Array::Size9D1120,1,rewritten
-0x9d11b0,263,,2,documented
+0x9d11b0,263,RepeatsZU::SortedByOff,2,rewritten
 0x9d12c0,103,,1,documented
 0x9d1340,36,SharedBuffer::Release,1,rewritten
 0x9d1370,117,Destructor::Steps,2,rewritten
 0x9d13f0,169,,1,documented
 0x9d1570,16,Object::AllocStore,0,rewritten
-0x9d1580,4269,,2,documented
+0x9d1580,4269,RepeatsZU::SpecksDrawn,2,rewritten
 0x9d2640,126,ObjectRef::Assign,1,rewritten
 0x9d26f0,530,,2,documented
 0x9d2910,205,,2,documented
