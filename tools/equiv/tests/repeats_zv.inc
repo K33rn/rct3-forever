@@ -77,6 +77,7 @@ static void field_scene(Rng &r) {
         for (U k = 0; k < 4; k++) if (r.range(0, 2) == 0) *arena<U>(0x11800 + i * 0x10 + k * 4) = 0;
     }
 }
+static void __thiscall layered_counted(U self) { h6_note<0xcd6480>(self), rpx_words<0xcd6481, 16>((const void *)(uintptr_t)(*arena<U>(SLIDE_TOLD + 0x154) + *arena<uint16_t>(SLIDE_TOLD + 0x10a))); }   // (what was told at once, as it is when it is drawn)
 static void layered_scene(Rng &r) {
     field_scene(r);
     for (U i = 0; i < 0xc00; i += 4) *arena<U>(0x12400 + i) = r.next();
@@ -123,7 +124,7 @@ static U splash_call(void *fn) {   // (what it makes at 0x133a388: seen, then as
           AUF(4668d0, AuAny, AuOut<16>, AuW, AuIn<2>)},
          {0x13d0db8, 0x1103c58, 0x12f018c, 0x1400304}, 20000},
         {0x8c8d30, layered_scene, [](void *fn) { return ((void(__fastcall *)(void *))fn)(AU_SELF), 0u; },
-         {{0x4377e0, (void *)aua_given}, AUC(425920, AuAt<0x12800>), AU(9fcaf0, AuAny, AuW), AUF(c1fc30, AuAny, AuInOut<16>, AuX), AU(cd69c0, AuAny, AuW), {0x8beef0, (void *)&field_seen}, AU(cd6480, AuAny, AuW), AU(cd63a0, AuAny, AuW, AuW, AuW),
+         {{0x4377e0, (void *)aua_given}, AUC(425920, AuAt<0x12800>), AU(9fcaf0, AuAny, AuW), AUF(c1fc30, AuAny, AuInOut<16>, AuX), AU(cd69c0, AuAny, AuW), {0x8beef0, (void *)&field_seen}, {0xcd6480, (void *)&layered_counted}, AU(cd63a0, AuAny, AuW, AuW, AuW),
           AUF(4668d0, AuAny, AuOut<16>, AuW, AuIn<2>), {0x447610, (void *)aua_paint}},
          {0x13d0db8, 0x1103c58, 0x12f018c, 0x1400304, 0x1311614, 0x131161c, 0x1311490, 0x1311554, 0x1311474, 0x13114e4}, 20000},
         {0x94e790, splash_scene, splash_call,

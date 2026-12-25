@@ -13159,7 +13159,7 @@ address,size,name,callers,status
 0x939d40,254,,1,documented
 0x939e40,119,Park::Pass939E40,1,rewritten
 0x939ec0,30,DeletingDestructor,1,rewritten
-0x939ee0,5899,,1,documented
+0x939ee0,5899,RepeatsZZD::PathGoesOn,1,rewritten
 0x93b5f0,1877,,4,documented
 0x93bd50,816,,1,documented
 0x93c0b0,48,QueryInterface,0,rewritten
@@ -13230,7 +13230,7 @@ address,size,name,callers,status
 0x940fb0,45,,4,documented
 0x941010,30,,4,documented
 0x941030,30,,2,documented
-0x941090,2862,,3,documented
+0x941090,2862,RepeatsZZE::WaterMet,3,rewritten
 0x941c00,245,,1,documented
 0x941d00,486,NearTwinsC::ThingUnderCut,4,rewritten
 0x941ef0,460,Water::Range941EF0,3,rewritten
@@ -13418,7 +13418,7 @@ address,size,name,callers,status
 0x960810,1646,,2,documented
 0x960e90,1574,RepeatsZR::GridMet,2,rewritten
 0x9614c0,1316,,0,documented
-0x9619f0,2460,,1,documented
+0x9619f0,2460,RepeatsZZE::LightBent,1,rewritten
 0x962390,2292,,0,documented
 0x962c90,3167,,2,documented
 0x963910,1200,,0,documented
@@ -14573,7 +14573,7 @@ address,size,name,callers,status
 0x9cbba0,11,,1,documented
 0x9cbbb0,158,Particles::SetCount,1,rewritten
 0x9cbc50,25,,5,documented
-0x9cbdf0,3066,,2,documented
+0x9cbdf0,3066,RepeatsZZE::SpecksThrown,2,rewritten
 0x9cc9f0,54,,1,documented
 0x9cca30,52,,2,documented
 0x9cca70,36,,1,documented
@@ -15113,7 +15113,7 @@ address,size,name,callers,status
 0x9fcbf0,255,,2,documented
 0x9fccf0,72,,4,documented
 0x9fcd40,91,,1,documented
-0x9fcda0,4905,,2,documented
+0x9fcda0,4905,RepeatsZZD::LampsLaid,2,rewritten
 0x9fe100,353,Pool::GrowFields,2,rewritten
 0x9fe270,30,DeletingDestructor,1,rewritten
 0x9fe2a0,109,,14,documented
@@ -16192,7 +16192,7 @@ address,size,name,callers,status
 0xa6c960,56,,5,documented
 0xa6c9a0,56,,5,documented
 0xa6c9e0,41,,3,documented
-0xa6ca10,3454,,2,documented
+0xa6ca10,3454,RepeatsZZE::StandsByMarkers,2,rewritten
 0xa6d7b0,5493,Placing::ByMarkers,6,rewritten
 0xa6ed40,513,Animal::PointA6ED40,4,rewritten
 0xa6ef50,152,PhysicsWorld::AtRest,1,rewritten
@@ -16208,10 +16208,10 @@ address,size,name,callers,status
 0xa70180,600,,1,documented
 0xa70400,225,,2,documented
 0xa704f0,186,Animal::StepA704F0,0,rewritten
-0xa705b0,6896,,1,documented
+0xa705b0,6896,RepeatsZZF::BodiesApart,1,rewritten
 0xa720b0,3759,,1,documented
 0xa72f80,3675,,3,documented
-0xa73df0,5534,,3,documented
+0xa73df0,5534,RepeatsZZF::BodyOffFaces,3,rewritten
 0xa753d0,30,DeletingDestructor,0,rewritten
 0xa753f0,769,,6,documented
 0xa75700,253,,1,documented
@@ -21326,7 +21326,7 @@ address,size,name,callers,status
 0xc41370,6,,6,documented
 0xc413b0,60,,2,documented
 0xc413f0,97,,5,documented
-0xc41460,4002,,2,documented
+0xc41460,4002,RepeatsZZD::FileGonePast,2,rewritten
 0xc42410,93,Stream::ReadIntC42410,3,rewritten
 0xc424b0,43,,2,documented
 0xc424f0,7,SetTable,5,rewritten
