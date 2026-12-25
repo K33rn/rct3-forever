@@ -13302,7 +13302,7 @@ address,size,name,callers,status
 0x94ca80,498,Water::Length94CA80,0,rewritten
 0x94ccd0,175,Record::CopyFields,4,rewritten
 0x94cd80,132,,2,documented
-0x94ce10,2189,,1,documented
+0x94ce10,2189,RepeatsZZP::BallDrawn,1,rewritten
 0x94d6d0,47,Buffers::Clear94D6D0,0,rewritten
 0x94d720,36,OwnedPair::Free,2,rewritten
 0x94d770,36,OwnedPair::Free,2,rewritten
@@ -17871,7 +17871,7 @@ address,size,name,callers,status
 0xb275d0,30,DeletingDestructor,2,rewritten
 0xb275f0,140,,1,documented
 0xb27680,277,Pair::ReferTo,1,rewritten
-0xb277a0,6759,,1,documented
+0xb277a0,6759,RepeatsZZO::GoneAlong,1,rewritten
 0xb29210,544,Class::Construct,2,rewritten
 0xb29450,30,DeletingDestructor,2,rewritten
 0xb29470,95,Texts::DtorB1B0E0,1,rewritten
@@ -18435,7 +18435,7 @@ address,size,name,callers,status
 0xb615b0,32,,5,documented
 0xb615d0,96,,2,documented
 0xb61800,425,,2,documented
-0xb619b0,2046,,4,documented
+0xb619b0,2046,RepeatsZZO::LineBlocked,4,rewritten
 0xb621b0,627,,7,documented
 0xb62430,44,,2,documented
 0xb62460,1291,,2,documented
@@ -18450,7 +18450,7 @@ address,size,name,callers,status
 0xb63ea0,212,ReferenceField::Load,0,rewritten
 0xb63f80,2169,Class::Construct,7,rewritten
 0xb64800,2508,RepeatsH::FlareFollowed,6,rewritten
-0xb651d0,2955,,2,documented
+0xb651d0,2955,RepeatsZZO::GoneOn,2,rewritten
 0xb65d60,1316,,1,documented
 0xb66290,1445,,2,documented
 0xb66840,107,Factory::CreateAround,1,rewritten
@@ -18534,7 +18534,7 @@ address,size,name,callers,status
 0xb6d3a0,356,QuadTree::Node::Add,2,rewritten
 0xb6d510,358,QuadTree::UpdateBounds,6,rewritten
 0xb6d680,245,,0,documented
-0xb6dd50,6280,,1,documented
+0xb6dd50,6280,RepeatsZZP::Watched,1,rewritten
 0xb6f5e0,228,,1,documented
 0xb6f6d0,589,,2,documented
 0xb6f920,261,,2,documented
@@ -19432,7 +19432,7 @@ address,size,name,callers,status
 0xbb8430,1135,,0,documented
 0xbb88a0,2022,RepeatsZT::BoneTurned,0,rewritten
 0xbb9090,891,,0,documented
-0xbb9410,2194,,1,documented
+0xbb9410,2194,RepeatsZZP::PlayedInto,1,rewritten
 0xbb9cb0,200,,1,documented
 0xbb9d80,1700,,1,documented
 0xbba430,3997,,1,documented

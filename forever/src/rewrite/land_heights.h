@@ -32,14 +32,17 @@ template <bool IS_FIRST> Exact height_at(const LandHeights &land, float x, float
 }
 
 // the land, made and given its size when there is none yet
-const LandHeights &land_made() {
+uint8_t *land_there() {
     uint8_t *volatile &land = at<uint8_t *volatile>(0x1311650);
     if (!land) {
         if (void *const room = memory(0x98)) tell(0x8d63a0, room, 0u, 0u, 0u);
         if (!(land[0x2c] & 1)) of(0x800860, land);
         tell(0x8d41b0, land, 90u, 90u);
     }
-    uint8_t *const it = land;
+    return land;
+}
+const LandHeights &land_made() {
+    uint8_t *const it = land_there();
     if (!(it[0x2c] & 1)) of(0x800860, it);
     return *field<const LandHeights *>(it, 0x54);
 }
