@@ -4,9 +4,11 @@ enum : U { WORDY_TABLES = 0x12800, WORDY_LETTERS = 0x12000 };
 static void wordy_fresh(Rng &r) { au_fresh(r), *arena<U>(0x2c) = 0x8000, *arena<U>(0x1d208) = 0; }
 static U wordy_text(const char *words, bool narrow = false) { return (U)(uintptr_t)re_text(words, narrow); }
 static U wordy_any() { return wordy_text(re_one_of(RE_WORDS)); }
-static RprStubs wordy_texts(RprStubs more) {
-    for (const auto &s : RE_TEXTS) more.push_back({s.at, s.stand_in});
-    return more;
+static RprStubs wordy_texts(RprStubs more) {   // (a test's own come after: the last one for a function is the one it gets)
+    RprStubs all;
+    for (const auto &s : RE_TEXTS) all.push_back({s.at, s.stand_in});
+    all.insert(all.end(), more.begin(), more.end());
+    return all;
 }
 static const char *__cdecl wordy_folder() {
     static const char *const FOLDERS[] = {"C:\\Game\\", "", "D:\\"};
