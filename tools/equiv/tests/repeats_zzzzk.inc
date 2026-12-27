@@ -5,7 +5,7 @@ static void __stdcall moor_each_gone(U items, U size, U count, U gone) { h6_note
 static void __thiscall moor_gone(U *ref) {   // (one in a handle's own list leaves it, wherever it is kept)
     dev_note(0x40f730, 1);
     const U head = h6_at((void *)(uintptr_t)ref[3]);
-    if (head >= 0x1c100 && head < 0x1c200) ((U *)(uintptr_t)ref[3])[0] = ref[2], ((U *)(uintptr_t)ref[2])[1] = ref[3];
+    if (head == 0x1c100 || head == 0x1c110 || head == 0x1c120) ((U *)(uintptr_t)ref[3])[0] = ref[2], ((U *)(uintptr_t)ref[2])[1] = ref[3];
 }
 static U moor_letters() { return *(U *)(uintptr_t)(wordy_any() + 12); }   // (wide ones, without their text)
 static void *__cdecl moor_block(U size) { return dev_note(0xbcdfd0, size), arena<void>(AU_T); }

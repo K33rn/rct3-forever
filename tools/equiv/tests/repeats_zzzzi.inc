@@ -39,7 +39,7 @@ static void broom_scenery(Rng &r) { brief_fresh(r), arena<U>(0x60)[0] = broom_pa
 static void __thiscall broom_gone(U *ref) {   // (one in a handle's own list leaves it)
     keen_gone((U)(uintptr_t)ref);
     const U head = h6_at((void *)(uintptr_t)ref[3]);
-    if (head >= 0x1c100 && head < 0x1c200) ((U *)(uintptr_t)ref[3])[0] = ref[2], ((U *)(uintptr_t)ref[2])[1] = ref[3];
+    if (head == 0x1c100 || head == 0x1c110 || head == 0x1c120) ((U *)(uintptr_t)ref[3])[0] = ref[2], ((U *)(uintptr_t)ref[2])[1] = ref[3];
 }
 static void broom_piece(Rng &r) {
     brief_fresh(r), nt_handles(), due_of(r, IC_SELF, 0x12f5638, 0, 0x150, 0), broom_list(IC_SELF + 0x304, AU_A, (U)r.range(0, 3)), broom_list(IC_SELF + 0x1e4, AU_A + 0x80, (U)r.range(0, 3)), apt_set(AU_C, (uint8_t)(r.range(0, 3) ? 0x15 : r.range(0, 255))), apt_set(AU_C + 1, (uint8_t)r.range(0, 5)), apt_byte(r, IC_SELF + 0x2c, 1), ic_self(0x258) = r.range(0, 3) ? ic_p(AU_D) : 0;
