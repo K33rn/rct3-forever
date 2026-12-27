@@ -150,7 +150,15 @@ def test(game):
     src += glob.glob(os.path.join(HERE, 'forever', 'src', 'rewrite', '*.cpp'))
     # the tests kept in files of their own (tools/equiv/tests/*.inc), listed for equiv.cpp to include
     tests = sorted(glob.glob(os.path.join(HERE, 'tools', 'equiv', 'tests', '*.inc')))
-    listing = ''.join('#include "%s"\n' % t.replace('\\', '/') for t in tests)
+    # (tests in a block of their own are put in a function of their own too: unoptimised, one function with the locals of
+    # all of them needs more than the 1 MB stack below; the other files leave names for those after them)
+
+    def listed(path):
+        line = '#include "%s"\n' % path.replace('\\', '/')
+        if '\n#else\n    {\n' not in open(path, encoding='utf-8').read():
+            return line
+        return '#if EQUIV_PART == 2\n[&] {\n#endif\n' + line + '#if EQUIV_PART == 2\n}();\n#endif\n'
+    listing = ''.join(listed(t) for t in tests)
     inc = os.path.join(OUT, 'equiv_tests.inc')
     if not os.path.exists(inc) or open(inc).read() != listing:
         open(inc, 'w').write(listing)
