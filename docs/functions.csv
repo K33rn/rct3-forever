@@ -10871,7 +10871,7 @@ address,size,name,callers,status
 0x821500,1198,Class::Construct,2,rewritten
 0x8219e0,249,,1,documented
 0x821ae0,719,RepeatsZZZZW::PieceJoined,2,rewritten
-0x821e90,2525,,1,documented
+0x821e90,2525,RepeatsZZZZZZR::WaterSidesGoOn,1,rewritten
 0x822880,526,RepeatsZZZW::OwnerSpreads,1,rewritten
 0x822aa0,230,StructArrayLoad,1,rewritten
 0x822c00,105,Factory::Create,1,rewritten
@@ -11606,7 +11606,7 @@ address,size,name,callers,status
 0x85b1a0,171,,1,documented
 0x85b250,58,,1,documented
 0x85b290,295,Once::Make285B290,12,rewritten
-0x85b3c0,2214,,1,documented
+0x85b3c0,2214,RepeatsZZZZZZR::FigureDrawn,1,rewritten
 0x85bc70,105,Factory::Lazy,6,rewritten
 0x85bce0,39,Global::Delete,1,rewritten
 0x85bd10,35,,1,documented
