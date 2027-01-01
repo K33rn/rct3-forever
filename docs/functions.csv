@@ -2946,7 +2946,7 @@ address,size,name,callers,status
 0x4f3cf0,461,RepeatsZZZZV::BuilderModeSet,16,rewritten
 0x4f3ee0,52,,0,documented
 0x4f3f40,559,RepeatsZZZZZP::ChoicePressed,1,rewritten
-0x4f41c0,2462,,13,documented
+0x4f41c0,2462,RepeatsZZZZZZZC::PieceShownAgain,13,rewritten
 0x4f4b70,681,RepeatsZZZZD::TrackBegunAt,3,rewritten
 0x4f5060,549,RepeatsZZZZZQ::PanelSet,11,rewritten
 0x4f52a0,58,,1,documented
@@ -3960,7 +3960,7 @@ address,size,name,callers,status
 0x56fa10,224,,1,documented
 0x56fb20,2234,RepeatsZZZZZZP::CarsGoOn,1,rewritten
 0x5703e0,708,RepeatsZZZZZZF::BrakePushes,1,rewritten
-0x5706d0,1127,,1,documented
+0x5706d0,1127,RepeatsZZZZZZZD::CarMovedOn,1,rewritten
 0x570b40,144,,1,documented
 0x570bd0,5947,,2,documented
 0x572320,579,RepeatsZZZZL::RidersShownHow,2,rewritten
@@ -6309,7 +6309,7 @@ address,size,name,callers,status
 0x670910,181,,23,documented
 0x670ab0,289,,24,documented
 0x670be0,30,DeletingDestructor,2,rewritten
-0x670c00,1186,,1,documented
+0x670c00,1186,RepeatsZZZZZZZD::FilmToldOf,1,rewritten
 0x6710b0,178,,23,documented
 0x6711a0,40,Text::Widen,0,rewritten
 0x671260,48,QueryInterface,0,rewritten
@@ -7857,7 +7857,7 @@ address,size,name,callers,status
 0x6f79c0,105,Factory::Create,1,rewritten
 0x6f7a30,95,Factory::CreateWith,1,rewritten
 0x6f7a90,30,DeletingDestructor,2,rewritten
-0x6f7ac0,1813,,1,documented
+0x6f7ac0,1813,RepeatsZZZZZZZC::WishWatched,1,rewritten
 0x6f8240,143,Destructor::FiveTablesTwoMembers,1,rewritten
 0x6f8360,3579,Window::Layout6F8360,1,rewritten
 0x6f9160,937,Destructor::Steps,1,rewritten
@@ -8601,7 +8601,7 @@ address,size,name,callers,status
 0x7405a0,258,ObjectArray::SetCapacity,2,rewritten
 0x7406b0,2032,RepeatsK::KeeperMade,2,rewritten
 0x741170,261,,1,documented
-0x741280,1203,,3,documented
+0x741280,1203,RepeatsZZZZZZZC::AnimalPutIn,3,rewritten
 0x741740,274,RepeatsZZZZA::VetCalled,1,rewritten
 0x741860,64,,1,documented
 0x7418a0,150,,1,documented
@@ -8926,7 +8926,7 @@ address,size,name,callers,status
 0x75eaa0,464,,2,documented
 0x75ec70,458,,1,documented
 0x75ee40,317,RepeatsZZZT::WantsToLeave,2,rewritten
-0x75ef80,1011,,1,documented
+0x75ef80,1011,RepeatsZZZZZZZD::LikesItHere,1,rewritten
 0x75f380,1711,,3,documented
 0x75fa30,1485,RepeatsZZZZZZP::WouldDo,1,rewritten
 0x760000,267,,1,documented
@@ -9153,9 +9153,9 @@ address,size,name,callers,status
 0x77f760,497,RepeatsZZZZI::GroupEnded,1,rewritten
 0x77f960,175,,15,documented
 0x77fa10,218,,1,documented
-0x77faf0,1382,,1,documented
+0x77faf0,1382,RepeatsZZZZZZZC::DanceGoesOn,1,rewritten
 0x780070,2810,RepeatsZZT::GroupBrought,1,rewritten
-0x780b90,2902,,5,documented
+0x780b90,2902,RepeatsZZZZZZZD::GroupLooksFor,5,rewritten
 0x7816f0,534,RepeatsZZZZ::GroupGoesToSaid,2,rewritten
 0x781910,810,RepeatsZZZZ::GroupEats,1,rewritten
 0x781c40,200,ItemArray::CopyFrom,1,rewritten
@@ -9394,7 +9394,7 @@ address,size,name,callers,status
 0x79a360,212,ReferenceField::Load,0,rewritten
 0x79a440,583,Class::Construct,2,rewritten
 0x79a690,30,DeletingDestructor,3,rewritten
-0x79a6b0,913,,1,documented
+0x79a6b0,913,RepeatsZZZZZZZC::PersonPutIn,1,rewritten
 0x79aa50,114,,1,documented
 0x79aad0,169,,1,documented
 0x79ab80,105,Factory::Create,1,rewritten
@@ -10653,7 +10653,7 @@ address,size,name,callers,status
 0x8103a0,63,Pool::Take,0,rewritten
 0x8103e0,3701,,1,documented
 0x811260,30,DeletingDestructor,0,rewritten
-0x811280,1004,,1,documented
+0x811280,1004,RepeatsZZZZZZZD::DrawnFromASide,1,rewritten
 0x811670,234,,2,documented
 0x811760,151,,2,documented
 0x811800,30,DeletingDestructor,0,rewritten
@@ -10861,7 +10861,7 @@ address,size,name,callers,status
 0x820740,849,RepeatsZZZZA::TilesBesideFound,1,rewritten
 0x820aa0,167,,1,documented
 0x820b50,76,SceneryBehaviour::Init820B50,2,rewritten
-0x820ba0,954,,2,documented
+0x820ba0,954,RepeatsZZZZZZZD::SetDown,2,rewritten
 0x820f70,162,ObjectRef::CallWith,1,rewritten
 0x821020,451,RepeatsZZZZA::TileBesideFound,6,rewritten
 0x8211f0,330,RepeatsZZZZZW::PlaceTaken,11,rewritten
@@ -16876,7 +16876,7 @@ address,size,name,callers,status
 0xab8e10,48,ObjectArray::Free,2,rewritten
 0xab8e40,265,ObjectArray::SetCapacity,6,rewritten
 0xab8f50,3083,Class::Construct,3,rewritten
-0xab9bc0,1434,,1,documented
+0xab9bc0,1434,RepeatsZZZZZZZD::HoleEnded,1,rewritten
 0xaba180,1149,,2,documented
 0xaba650,50,,5,documented
 0xaba690,147,,1,documented
@@ -18896,7 +18896,7 @@ address,size,name,callers,status
 0xb8c070,123,InterfaceCalls::HasAnyNamed,1,rewritten
 0xb8c0f0,82,,1,documented
 0xb8c150,312,RepeatsZZZR::HowFull,1,rewritten
-0xb8c290,1099,,1,documented
+0xb8c290,1099,RepeatsZZZZZZZD::PlaceTaken,1,rewritten
 0xb8c730,894,RepeatsZZZZ::AnimalBornAt,2,rewritten
 0xb8cab0,48,ObjectArray::Free,2,rewritten
 0xb8cae0,153,ObjectArray::Resize,2,rewritten
@@ -19971,7 +19971,7 @@ address,size,name,callers,status
 0xbd8080,32,Object::ArrayPush,0,rewritten
 0xbd80a0,285,Table::Make,2,rewritten
 0xbd81c0,223,,1,documented
-0xbd82a0,1848,,5,documented
+0xbd82a0,1848,RepeatsZZZZZZZC::LineWritten,5,rewritten
 0xbd89e0,1764,,0,documented
 0xbd90d0,150,,1,documented
 0xbd9200,591,NearTwins::LayoutNumber,0,rewritten
@@ -21574,7 +21574,7 @@ address,size,name,callers,status
 0xc553e0,411,Stream::SetC553E0,2,rewritten
 0xc55580,636,RepeatsZZZZZG::KindsMade,2,rewritten
 0xc55800,264,RepeatsZZZZ::ProxyBegun,1,rewritten
-0xc55910,2545,,2,documented
+0xc55910,2545,RepeatsZZZZZZZC::FileLookedFor,2,rewritten
 0xc56320,1668,,2,documented
 0xc569b0,83,,43,documented
 0xc56a10,247,,1,documented
@@ -22020,7 +22020,7 @@ address,size,name,callers,status
 0xc90880,7,SetTable,3,rewritten
 0xc90990,1233,RepeatsH::PassBegun,0,rewritten
 0xc90e70,198,,0,documented
-0xc912c0,1213,,0,documented
+0xc912c0,1213,RepeatsZZZZZZZC::ColoursGiven,0,rewritten
 0xc91780,4838,RepeatsZS::ShaderTold,0,rewritten
 0xc92db0,1397,RepeatsZZZZX::TexturesShown,0,rewritten
 0xc93330,303,,1,documented

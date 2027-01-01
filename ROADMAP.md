@@ -10,8 +10,8 @@
 | ✅ | `forever.dll`: runs inside the game, puts the rewritten functions in place, leaves the game folder untouched | Done |
 | ✅ | Equivalence tester: checks every rewritten function against the original before it is used | Done |
 | ✅ | Cheats Menu: Guests and Park tabs, built in and on by default | Done |
-| ✅ | Understanding and documenting the game's code (`docs/notes`) | **Done**: 100% of the game's code is documented in `docs/notes` (73.81% of it also rewritten; `tools/rewritten_notes.py` keeps notes for the rewritten copies). Many rows are "In outline:" descriptions to revisit before rewriting |
-| 🔨 | Rewriting the game, one function at a time | **In progress**: 16887 functions, 73.81% of the game's code |
+| ✅ | Understanding and documenting the game's code (`docs/notes`) | **Done**: 100% of the game's code is documented in `docs/notes` (74.10% of it also rewritten; `tools/rewritten_notes.py` keeps notes for the rewritten copies). Many rows are "In outline:" descriptions to revisit before rewriting |
+| 🔨 | Rewriting the game, one function at a time | **In progress**: 16903 functions, 74.10% of the game's code |
 | ⬜ | Cheats Menu: a third tab, **Debug**, with the game's own developer tools | Next |
 | ⬜ | Smooth frame rates: full 60 and 120 fps | After the game is fully rewritten |
 
