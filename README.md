@@ -36,17 +36,17 @@ and pieces the compiler split off from functions are counted separately; they do
 
 <!-- progress -->
 ```
-Rewritten    ████████████████████████████████████▍░░░░░░░░░░░░░  72.78%
+Rewritten    ████████████████████████████████████▋░░░░░░░░░░░░░  73.17%
 Understood   ██████████████████████████████████████████████████ 100.00%
              0%        20%       40%       60%       80%       100%
 ```
 
-**72.78% of the game's code is rewritten** and 100.00% is understood and documented (by code size; understood includes the rewritten part).
+**73.17% of the game's code is rewritten** and 100.00% is understood and documented (by code size; understood includes the rewritten part).
 
 | Status | Functions | Code | Share of the game's code |
 |---|---:|---:|---:|
-| Rewritten | 16,838 | 6,053,108 bytes | 72.78% |
-| Documented, not rewritten yet | 8,881 | 2,263,641 bytes | 27.22% |
+| Rewritten | 16,857 | 6,085,478 bytes | 73.17% |
+| Documented, not rewritten yet | 8,862 | 2,231,271 bytes | 26.83% |
 | To do | 0 | 0 bytes | 0.00% |
 | **Game total** | **25,719** | **8,316,749 bytes** | |
 | Library code from Microsoft (stays as is; see [library.md](docs/notes/library.md)) | 2,850 | 874,041 bytes | |
