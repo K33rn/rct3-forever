@@ -1,5 +1,0 @@
-who: K3rn
-since: 2027-01-01
-renewed: 2027-01-01
-covers: 0x7cb120 0x41d9c0 0xa00bf0 0x573ef0 0x8ed250 0x576d40 0xb25e60 0x7f6540 0x91cad0 0x583360 0x4323f0 0xbd89e0 0x6a6ac0 0x6820f0 0x77c090 0x9d30e0 0x8e6330 0x8eb860 0x9278d0 0xa17a40 0x6ac080 0x91a5d0 0xb66290 0x7c5cb0 0x491fa0 0xbd4940 0x7d65f0 0x7cc440 0xb15c80 0x714910 0xa1f060 0x8fc9d0 0x40aa60 forever/src/rewrite/repeats_zzzzzzzs.cpp tools/equiv/tests/repeats_zzzzzzzs.inc forever/src/rewrite/repeats_zzzzzzzt.cpp tools/equiv/tests/repeats_zzzzzzzt.inc forever/src/rewrite/repeats_zzzzzzzu.cpp tools/equiv/tests/repeats_zzzzzzzu.inc forever/src/rewrite/repeats_zzzzzzzv.cpp tools/equiv/tests/repeats_zzzzzzzv.inc forever/src/rewrite/repeats_zzzzzzzw.cpp tools/equiv/tests/repeats_zzzzzzzw.inc forever/src/rewrite/repeats_zzzzzzzx.cpp tools/equiv/tests/repeats_zzzzzzzx.inc forever/src/rewrite/repeats_zzzzzzzy.cpp tools/equiv/tests/repeats_zzzzzzzy.inc forever/src/rewrite/repeats_zzzzzzzz.cpp tools/equiv/tests/repeats_zzzzzzzz.inc forever/src/rewrite/repeats_zzzzzzzza.cpp tools/equiv/tests/repeats_zzzzzzzza.inc
-note: 
