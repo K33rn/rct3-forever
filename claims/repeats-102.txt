@@ -1,0 +1,5 @@
+who: K3rn
+since: 2027-01-01
+renewed: 2027-01-01
+covers: 0xc199b0 0x9ea840 0x907600 0x7a2230 0x46fca0 0x8d85c0 0x8d9060 0x7f1a20 0x9026f0 0x8d8b40 0x8d9600 0x76f0d0 0x76fb20 0x900da0 0x8bf330 0x876810 0x869400 0x8de960 forever/src/rewrite/repeats_zzzzzzzj.cpp tools/equiv/tests/repeats_zzzzzzzj.inc forever/src/rewrite/repeats_zzzzzzzk.cpp tools/equiv/tests/repeats_zzzzzzzk.inc
+note: 
