@@ -26,8 +26,8 @@ uint32_t first_picture(void *look) {
 struct PictureLooks {   // (a picture drawn as it is, by whichever way the card has of it)
     uint32_t room[16];
     void *picked;
-    explicit PictureLooks(void *look) {
-        const uint32_t picture = first_picture(look);
+    explicit PictureLooks(void *look) : PictureLooks(first_picture(look)) {}
+    explicit PictureLooks(uint32_t picture) {
         const uint8_t none = 0, *const n = &none;
         picked = tell<void *>(0x431070, room, &picture, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n);
     }
