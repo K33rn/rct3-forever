@@ -5,50 +5,6 @@ namespace {
 
 volatile long g_repeats_zzf;
 
-template <int ORDER> Exact speed_of(const Node &node) {
-    const Vector v = from_to(node.was, node.at);
-    return squared<ORDER>(v.x, v.y, v.z) / node.heaviness;
-}
-// all of them slowed, so that together they go no faster than before
-template <int ORDER> void slowed(const Body &body, float by) {
-    for (int32_t i = 0; i < body.node_count; i++) {
-        Node &node = *body.nodes[i];
-        const Vector v = from_to(node.was, node.at);
-        const float y = kept(v.y);
-        const Exact fast = squared<ORDER>(v.x, y, v.z);
-        if (!(fast > 0)) continue;
-        const Exact scale = root(by * fast) / root(fast);
-        node.at = {kept((Exact)kept(v.x * scale) + node.was.x), kept((Exact)kept(y * scale) + node.was.y), kept(v.z * scale + node.was.z)};
-    }
-}
-// a node pushed along the normal; where it runs into what is there, it is held back along it too. The three who ask round in ways of their own.
-enum Who { FIRST, SECOND, OFF_FACES };
-template <Who WHO> void node_pushed(Node &node, const Plane &normal, const Point &middle, Exact distance, Exact held) {
-    const float by = kept(distance);
-    Vector move = {normal.x * (WHO == OFF_FACES ? distance : (Exact)by), (Exact)normal.y * by, kept((Exact)normal.z * by)};
-    Vector from = from_to(middle, node.at);
-    if (WHO != FIRST) from.z = kept(from.z);
-    const Exact side = summed<WHO == FIRST ? ZY_X : XZ_Y>(from.x * normal.x, from.y * normal.y, from.z * normal.z);
-    if (WHO == FIRST ? side >= 0 : side <= 0) {
-        Vector fast = from_to(node.was, node.at);
-        fast.x = kept(fast.x);
-        if (WHO == SECOND) fast.z = kept(fast.z);
-        const Exact into = summed<WHO == SECOND ? XZ_Y : ZY_X>(fast.x * normal.x, fast.y * normal.y, fast.z * normal.z);
-        if (WHO == FIRST ? into > 0 : into < 0) {
-            const float along = kept(into);
-            const Vector slide = {kept(fast.x - (Exact)normal.x * along), fast.y - (Exact)along * normal.y, (Exact)kept(fast.z) - kept((Exact)along * normal.z)};
-            const Exact length = root(squared<WHO == OFF_FACES ? ZY_X : XZ_Y>(slide.x, slide.y, slide.z));
-            if (length > 0) {
-                const float slides = kept(length);
-                if (held > slides) held = slides;
-                const Exact share = held / slides;
-                move.x = move.x - kept(slide.x * share), move.y = move.y - kept(slide.y * share), move.z = kept(move.z - slide.z * share);
-            }
-        }
-    }
-    node.at = {kept(move.x + node.at.x), kept(move.y + node.at.y), kept(move.z + node.at.z)};
-}
-
 // ---- 0xa705b0: two bodies pushed apart: their faces are cut by one another's; what is left says where, which way and how deep ----------------------------
 struct Meeting {   // of the faces left: where they are, and which way they look, by how large they are
     Exact way_x = 0, way_z = 0;
@@ -250,96 +206,20 @@ Plane edge_plane(const Point &from, const Point &to, const Plane &normal, bool i
     distance = kept(summed<ZY_X>(v.x * from.x, v.y * from.y, v.z * from.z));
     return {kept(v.x), kept(v.y), kept(v.z), 0};
 }
-float area_left(const Corner *all, int32_t count) {
-    float area = 0;
-    for (int32_t k = 2; k < count; k++) {
-        const Vector one = from_to(all[0].at, all[k - 1].at), other = from_to(all[0].at, all[k].at);
-        const Point o = rounded(other);
-        const float x = kept(other.z * one.y - o.y * one.z), y = kept(o.x * one.z - one.x * other.z);
-        area = kept(root(squared<ZY_X>(x, y, one.x * o.y - o.x * one.y)) + area);
-    }
-    return area;
-}
 uint32_t __fastcall body_off_faces(Cutter *self, uint32_t, Body *body, float *deepest) {
     g_repeats_zzf++;
-    enum : uint32_t { MADE = 0x13cde40, WAYS = 0x13cdc40, PLACES = 0x13c9c40, DISTANCES = 0x13c9b38, PUSHES = 0x13c9bb8, AREAS = 0x13c8b38, FACES = 0x1342a00, FACE_COUNT = 0x13429e8 };
+    enum : uint32_t { MADE = 0x13cde40, WAYS = 0x13cdc40, PLACES = 0x13c9c40, DISTANCES = 0x13c9b38, PUSHES = 0x13c9bb8, AREAS = 0x13c8b38 };
     *deepest = 0;
     body->box_found();
-    uint32_t &made = *(uint32_t *)MADE;
-    Plane *const planes = (Plane *)WAYS, *const places = (Plane *)PLACES;
-    if (!(made & 1)) {
-        made |= 1;
-        for (int i = 0; i < 0x20; i++) planes[i].unknown = 3.40282347e38f;
-    }
-    if (!(made & 2)) {
-        made |= 2;
-        for (int i = 0; i < 0x400; i++) places[i].unknown = 3.40282347e38f;
-    }
-    float *const distances = (float *)DISTANCES, *const pushes = (float *)PUSHES, *const areas = (float *)AREAS;
-
-    Vector sum = {0, 0, 0};
-    for (int32_t i = 0; i < body->node_count; i++) {
-        const Point &was = body->nodes[i]->was;
-        sum = {sum.x + was.x, sum.y + was.y, kept(sum.z + was.z)}, pushes[i] = 0;
-    }
-    const Exact share = 1.0f / (Exact)body->node_count;
-    const Point middle = {kept(share * sum.x), kept(kept(share) * sum.y), kept(kept(share) * sum.z)};
+    Inside met;
+    Plane *const planes = (Plane *)WAYS;
+    float *const pushes = (float *)PUSHES;
+    for (int32_t i = 0; i < body->node_count; i++) pushes[i] = 0;
+    if (!met.found<XZ_Y, ZY_X, ZY_X>(*self, *body, {MADE, WAYS, PLACES, DISTANCES, AREAS})) return 0;
+    const int32_t pieces = met.pieces;
+    const Point at = met.at;
+    const Plane way = met.way;
     const auto corner = [&](int32_t face, int k) -> const Point & { return body->nodes[body->faces[face][k]]->at; };
-    for (int32_t j = 0; j < body->face_count; j++) {
-        Plane &plane = planes[j];
-        plane_across<false>(plane, corner(j, 0), corner(j, 1), corner(j, 2));
-        made_one_long(plane, root(squared<XZ_Y>(plane.x, plane.y, plane.z)));
-        distances[j] = kept(dot<ZY_X>(plane, corner(j, 0)));
-    }
-
-    // what of the faces lies in the body: each piece's middle, weighed by its area, and the way they all look
-    int32_t pieces = 0;
-    float large = 0;
-    Point at = {0, 0, 0};
-    Plane way = {0, 0, 0, 0};
-    const Face *const faces = (const Face *)FACES;
-    for (int32_t i = 0; i < *(const volatile int32_t *)FACE_COUNT; i++) {
-        const Face &face = faces[i];
-        self->put(pieces, face.at(0), face.at(1), face.at(2));
-        for (int32_t j = 0; j < body->face_count; j++) self->cut(pieces, planes[j], distances[j]);
-        if (!self->is_left(pieces)) continue;
-        const Corner *const all = self->corners[pieces];
-        areas[pieces] = area_left(all, self->counts[pieces]);
-        const Exact area = (Exact)areas[pieces] * 0.5f;
-        areas[pieces] = kept(area);
-        const Vector one = {kept((Exact)face.at(1).x - face.at(0).x), kept((Exact)face.at(1).y - face.at(0).y), kept((Exact)face.at(1).z - face.at(0).z)}, other = from_to(face.at(0), face.at(2));
-        const Point o = rounded(other);
-        Exact x = other.z * one.y - o.y * one.z;
-        float y = kept(o.x * one.z - one.x * o.z), z = 1;
-        const Exact last = one.x * o.y - o.x * one.y, length = root(squared<ZY_X>(x, y, last));
-        if (length != 0) {
-            const Exact by = 1.0f / length;
-            x = x * by, y = kept(y * by), z = kept(last * by);
-        }
-        const auto looks_away = [&](const Point &seen_from) {
-            const Vector to = from_to(face.at(0), seen_from);
-            return summed<ZY_X>(to.x * x, to.y * y, to.z * z) < 0;
-        };
-        if (face.ways & Face::ONE_SIDED) {
-            if (looks_away(body->middle)) continue;
-        } else if (!(face.ways & Face::AS_IT_IS) && looks_away(middle)) x = -x, y = -y, z = -z;
-        const float by_area = kept(area);
-        way = {kept(x * by_area + way.x), kept((Exact)by_area * y + way.y), kept((Exact)kept((Exact)by_area * z) + way.z), 0};
-        Point &place = (Point &)places[pieces];
-        const int32_t count = self->counts[pieces];
-        place = all[0].at;
-        for (int32_t k = 1; k < count; k++) place = {kept((Exact)all[k].at.x + place.x), kept((Exact)all[k].at.y + place.y), kept((Exact)all[k].at.z + place.z)};
-        const Exact each = 1.0f / (Exact)count;
-        place = {kept(each * place.x), kept(each * place.y), kept(each * place.z)};
-        at = {kept(area * place.x + at.x), kept((Exact)kept(area * place.y) + at.y), kept((Exact)kept(area * place.z) + at.z)};
-        large = kept(area + large);
-        pieces++;
-    }
-    if (!(large > 0)) return 0;
-    const Exact by = 1.0f / (Exact)large;
-    body->flags |= 1;
-    at = {kept(at.x * by), kept(at.y * by), kept(at.z * by)};
-    made_one_long(way, root(squared<ZY_X>(way.x, way.y, way.z)));
 
     // how deep they lie behind each of the body's faces that looks against them, over that face only
     const Plane back = {-way.x, -way.y, -way.z, 0};

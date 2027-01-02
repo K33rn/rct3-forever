@@ -3,6 +3,7 @@
 #include "drawn_alike.h"
 #include "exact_math.h"
 #include "made_and_ended.h"
+#include "over_the_park.h"
 #include "referred.h"
 #include "ways_there.h"
 #include "whereabouts.h"
@@ -12,21 +13,12 @@ namespace {
 volatile long g_repeats_zzzzzzz;
 
 // ---- held over the park ----------------------------------------------------------------------------------------------------------------------------------
-struct Ray { float x, y, z; uint32_t none = NO_NUMBER; };
 enum Held : uint32_t { FITS = 0, IS_OVER_WATER = 1 };
-struct Pointing {   // from the camera through the pointer, as far as the ground or the water before it
-    uint8_t *grid;
-    Ray from, way;
+struct Pointing : Pointed {   // from the camera through the pointer, as far as the ground or the water before it
     Exact away = 0;
     bool is_met = false;
-    Pointing(const float *pointer, uint8_t *held) {
+    Pointing(const float *pointer, uint8_t *held) : Pointed(pointer) {
         enum : uint32_t { WATERS = 0x133a270 };
-        uint8_t *const camera = camera_now();
-        grid = grid_there();
-        void *const page = at<void *>(PAGE);
-        const float tall = kept(high(page)), broad = kept(wide(page));
-        const float y = kept((Exact)kept((Exact)pointer[1] + pointer[1] - tall) / tall), x = kept(((Exact)pointer[0] + pointer[0] - broad) / broad);
-        tell(0xcd79c0, camera, x, y, &from, &way);
         Ray normal;
         float to_ground, to_water;
         uint8_t column, row, side;
@@ -43,34 +35,10 @@ struct Pointing {   // from the camera through the pointer, as far as the ground
         }
     }
 };
-struct Tile {   // the square of the land under a place
-    uint8_t column, row;
-    Tile(uint8_t *grid, float x, float z) { tell(0x8bcc90, grid, x, z, &column, &row); }
-    bool is_free(uint8_t *grid) const {
-        enum : uint32_t { SQUARES = 0x24, FLAGS = 0x12, MAY_BE_BUILT = 2 };
-        return in<uint8_t *>(grid, SQUARES)[(row * grid[ACROSS] + column) * 0x18 + FLAGS] & MAY_BE_BUILT;
-    }
-    int32_t path() const {   // (-1 for none, and out of the park)
-        uint8_t *const park = called<uint8_t *>(0x491140);
-        const int32_t across = in<int32_t>(park, 0x64);
-        return column >= across || row >= in<int32_t>(park, 0x68) ? -1 : in<int32_t *>(park, 0x6c)[(across * row + column) * 6];
-    }
-};
-struct Standing {   // what stands on a square between two heights
-    uint32_t words[0xf];
-    uint8_t is_found, unknown[3];
-    Standing(const Tile &tile, float y, float top) { tell(0x7b03e0, this, (uint32_t)tile.column, (uint32_t)tile.row, y, top); }
-    Standing(const Standing &) = delete;
-    ~Standing() { of(0x4882d0, this); }
-};
 template <class F> bool is_clear(uint8_t *grid, const Tile &tile, float y, F also) {   // of things, half a step in from the square's sides and one up; and of what else
-    const Exact INWARD = 0.5f;
-    const auto number = [grid](uint32_t which) { return in<float>(grid, which); };
-    const Place least = {kept((Exact)tile.column * number(WIDE) + number(LEFT) + INWARD), y, kept((Exact)tile.row * number(DEEP) + number(FRONT) + INWARD)};
-    const Place most = {kept((Exact)(tile.column + 1) * number(WIDE) + number(LEFT) - INWARD), kept((Exact)y + 1.0f), kept((Exact)(tile.row + 1) * number(DEEP) + number(FRONT) - INWARD)};
-    Standing things(tile, y, most.y);
-    tell(0x48c5d0, looker(), &least, &most, &things);
-    return !things.is_found && also(least, most);
+    const Room room(grid, tile, y, 1.0f);
+    const Standing things(tile, room);
+    return !things.is_found && also(room.least, room.most);
 }
 
 // ---- 0xb5a1e0 ------------------------------------------------------------------------------------------------------------------------------------------------------------
