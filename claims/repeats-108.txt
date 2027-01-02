@@ -1,0 +1,5 @@
+who: K3rn
+since: 2027-01-01
+renewed: 2027-01-01
+covers: 0x950f30 0x9148a0 0x7d68e0 0x962c90 0xa75a00 0xcdcf50 0x94a5f0 0x570bd0 0x8f28b0 0x8c8100 forever/src/rewrite/how_one_lies.h forever/src/rewrite/land_levels.h forever/src/rewrite/land_heights.h forever/src/rewrite/repeats_zza.cpp forever/src/rewrite/bodies_apart.h forever/src/rewrite/repeats_zzf.cpp forever/src/rewrite/guests_scream.h forever/src/rewrite/repeats_zzzzzzx.cpp forever/src/rewrite/repeats_zzzzzzzzp.cpp tools/equiv/tests/repeats_zzzzzzzzp.inc forever/src/rewrite/repeats_zzzzzzzzq.cpp tools/equiv/tests/repeats_zzzzzzzzq.inc forever/src/rewrite/repeats_zzzzzzzzr.cpp tools/equiv/tests/repeats_zzzzzzzzr.inc forever/src/rewrite/repeats_zzzzzzzzs.cpp tools/equiv/tests/repeats_zzzzzzzzs.inc forever/src/rewrite/repeats_zzzzzzzzt.cpp tools/equiv/tests/repeats_zzzzzzzzt.inc forever/src/rewrite/repeats_zzzzzzzzu.cpp tools/equiv/tests/repeats_zzzzzzzzu.inc
+note: 
