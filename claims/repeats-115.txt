@@ -1,0 +1,5 @@
+who: K3rn
+since: 2027-01-02
+renewed: 2027-01-02
+covers: 0x80ce90 0x5ca9a0 0x76e3a0 0x76e010 0x8c7660 0x7c4970 0xc9ef70 0xc9fbb0 0xca09f0 0x933a20 0x92aca0 0x92a260 0x9e3640 0x927d60 0x962390 0xa61260 0x9feb90 0x857340 0x9d0200 0x900020 0x8ec9d0 0xb5fec0 0xa62340 0x58dfd0 0x9e7240 forever/src/rewrite/model_vertices.h forever/src/rewrite/near_twins_f.cpp forever/src/rewrite/land_levels.h forever/src/rewrite/repeats_zzzzzzzzzzl.cpp tools/equiv/tests/repeats_zzzzzzzzzzl.inc forever/src/rewrite/repeats_zzzzzzzzzzm.cpp tools/equiv/tests/repeats_zzzzzzzzzzm.inc forever/src/rewrite/repeats_zzzzzzzzzzn.cpp tools/equiv/tests/repeats_zzzzzzzzzzn.inc forever/src/rewrite/repeats_zzzzzzzzzzo.cpp tools/equiv/tests/repeats_zzzzzzzzzzo.inc forever/src/rewrite/repeats_zzzzzzzzzzp.cpp tools/equiv/tests/repeats_zzzzzzzzzzp.inc forever/src/rewrite/repeats_zzzzzzzzzzq.cpp tools/equiv/tests/repeats_zzzzzzzzzzq.inc
+note: 
