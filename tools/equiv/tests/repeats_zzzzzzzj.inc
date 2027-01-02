@@ -195,13 +195,13 @@ static U __thiscall pignut_colour(U self, float *to, U from) { return dev_note(0
               AU(7a66b0, AuMaybe<0x14c80>, AuW), {0x42e030, (void *)&pignut_reference<0x42e030>}, {0x40f6e0, (void *)pignut_reference_to}, AU(483f00, AuAny, AuW), AU(a893b0, AuUpTo<6>, AuW), {0xa89450, (void *)pignut_member}, {0xbaf570, (void *)pignut_next}, {0x7a2090, (void *)pignut_joint}, AU(7a13c0, AuYes, AuW, AuW, AuW, AuW, AuW)},
              {0x13cdfe4, 0x12f4f30, 0x1306c68}, 200000},
             {0x46fca0, pignut_times, [](void *fn) { const U *a = arena<U>(0x60); return ((U(__fastcall *)(void *, U, U, U, U))fn)(AU_SELF, a[0], a[1], a[2], a[3]); }, {{0xc1a8c0, (void *)pignut_now}, AU(bcffe0, AuAny, AuW, AuW), {0x496c90, (void *)pignut_line}, {0xbec340, (void *)alkanet_corners}, {0xbe8fe0, (void *)alkanet_shape}}, {0x13d0db8}, 20000},
-            {0x8d85c0, pignut_land<true>, given, PIGNUT_LANDS, pignut_ones, 40000},
-            {0x8d9060, pignut_land<false>, given, PIGNUT_LANDS, pignut_ones, 40000},
+            {0x8d85c0, pignut_land<true>, [](void *fn) { return ((U(__thiscall *)(void *, U))fn)(AU_SELF, *arena<U>(0x60)) & 0xff; }, PIGNUT_LANDS, pignut_ones, 40000},
+            {0x8d9060, pignut_land<false>, [](void *fn) { return ((U(__thiscall *)(void *, U))fn)(AU_SELF, *arena<U>(0x60)) & 0xff; }, PIGNUT_LANDS, pignut_ones, 40000},
             {0x7f1a20, pignut_people, given, {{0xbce010, (void *)&h6cv<0xbce010, U>}, {0x7ea190, (void *)pignut_found}, AU(7eb8d0, AuMaybe<0x16000>, AuW, AuW), AU(7eea60, AuAt<0x16100>, AuW), AU(6b1640, AuAny, AuW, AuW, AuW, AuIn<4>), AU(be7450, AuAny, AuW, AuIn<4>), AU(6a3e90, AuAny, AuW)}, {}, 60000},
             {0x9026f0, pignut_water, given, {AUC(436770, AuAt<0x14b00>), AU(940fb0, AuAny, AuW, AuW), {0x431070, (void *)&pignut_paint<0x431070, 1>}, {0x901da0, (void *)&pignut_paint<0x901da0, 1, 3, 3, 1>}, {0x901f00, (void *)&pignut_paint<0x901f00, 3, 3, 1>}, {0x4261f0, (void *)&pignut_way<0x4261f0>}, AUC(425920, AuAt<0x14b40>), {0x9fbd30, (void *)pignut_colour}},
              {0x13d0db8, 0x13d0e34, 0x133a278, 0x1103b6c, 0x14002c0, 0x14002c4, 0x14002c8}, 60000},
-            {0x8d8b40, pignut_land<true>, given, PIGNUT_LANDS, pignut_ones, 40000},
-            {0x8d9600, pignut_land<false>, given, PIGNUT_LANDS, pignut_ones, 40000},
+            {0x8d8b40, pignut_land<true>, [](void *fn) { return ((U(__thiscall *)(void *, U))fn)(AU_SELF, *arena<U>(0x60)) & 0xff; }, PIGNUT_LANDS, pignut_ones, 40000},
+            {0x8d9600, pignut_land<false>, [](void *fn) { return ((U(__thiscall *)(void *, U))fn)(AU_SELF, *arena<U>(0x60)) & 0xff; }, PIGNUT_LANDS, pignut_ones, 40000},
         });
     }
 #endif

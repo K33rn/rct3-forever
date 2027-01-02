@@ -16,12 +16,14 @@ const LandHeights *land_heights() {
     return *(const LandHeights **)(land + 0x54);
 }
 const float OFF_THE_LAND = -32768.0f;
-template <bool IS_FIRST> Exact height_at(const LandHeights &land, float x, float z) {
+template <bool IS_FIRST, bool HAS_OWN = false> Exact height_at(const LandHeights &land, float x, float z) {
     const float across = kept(((Exact)x - land.left) * land.by_wide), down = kept(((Exact)z - land.top) * land.by_deep);
     const float column = kept(below(across)), row = kept(below(down));
     const int32_t c = whole(column), r = whole(row);
     if (c < 0 || r < 0 || c >= land.wide || r >= land.deep) return OFF_THE_LAND;
-    const float *const corners = land.squares[land.wide * r + c];
+    const float *corners = land.squares[land.wide * r + c];
+    if (HAS_OWN)   // (a square may have others instead of its own)
+        if (const float *const others = ((const float *const *)corners)[5]) corners = others;
     const Exact z_in = (Exact)down - row, x_in = (Exact)across - column, both = x_in + z_in;
     if (both > 1.0f) {
         const Exact one = (1.0f - x_in) * corners[2], other = (1.0f - z_in) * corners[1], last = (both - 1.0f) * corners[3];
