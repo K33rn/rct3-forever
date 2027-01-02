@@ -1,4 +1,4 @@
-// Bodies made of points held together, and what is left of a face when it is cut by planes: for repeats_zzf.cpp and repeats_zzzzzzzzo.cpp.
+// Bodies made of points held together, and what is left of a face when it is cut by planes: for repeats_zzf.cpp, repeats_zzzzzzzzo.cpp and repeats_zzzzzzzzr.cpp.
 #pragma once
 #include "matrix_sums.h"
 #include "repeats.h"
@@ -95,4 +95,13 @@ struct Mark {
     bool is, is_met;
     float push;
 };
+struct Face {
+    Plane corners[3];
+    uint32_t ways;   
+    uint32_t unknown[3];
+    enum : uint32_t { AS_IT_IS = 1, ONE_SIDED = 2 };   // (else it is turned to the side the body came from)
+
+    const Point &at(int k) const { return (const Point &)corners[k]; }
+};
+static_assert(sizeof(Face) == 0x40);
 }   // namespace

@@ -2,6 +2,7 @@
 // scream on a ride, rings where one may go, a rider on a slide, the guest pointed at (tested by tools/equiv/tests/repeats_zzzzzzx.inc).
 #include "card_buffers.h"
 #include "exact_math.h"
+#include "guests_scream.h"
 #include "in_place_call.h"
 #include "libraries.h"
 #include "made_and_ended.h"
@@ -388,12 +389,6 @@ void __thiscall goes_to_famous_one(uint8_t *self, float time) {   // a guest: th
 }
 
 // ---- 0x4aae00 ------------------------------------------------------------------------------------------------------------------------------------------------------------
-void sound_faster(Sound *sound, Exact rate) {   // (and so shorter)
-    *(float *)&sound->others[1] = kept(rate);
-    field<float>(sound->settings, 0x5c) = kept(rate * *(float *)&sound->others[2]);
-    sound->from_start = 0;
-    *(float *)&sound->more[3] = kept(*(float *)&sound->more[0] / rate);
-}
 void __thiscall riders_scream(uint8_t *self, float time) {   // a few of those on a flat ride, the more the faster it goes
     g_repeats_zzzzzzx++;
     enum : uint32_t { QUIET_ONE = 0x418, IS_QUIET = 0x13ce5ec, STATE = 0x354, RUNS = 3, SPEED = 0x234, SCREAMS = 0x404, MANY = 0x410, RIDERS = 0xcc, SHAPE = 0x43c, A_GUEST = 0x130654c, DOES = 0x308, LOOK = 0x121 };
@@ -403,12 +398,7 @@ void __thiscall riders_scream(uint8_t *self, float time) {   // a few of those o
     if (in(self, STATE) != RUNS || speed < 0.600000024f) return;
     Sound **const all = &in<Sound *>(self, SCREAMS);
     int32_t &many = in<int32_t>(self, MANY);
-    int32_t left = 0;
-    for (int32_t i = 0; i < many; i++) {
-        if (all[i]->is_begun) all[left++] = all[i];
-        else deleted(all[i]);
-    }
-    many = left;
+    those_over_ended(all, many);
     int32_t men = 0, women = 0, riders = 0;
     const Row *const first = in<const Row *>(self, RIDERS);
     if (first->next)
@@ -425,17 +415,7 @@ void __thiscall riders_scream(uint8_t *self, float time) {   // a few of those o
     if (riders <= many) return;
     const int32_t wanted = men + women > MOST ? (int32_t)MOST : men + women;
     for (int32_t i = many; i < wanted; i++) {
-        const auto one_of = [](float among) { return whole(kept(below(kept(luck() * among)))); };
-        uint32_t what;
-        if (women < luck() * (men + women)) {
-            if (men > 1) {
-                const int32_t which = one_of(3);
-                what = at(which == 1 ? 0x1301390 : which == 2 ? 0x12f9308 : 0x12fd5fc), men = 1;
-            } else what = at(one_of(2) == 1 ? 0x130363c : 0x12fa958), men = 0;
-        } else if (women > 1) {
-            const int32_t which = one_of(3);
-            what = at(which == 1 ? 0x12ff704 : which == 2 ? 0x1303dac : 0x12fcd04), women = 1;
-        } else what = at(one_of(2) == 1 ? 0x12f9404 : 0x12fc118), women = 0;
+        const uint32_t what = scream_of(men, women);
         alignas(16) Spot least, most;
         tell(0x865410, in<void *>(self, SHAPE), &least, &most);
         const auto middle = [](float from, float to) { return kept((Exact)kept(((Exact)to - from) * 0.5f) + from); };

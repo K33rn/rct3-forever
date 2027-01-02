@@ -3962,7 +3962,7 @@ address,size,name,callers,status
 0x5703e0,708,RepeatsZZZZZZF::BrakePushes,1,rewritten
 0x5706d0,1127,RepeatsZZZZZZZD::CarMovedOn,1,rewritten
 0x570b40,144,,1,documented
-0x570bd0,5947,,2,documented
+0x570bd0,5947,RepeatsZZZZZZZZT::TrainHeard,2,rewritten
 0x572320,579,RepeatsZZZZL::RidersShownHow,2,rewritten
 0x572570,58,,3,documented
 0x5725b0,18,,2,documented
@@ -9989,7 +9989,7 @@ address,size,name,callers,status
 0x7d63e0,372,RepeatsZZZY::PersonShownOn,15,rewritten
 0x7d6560,117,,13,documented
 0x7d65f0,737,RepeatsZZZZZZZZ::StandsUpAgain,11,rewritten
-0x7d68e0,8301,,1,documented
+0x7d68e0,8301,RepeatsZZZZZZZZQ::FallenNow,1,rewritten
 0x7d89e0,9096,RepeatsX::PoolGuestLives,1,rewritten
 0x7dad70,6348,RepeatsV::BatherNextDone,13,rewritten
 0x7dc680,265,,1,documented
@@ -12289,7 +12289,7 @@ address,size,name,callers,status
 0x8c7030,1527,RepeatsZZZZZZU::LandShadowMade,1,rewritten
 0x8c7640,30,DeletingDestructor,1,rewritten
 0x8c7660,2696,,1,documented
-0x8c8100,2396,,1,documented
+0x8c8100,2396,RepeatsZZZZZZZZU::LandPieceFilled,1,rewritten
 0x8c8a70,296,Once::Make696000,2,rewritten
 0x8c8ba0,145,,10,documented
 0x8c8d30,6887,RepeatsZV::LayeredFieldDrawn,1,rewritten
@@ -12634,7 +12634,7 @@ address,size,name,callers,status
 0x8f2480,256,Terrain::Scale8F2480,1,rewritten
 0x8f2580,372,,2,documented
 0x8f2780,298,,1,documented
-0x8f28b0,2689,,1,documented
+0x8f28b0,2689,RepeatsZZZZZZZZU::RingsSmoothed,1,rewritten
 0x8f3340,170,,1,documented
 0x8f33f0,144,,2,documented
 0x8f34a0,261,,1,documented
@@ -12899,7 +12899,7 @@ address,size,name,callers,status
 0x914550,270,ObjectArray::SetCapacity,4,rewritten
 0x914660,350,RepeatsZZZZZI::DropsMade,1,rewritten
 0x9147c0,222,Destructor::Steps,1,rewritten
-0x9148a0,3799,,2,documented
+0x9148a0,3799,RepeatsZZZZZZZZP::StripShown,2,rewritten
 0x915780,519,,2,documented
 0x915990,541,,2,documented
 0x915bb0,573,,7,documented
@@ -13283,7 +13283,7 @@ address,size,name,callers,status
 0x9492e0,105,Factory::Create,1,rewritten
 0x9493a0,3995,RepeatsZZZZZZZZN::WatersDrawn,1,rewritten
 0x94a340,673,RepeatsZZ::CloudsDrawn,1,rewritten
-0x94a5f0,1835,,0,documented
+0x94a5f0,1835,RepeatsZZZZZZZZS::PoolsLookedAtAgain,0,rewritten
 0x94ad30,263,,9,documented
 0x94ae40,805,RepeatsZZZZV::WaterDrawnBegun,1,rewritten
 0x94b170,2855,RepeatsZZ::CloudsOverGround,1,rewritten
@@ -13343,7 +13343,7 @@ address,size,name,callers,status
 0x950b00,329,RepeatsZZZZZW::LightsEnded,1,rewritten
 0x950c50,445,,3,documented
 0x950e10,287,,28,documented
-0x950f30,5725,,1,documented
+0x950f30,5725,RepeatsZZZZZZZZP::DropsDrawn,1,rewritten
 0x9525d0,2418,Fountain::DrawDrops,2,rewritten
 0x952f50,4505,,0,documented
 0x954100,5694,Fountain::DrawBendingDrops,1,rewritten
@@ -13420,7 +13420,7 @@ address,size,name,callers,status
 0x9614c0,1316,,0,documented
 0x9619f0,2460,RepeatsZZE::LightBent,1,rewritten
 0x962390,2292,,0,documented
-0x962c90,3167,,2,documented
+0x962c90,3167,RepeatsZZZZZZZZQ::PebbleSeenThrough,2,rewritten
 0x963910,1200,RepeatsZZZZZZJ::WaterDropPicturesMade,0,rewritten
 0x963e20,28,,1,documented
 0x963e50,36,OwnedPair::Free,2,rewritten
@@ -16216,7 +16216,7 @@ address,size,name,callers,status
 0xa753f0,769,,6,documented
 0xa75700,253,,1,documented
 0xa75800,318,,3,documented
-0xa75a00,7462,,1,documented
+0xa75a00,7462,RepeatsZZZZZZZZR::BodiesMoved,1,rewritten
 0xa77740,10111,SoftBody::Build,5,rewritten
 0xa79ee0,280,,15,documented
 0xa7a000,249,,5,documented
@@ -22912,7 +22912,7 @@ address,size,name,callers,status
 0xcdca90,898,,0,documented
 0xcdce20,235,Plane::FromPoints,3,rewritten
 0xcdcf10,64,Owned::FreeAll811820,2,rewritten
-0xcdcf50,4667,,3,documented
+0xcdcf50,4667,RepeatsZZZZZZZZS::TrackMadeSolid,3,rewritten
 0xcde1a0,1191,,2,documented
 0xcde660,1196,,1,documented
 0xcdeb10,262,,6,documented

@@ -237,15 +237,6 @@ void __fastcall bodies_apart(Cutter *self, uint32_t, Body *one, Body *other) {
 }
 
 // ---- 0xa73df0: a body pushed out of the faces found near it; false where it meets none of them, and `deepest` at least as deep as it lies -------------------
-struct Face {
-    Plane corners[3];
-    uint32_t ways;   
-    uint32_t unknown[3];
-    enum : uint32_t { AS_IT_IS = 1, ONE_SIDED = 2 };   // (else it is turned to the side the body came from)
-
-    const Point &at(int k) const { return (const Point &)corners[k]; }
-};
-static_assert(sizeof(Face) == 0x40);
 Plane edge_plane(const Point &from, const Point &to, const Plane &normal, bool is_first, float &distance) {   // it stands on the edge
     const Vector along = from_to(from, to);
     const Point e = rounded(along);
