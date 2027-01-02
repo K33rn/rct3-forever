@@ -98,6 +98,15 @@ def build_installer(dll, exe, per_user=False, out_dir=DIST):
     return setup
 
 
+def listed_in(name, files):
+    """The files as one argument, `@out/<name>`, a list for the compiler to read: as many paths as there are rewrites are
+    more than a Windows command line can hold."""
+    path = os.path.join(OUT, name)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.writelines('"%s"\n' % p.replace('\\', '/') for p in files)
+    return '@' + path
+
+
 def build_dll():
     peep = os.path.join(HERE, 'cheatsmenu', 'src')
     src = glob.glob(os.path.join(HERE, 'forever', 'src', '*.cpp'))
@@ -107,7 +116,7 @@ def build_dll():
     src += [os.path.join(IMGUI, 'backends', f) for f in ('imgui_impl_dx9.cpp', 'imgui_impl_win32.cpp')]
     dll = os.path.join(OUT, 'forever.dll')
     cmd = ZIG + ['-shared', '-DFOREVER', f'-DFOREVER_VERSION="{VERSION}"', '-DIMGUI_DISABLE_DEMO_WINDOWS',
-                 '-I', IMGUI, '-I', os.path.join(IMGUI, 'backends'), '-o', dll, *src,
+                 '-I', IMGUI, '-I', os.path.join(IMGUI, 'backends'), '-o', dll, listed_in('forever.rsp', src),
                  '-luser32', '-lgdi32', '-limm32', '-ldwmapi', '-lkernel32']
     print('compiling forever.dll:', len(src), 'files')
     subprocess.check_call(cmd)
@@ -180,7 +189,7 @@ def test(game):
             print(err)
     if any(code for obj, code, err in done):
         sys.exit('the tester did not compile')
-    subprocess.check_call(ZIG + ['-o', exe, *[obj for obj, code, err in done], '-Wl,--image-base,0x30000000', '-Wl,--stack,0x100000'])
+    subprocess.check_call(ZIG + ['-o', exe, listed_in('equiv.rsp', [obj for obj, code, err in done]), '-Wl,--image-base,0x30000000', '-Wl,--stack,0x100000'])
     import pefile
     pe = pefile.PE(exe)
     pe.OPTIONAL_HEADER.DllCharacteristics &= ~0x40   # IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE
