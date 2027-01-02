@@ -1,0 +1,5 @@
+who: K3rn
+since: 2027-01-01
+renewed: 2027-01-01
+covers: 0x691d80 0x5b9180 0x50d310 0xb7ef80 0x9225b0 0x43caa0 0x6fe280 0x43d940 0x9447b0 0x764790 0x9493a0 0xa720b0 forever/src/rewrite/bodies_apart.h forever/src/rewrite/repeats_zzf.cpp forever/src/rewrite/repeats_zzzzzzzzj.cpp tools/equiv/tests/repeats_zzzzzzzzj.inc forever/src/rewrite/repeats_zzzzzzzzk.cpp tools/equiv/tests/repeats_zzzzzzzzk.inc forever/src/rewrite/repeats_zzzzzzzzl.cpp tools/equiv/tests/repeats_zzzzzzzzl.inc forever/src/rewrite/repeats_zzzzzzzzm.cpp tools/equiv/tests/repeats_zzzzzzzzm.inc forever/src/rewrite/repeats_zzzzzzzzn.cpp tools/equiv/tests/repeats_zzzzzzzzn.inc forever/src/rewrite/repeats_zzzzzzzzo.cpp tools/equiv/tests/repeats_zzzzzzzzo.inc
+note: 
